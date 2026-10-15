@@ -43,6 +43,5 @@ export type Order = {
   subtotal: number
   deliveryFee: number
   total: number
-  status: OrderStatus
-  placedAt: string // ISO date
+  placedAt: string // ISO date; status is derived from it (see getOrderStatus)
 }
