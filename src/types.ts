@@ -1,0 +1,48 @@
+export type DietaryPreference = 'vegan' | 'vegetarian' | 'none'
+
+// `null` means the value is unknown — never treat it as meeting a restriction.
+export type Nutrition = {
+  servingSize: string // e.g. "85 g"
+  proteinG: number | null
+  carbsG: number | null
+  sugarsG: number | null
+}
+
+export type Product = {
+  id: string
+  name: string
+  category: string
+  price: number // demonstration price in USD
+  upc?: string
+  diet: DietaryPreference[] // diets this product is known to fit
+  nutrition: Nutrition
+  ingredients: string[] | null
+  allergenNote?: string
+}
+
+export type DietaryProfile = {
+  preference: DietaryPreference
+  avoidIngredients: string[]
+  minProteinG: number | null
+  maxCarbsG: number | null
+}
+
+export type CartItem = {
+  product: Product
+  quantity: number
+}
+
+export type OrderStatus = 'confirmed' | 'preparing' | 'out_for_delivery' | 'delivered'
+
+export type Order = {
+  id: string // e.g. "NC-1042"
+  items: CartItem[]
+  address: string
+  deliverySlot: string
+  instructions?: string
+  subtotal: number
+  deliveryFee: number
+  total: number
+  status: OrderStatus
+  placedAt: string // ISO date
+}
