@@ -13,8 +13,8 @@ type Props = {
 // Native headers are hidden app-wide, so screens draw their own titles.
 export default function Screen({ children, back }: Props) {
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         {back && <BackLink {...back} />}
         {children}
       </ScrollView>

@@ -67,10 +67,42 @@ Keep non-screen code (components, hooks, utils) outside `src/app/`.
 | Ryan | Scanner, photo selection, lookup results | Camera scanning, image decoding, manual barcode entry |
 | Edward | Cart, checkout, order confirmation, orders | Geoapify, location, simulated orders |
 
-Every screen currently renders a `Placeholder` showing its Figma frame and owner — replace it with the real UI.
+Some routes still render a `Placeholder` showing their Figma frame and owner. Welcome, dietary onboarding, product details, and profile/preferences now have frontend UI.
+
+### Christine's frontend preview
+
+Run `npm run web` or `npm start`. Follow Welcome → Build my dietary profile → Save & start shopping → choose a product. Use the Profile tab to review preferences, then Edit dietary preferences to change them. Saved settings update product nutrient highlights and dietary explanations within the current app session. Nutrition preference shortcuts only select displayed nutrients; they never assign amounts. Optional daily goals/upper limits are manually entered and start blank. Daily target fields follow the nutrients selected above; use + Add daily target to restore removed target fields only for nutrients already followed. Unchecking a nutrient hides its field and preserves valid amounts; Remove clears an amount and hides its field. Target selection never changes nutrient highlights. Preferences can always be customized with extra nutrient highlights. Only positive, finite targets can be saved. Changing highlights preserves previously entered daily targets.
+
+This is a frontend prototype using the existing sample catalog. Preferences are held in memory and reset when the app restarts; no backend or device persistence is connected. Product details supports tofu and seitan, marks missing information as Unknown, and uses the existing in-memory cart. Planned portions (0.5–10 servings) scale nutrient values and, when a personal target exists, show a contribution progress bar. Planned portions do not change cart quantities or record food intake. The bottom Compare alternatives button opens a modal with sample-catalog price and per-serving nutrient comparisons. Close it to return to the original product. Editing nutrients from a product returns to that product after saving; editing from Profile still returns to Profile. Swipe right on a product to return directly to Shop. Downstream cart/checkout routes remain at their existing implementation stage.
 
 ## Workflow
 
 1. `git pull` on `main`, then create a branch: `git checkout -b <netid>/<feature>`
 2. Commit, then `git push -u origin <netid>/<feature>`
 3. Open a merge request into `main`
+
+## Nutrition fields and Spoonacular integration
+
+The UI supports calories (kcal), protein, carbohydrates, total sugars, total fat,
+saturated fat, fiber (g), sodium, cholesterol, potassium, calcium, and iron (mg).
+Onboarding lets users choose highlights and optionally enter daily targets. Profile
+shows the same selections. Full per-serving nutrition remains available on product
+pages even when no highlights are chosen.
+
+Official reference: https://spoonacular.com/food-api/docs#Get-Product-Information
+and https://spoonacular.com/food-api/docs#Nutrition
+
+`GET /food/products/{id}` supplies per-serving `nutrition.nutrients` and serving
+metadata. `src/lib/spoonacularNutrition.ts` normalizes supported nutrient names and
+g/mg units. Spoonacular's product example labels Calories as `cal`; the adapter
+maps that food-calorie label to kcal. Missing or invalid values stay null (Unknown),
+not zero. The broader API supports these fields, but individual grocery products
+can contain only a subset. Grocery search supports calorie/protein/carbohydrate/fat
+bounds; sugar, sodium, and other comparisons require inspecting detailed results.
+
+The UI uses user-entered daily targets, not API `percentOfDailyNeeds`, which must
+not be presented as a personalized target. Total sugars are not added sugars.
+There is no automatic disease-based prescription or live API connection in this
+frontend prototype. New sample-catalog fields without verified values show Unknown.
+
+Team handoff and page impact notes: [Christine frontend handoff](docs/christine-frontend-handoff.md).

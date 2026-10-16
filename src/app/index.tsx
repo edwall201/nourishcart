@@ -42,8 +42,7 @@ export default function Welcome() {
           </View>
         </View>
 
-        <Text style={styles.title}>Groceries that</Text>
-        <Text style={[styles.title, styles.titleSecondLine]}>fit your life.</Text>
+        <Text style={styles.title}>{'Groceries that\nfit your life.'}</Text>
 
         <Text style={[styles.subtitle, styles.subtitleFirstLine]}>
           Choose your preferences. Find your fit.
@@ -85,12 +84,12 @@ const styles = StyleSheet.create({
   },
   tofu: {
     position: 'absolute',
-    left: 30 + 41.3,
+    left: '20%',
     top: 50 + 30.4,
   },
   seitan: {
     position: 'absolute',
-    left: 194,
+    left: '57%',
     top: 106,
     width: 110,
     height: 140,
@@ -104,9 +103,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     fontSize: fontSize.heading,
     color: colors.brandDark,
-  },
-  titleSecondLine: {
-    marginTop: 2,
   },
   subtitle: {
     fontFamily: fonts.regular,

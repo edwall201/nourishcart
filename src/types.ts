@@ -1,3 +1,5 @@
+import type { NutrientId } from './data/nutrients'
+
 export type DietaryPreference = 'vegan' | 'vegetarian' | 'none'
 
 // `null` means the value is unknown — never treat it as meeting a restriction.
@@ -6,6 +8,15 @@ export type Nutrition = {
   proteinG: number | null
   carbsG: number | null
   sugarsG: number | null
+  caloriesKcal?: number | null
+  fatG?: number | null
+  saturatedFatG?: number | null
+  fiberG?: number | null
+  sodiumMg?: number | null
+  cholesterolMg?: number | null
+  potassiumMg?: number | null
+  calciumMg?: number | null
+  ironMg?: number | null
 }
 
 export type Product = {
@@ -23,6 +34,9 @@ export type Product = {
 export type DietaryProfile = {
   preference: DietaryPreference
   avoidIngredients: string[]
+  watchedNutrients?: NutrientId[]
+  dailyTargets?: Partial<Record<NutrientId, number>>
+  // Legacy per-serving filters, separate from daily targets.
   minProteinG: number | null
   maxCarbsG: number | null
 }
