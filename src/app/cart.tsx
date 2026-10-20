@@ -74,7 +74,7 @@ export default function Cart() {
 
 function CartRow({ item, onChangeQuantity }: { item: CartItem; onChangeQuantity: (q: number) => void }) {
   const { product, quantity } = item
-  const look = packageLook(product.id)
+  const look = packageLook(product)
   const diet = product.diet.includes('vegan') ? 'Vegan' : product.diet.includes('vegetarian') ? 'Vegetarian' : null
   const protein = product.nutrition.proteinG === null ? 'Protein unknown' : `${product.nutrition.proteinG} g protein`
 

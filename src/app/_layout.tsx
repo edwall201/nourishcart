@@ -9,6 +9,7 @@ import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import { CartProvider } from '../state/cart'
 import { OrdersProvider } from '../state/orders'
+import { FiltersProvider } from '../state/filters'
 import { colors } from '../theme'
 
 export default function RootLayout() {
@@ -18,17 +19,19 @@ export default function RootLayout() {
   return (
     <CartProvider>
       <OrdersProvider>
-        <StatusBar style="dark" />
-        {/* Figma uses in-content titles and "‹ Back" links, so native headers are hidden. */}
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: colors.background },
-          }}
-        >
-          <Stack.Screen name="filters" options={{ presentation: 'modal' }} />
-          <Stack.Screen name="order-confirmation" options={{ gestureEnabled: false }} />
-        </Stack>
+        <FiltersProvider>
+          <StatusBar style="dark" />
+          {/* Figma uses in-content titles and "‹ Back" links, so native headers are hidden. */}
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: colors.background },
+            }}
+          >
+            <Stack.Screen name="filters" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="order-confirmation" options={{ gestureEnabled: false }} />
+          </Stack>
+        </FiltersProvider>
       </OrdersProvider>
     </CartProvider>
   )

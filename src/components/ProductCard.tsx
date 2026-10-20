@@ -9,7 +9,7 @@ import PackageArt, { packageLook } from './PackageArt'
 
 // Product grid card from Figma 03 Shop (164 × 268 on a 390 pt frame).
 export default function ProductCard({ product }: { product: Product }) {
-  const look = packageLook(product.id)
+  const look = packageLook(product)
   const { nutrition } = product
   const diet = product.diet.includes('vegan') ? 'Vegan' : product.diet.includes('vegetarian') ? 'Vegetarian' : null
 

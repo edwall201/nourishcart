@@ -6,25 +6,51 @@ import CartButton from '../../components/CartButton'
 import Chip from '../../components/Chip'
 import ProductCard from '../../components/ProductCard'
 import { products } from '../../data/products'
+import { describeProfile, matchesProfile } from '../../lib/match'
+import { defaultFilters, useFilters } from '../../state/filters'
 import { colors, fonts } from '../../theme'
 
-const categories = ['All foods', 'Plant proteins', 'Pantry'] as const
+const categories = ['All foods', 'Plant proteins', 'Pantry', 'Meat & poultry'] as const
 type Category = (typeof categories)[number]
 
-// Figma 03 Shop. Owner: Keying — search/filter/sort logic still to be built out
-// (05 Filtered results, 15 Empty filter results).
 export default function Shop() {
+  const { filters, setFilters } = useFilters()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<Category>('All foods')
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return products.filter(
-      (p) =>
-        (category === 'All foods' || p.category === category) &&
-        (q === '' || p.name.toLowerCase().includes(q)),
+    const results = products.filter(
+      (product) =>
+        (category === 'All foods' || product.category === category) &&
+        (q === '' || product.name.toLowerCase().includes(q)) &&
+        matchesProfile(product, filters),
     )
-  }, [query, category])
+    if (filters.sort === 'price-ascending') results.sort((first, second) => first.price - second.price)
+    if (filters.sort === 'price-descending') results.sort((first, second) => second.price - first.price)
+    if (filters.sort === 'name') results.sort((first, second) => first.name.localeCompare(second.name))
+    return results
+  }, [query, category, filters])
+
+  const sortLabels = {
+    recommended: '',
+    'price-ascending': 'Price: low to high',
+    'price-descending': 'Price: high to low',
+    name: 'Name: A to Z',
+  }
+  const summary = [
+    filters.preference !== 'none' || filters.minProteinG !== null || filters.maxCarbsG !== null
+      ? describeProfile(filters)
+      : '',
+    filters.avoidIngredients.length > 0 ? `Avoid: ${filters.avoidIngredients.join(', ')}` : '',
+    sortLabels[filters.sort],
+  ].filter(Boolean).join(' · ') || 'No filters set'
+
+  function clearAll() {
+    setFilters(defaultFilters)
+    setQuery('')
+    setCategory('All foods')
+  }
 
   const rows: (typeof products)[] = []
   for (let i = 0; i < visible.length; i += 2) rows.push(visible.slice(i, i + 2))
@@ -58,20 +84,24 @@ export default function Shop() {
           <Text style={styles.bannerTags}>Vegan choices · Clear nutrition</Text>
         </View>
 
-        <View style={styles.categories}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll} contentContainerStyle={styles.categories}>
           {categories.map((c) => (
             <Chip key={c} label={c} selected={c === category} onPress={() => setCategory(c)} />
           ))}
-        </View>
+        </ScrollView>
 
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Explore your groceries</Text>
           <Chip label="Filters" onPress={() => router.push('/filters')} />
         </View>
-        <Text style={styles.applied}>Vegan preference applied</Text>
+        <Text style={styles.applied}>{summary}</Text>
+        <Text style={styles.applied}>{visible.length} {visible.length === 1 ? 'product' : 'products'}</Text>
 
         {rows.length === 0 ? (
-          <Text style={styles.empty}>No products match your search.</Text>
+          <View style={styles.emptyState}>
+            <Text style={styles.empty}>No products match your search and filters.</Text>
+            <Chip label="Clear all" onPress={clearAll} />
+          </View>
         ) : (
           rows.map((row) => (
             <View key={row[0].id} style={styles.row}>
@@ -152,10 +182,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.surface,
   },
-  categories: {
+  categoryScroll: {
     marginTop: 20,
+  },
+  categories: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    gap: 10,
   },
   sectionHeader: {
     marginTop: 13,
@@ -183,9 +215,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   empty: {
-    marginTop: 24,
     fontFamily: fonts.regular,
     fontSize: 14,
     color: colors.muted,
+  },
+  emptyState: {
+    marginTop: 24,
+    alignItems: 'flex-start',
+    gap: 16,
   },
 })
