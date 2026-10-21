@@ -1,18 +1,85 @@
-import { useLocalSearchParams } from 'expo-router'
-import Placeholder from '../../components/Placeholder'
+import { router, useLocalSearchParams } from 'expo-router'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import Button from '../../components/Button'
+import { dietaryStyles as ui, InfoCard } from '../../components/DietaryUI'
+import NutritionOverview from '../../components/NutritionOverview'
+import PackageArt, { packageLook } from '../../components/PackageArt'
+import QuantitySelector from '../../components/QuantitySelector'
+import Screen from '../../components/Screen'
+import SwipeToShop, { returnToShop } from '../../components/SwipeToShop'
+import { getProduct } from '../../data/products'
+import { matchesProfile } from '../../lib/match'
+import { profileExplanation } from '../../lib/profileExplanation'
+import { useCart } from '../../state/cart'
+import { useProfile } from '../../state/profile'
+import { colors, fonts } from '../../theme'
 
 export default function ProductDetail() {
   const { id } = useLocalSearchParams<{ id: string }>()
-  return (
-    <Placeholder
-      title={`Product details: ${id}`}
-      figma="06 Product details"
-      owner="Christine"
-      back={{ label: 'Shop', href: '/shop' }}
-      links={[
-        { label: 'Compare alternatives', href: `/compare/${id}` },
-        { label: 'Cart', href: '/cart' },
-      ]}
-    />
-  )
+  const product = getProduct(id)
+  const { profile } = useProfile()
+  const { addToCart, itemCount } = useCart()
+  const [quantities, setQuantities] = useState<Record<string, number>>({})
+  const [addedQuantity, setAddedQuantity] = useState(0)
+  const [addedId, setAddedId] = useState<string | null>(null)
+  if (!product) return <Screen back={{ label: 'Shop', href: '/shop' }}>
+    <Text style={ui.title}>Product not found</Text>
+    <Text style={ui.subtitle}>This product is not in our sample catalog.</Text>
+    <Button title="Browse groceries" onPress={() => router.replace('/shop')} />
+  </Screen>
+
+  const look = packageLook(product.id)
+  const matching = matchesProfile(product, profile)
+  const hasCriteria = profile.preference !== 'none' || profile.avoidIngredients.length > 0
+  const added = addedId === product.id
+  const quantity = quantities[product.id] ?? 1
+
+  return <SwipeToShop><Screen>
+    <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={12} style={styles.back}>
+      <Text style={styles.link}>‹ Shop</Text>
+    </Pressable>
+    <View style={[styles.art, { backgroundColor: look.background }]}>
+      <PackageArt label={look.label} bodyColor={look.bodyColor} width={171} height={130} lidHeight={30} labelSize={35} labelTop={32} subSize={16} subTop={84} />
+    </View>
+    <Text style={styles.title}>{product.name}</Text>
+    <Text style={ui.subtitle}>{product.category} · {product.nutrition.servingSize} serving</Text>
+    <View style={ui.row}>
+      <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+      <View style={styles.badge}><Text style={styles.badgeLabel}>{product.diet.includes('vegan') ? 'Vegan' : product.diet.includes('vegetarian') ? 'Vegetarian' : 'Diet unknown'}</Text></View>
+    </View>
+    <InfoCard title={!hasCriteria ? 'Explore your nutrition preferences' : matching ? 'Fits your dietary preferences' : 'Review your dietary preferences'}>
+      Nutrient highlights reflect your selections. Daily targets are set by you.
+    </InfoCard>
+    <View style={styles.reasons}>{profileExplanation(product, profile).map((reason) => <Text key={reason} style={ui.small}>{reason}</Text>)}</View>
+    <NutritionOverview key={product.id} nutrition={product.nutrition} profile={profile}
+      onEdit={() => router.push({ pathname: '/onboarding', params: { edit: 'true', returnProductId: product.id } })} />
+    <Text style={ui.small}>Sample catalog · Live Spoonacular data is not connected.</Text>
+    <Text style={[ui.small, styles.ingredients]}>Ingredients: {product.ingredients ? `${product.ingredients.join(', ')}.` : 'Unknown. Check the package label.'}</Text>
+    {product.allergenNote && <Text style={styles.allergen}>{product.allergenNote}</Text>}
+    <View style={ui.cta}>
+      <Button title="Compare alternatives" variant="secondary" onPress={() => router.push(`/compare/${product.id}`)} />
+      <View style={ui.row}>
+        <Text style={ui.label}>Quantity to buy</Text>
+        <QuantitySelector value={quantity} productName={product.name}
+          onChange={(value) => setQuantities((current) => ({ ...current, [product.id]: value }))} />
+      </View>
+      <Button title={`Add ${quantity} to cart · $${(product.price * quantity).toFixed(2)}`} onPress={() => { addToCart(product, quantity); setAddedId(product.id); setAddedQuantity(quantity) }} />
+      {added && <Text accessibilityLiveRegion="polite" style={ui.small}>{addedQuantity} {addedQuantity === 1 ? 'item' : 'items'} added to your cart.</Text>}
+      <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.push('/cart')} />
+    </View>
+  </Screen></SwipeToShop>
 }
+
+const styles = StyleSheet.create({
+  back: { alignSelf: 'flex-start' },
+  link: { color: colors.brand, fontFamily: fonts.bold, fontSize: 14 },
+  art: { marginTop: 8, height: 185, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  title: { fontFamily: fonts.bold, fontSize: 24, color: colors.brandDark },
+  price: { fontFamily: fonts.bold, fontSize: 28, color: colors.brandDark },
+  badge: { backgroundColor: colors.brand, borderRadius: 18, paddingHorizontal: 30, paddingVertical: 10 },
+  badgeLabel: { color: colors.surface, fontFamily: fonts.regular, fontSize: 12 },
+  reasons: { gap: 5 },
+  ingredients: { marginTop: 8 },
+  allergen: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18, color: '#805827' },
+})

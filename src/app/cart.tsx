@@ -2,7 +2,7 @@ import { router } from 'expo-router'
 import { Fragment } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import BackLink from '../components/BackLink'
+import SwipeToShop, { returnToShop } from '../components/SwipeToShop'
 import Button from '../components/Button'
 import PackageArt, { packageLook } from '../components/PackageArt'
 import { demoProfile } from '../data/profile'
@@ -21,9 +21,11 @@ export default function Cart() {
   const mismatched = items.filter((i) => !matchesProfile(i.product, profile)).length
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+    <SwipeToShop><SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <BackLink label="Shop" href="/shop" />
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={12} style={styles.shopLink}>
+          <Text style={styles.shopLabel}>‹ Shop</Text>
+        </Pressable>
         <Text style={styles.title}>Your basket</Text>
         <Text style={styles.subtitle}>
           {itemCount} {itemCount === 1 ? 'item' : 'items'} · Demonstration prices
@@ -34,7 +36,7 @@ export default function Cart() {
             <Text style={styles.emptyTitle}>Your basket is empty</Text>
             <Text style={styles.emptyBody}>Add groceries from the shop to get started.</Text>
             <View style={styles.emptyButton}>
-              <Button title="Browse groceries" onPress={() => router.navigate('/shop')} />
+              <Button title="Browse groceries" onPress={returnToShop} />
             </View>
           </View>
         ) : (
@@ -68,7 +70,7 @@ export default function Cart() {
           </>
         )}
       </ScrollView>
-    </SafeAreaView>
+    </SafeAreaView></SwipeToShop>
   )
 }
 
@@ -143,6 +145,8 @@ function SummaryRow({ label, value, style }: { label: string; value: string; sty
 }
 
 const styles = StyleSheet.create({
+  shopLink: { alignSelf: 'flex-start' },
+  shopLabel: { fontFamily: fonts.bold, fontSize: 16, color: colors.brand },
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
