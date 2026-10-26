@@ -29,7 +29,7 @@ export default function ProductDetail() {
     <Button title="Browse groceries" onPress={() => router.replace('/shop')} />
   </Screen>
 
-  const look = packageLook(product.id)
+  const look = packageLook(product)
   const matching = matchesProfile(product, profile)
   const hasCriteria = profile.preference !== 'none' || profile.avoidIngredients.length > 0
   const added = addedId === product.id

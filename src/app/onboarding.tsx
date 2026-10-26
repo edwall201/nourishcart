@@ -28,7 +28,7 @@ export default function Onboarding() {
   const [watched, setWatched] = useState(profile.watchedNutrients ?? defaultNutrients)
   const [targets, setTargets] = useState<Partial<Record<NutrientId, string>>>(() =>
     Object.fromEntries(Object.entries(profile.dailyTargets ?? {}).map(([key, value]) => [key, String(value)])))
-  const hasError = nutrients.some(({ id }) => watched.includes(id) && !validDailyTarget(targets[id] ?? ''))
+  const hasError = nutrients.some(({ id }) => !validDailyTarget(targets[id] ?? ''))
 
   function toggleNutrient(id: NutrientId) {
     setWatched((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id])
@@ -81,7 +81,7 @@ export default function Onboarding() {
       <TextInput accessibilityLabel="Ingredients to avoid" style={ui.input} placeholder="Add ingredients…" placeholderTextColor={colors.muted} value={avoid} onChangeText={setAvoid} autoCapitalize="none" />
       <Text style={ui.small}>Separate ingredients with commas, e.g. soy, wheat.</Text>
     </View>
-    <DailyTargetsEditor targets={targets} watchedNutrients={watched} onChange={setTargets} />
+    <DailyTargetsEditor targets={targets} onChange={setTargets} />
     {hasError && <Text accessibilityRole="alert" style={ui.small}>Daily targets must be positive numbers, or left blank.</Text>}
     <InfoCard title="Your preferences, your choice">Product nutrition is per serving. Missing data is marked Unknown. Total sugars and added sugars are different; this preview tracks total sugars.</InfoCard>
     <View style={ui.cta}><Button title={editing ? 'Save preferences' : 'Save & start shopping'} onPress={save} disabled={hasError} /></View>
