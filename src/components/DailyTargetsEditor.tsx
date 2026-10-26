@@ -16,12 +16,20 @@ export default function DailyTargetsEditor({ targets, watchedNutrients, onChange
   const [hiddenTargets, setHiddenTargets] = useState<NutrientId[]>([])
   const [pickerOpen, setPickerOpen] = useState(false)
   const [pending, setPending] = useState<NutrientId[]>([])
-  const available = nutrients.filter(({ id }) => watchedNutrients.includes(id) && hiddenTargets.includes(id))
+  const [addedTargets, setAddedTargets] = useState<NutrientId[]>(() =>
+    nutrients.filter(({ id }) => targets[id]?.trim()).map(({ id }) => id))
+  const selected = nutrients.filter(({ id }) => watchedNutrients.includes(id))
+  const defaults = selected.slice(0, 2).map(({ id }) => id)
+  const visible = selected.filter(({ id }) =>
+    !hiddenTargets.includes(id) && (defaults.includes(id) || addedTargets.includes(id)))
+  const available = selected.filter(({ id }) => !visible.some((nutrient) => nutrient.id === id))
 
   function addTargets() {
-    setHiddenTargets((current) => current.filter((id) => !pending.includes(id)))
-    setPickerOpen(false)
+    const ids = available.filter(({ id }) => pending.includes(id)).map(({ id }) => id)
+    setAddedTargets((current) => [...new Set([...current, ...ids])])
+    setHiddenTargets((current) => current.filter((id) => !ids.includes(id)))
     setPending([])
+    setPickerOpen(false)
   }
 
   function removeTarget(id: NutrientId) {
@@ -33,8 +41,8 @@ export default function DailyTargetsEditor({ targets, watchedNutrients, onChange
 
   return <View style={ui.section}>
     <Text style={styles.title}>Daily targets (optional)</Text>
-    <Text style={ui.small}>Fields follow the nutrients you selected above. Enter your own daily amounts, or leave them blank. Preferences never set amounts.</Text>
-    {nutrients.filter(({ id }) => watchedNutrients.includes(id) && !hiddenTargets.includes(id)).map((nutrient) => <View key={nutrient.id} style={styles.target}>
+    <Text style={ui.small}>Enter daily amounts for your selected nutrients, or leave blank.</Text>
+    {visible.map((nutrient) => <View key={nutrient.id} style={styles.target}>
       <View style={ui.row}>
         <Text style={styles.label}>{nutrient.label} · daily {nutrient.direction === 'limit' ? 'upper limit' : 'goal'} ({nutrient.unit})</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${nutrient.label} daily target`}
@@ -46,27 +54,25 @@ export default function DailyTargetsEditor({ targets, watchedNutrients, onChange
         value={targets[nutrient.id] ?? ''} onChangeText={(value) => onChange({ ...targets, [nutrient.id]: value })}
         keyboardType="decimal-pad" placeholder="Not set" placeholderTextColor={colors.muted} />
     </View>)}
-    {watchedNutrients.length === 0 && <Text style={ui.small}>Select nutrients above before adding daily targets.</Text>}
-    <Button title={available.length ? '+ Add daily target' : watchedNutrients.length ? 'All followed nutrients added' : 'Select nutrients above first'} variant="secondary"
+    <Button title="+ Add daily target" variant="secondary"
       disabled={available.length === 0} onPress={() => { Keyboard.dismiss(); setPending([]); setPickerOpen(true) }} />
-    <Text style={ui.small}>Only nutrients you follow above can have target fields. Remove clears the amount and hides its field; use + to add it again. Unchecking a nutrient above keeps its entered value.</Text>
 
     <Modal visible={pickerOpen} transparent animationType="fade" onRequestClose={() => setPickerOpen(false)}>
       <View style={styles.overlay}>
+        <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="Close nutrient list"
+          onPress={() => setPickerOpen(false)} />
         <View style={styles.dialog} accessibilityViewIsModal>
           <Text style={styles.title}>Add daily targets</Text>
-          <Text style={ui.small}>Choose from the nutrients you already follow. To use another nutrient, select it above first. Amounts stay blank until you enter them.</Text>
-          <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
-            {available.map((nutrient) => {
-              const selected = pending.includes(nutrient.id)
-              return <Pressable key={nutrient.id} accessibilityRole="checkbox" accessibilityState={{ checked: selected }}
-                accessibilityLabel={`${nutrient.label}, ${nutrient.unit}`}
-                onPress={() => setPending((current) => selected ? current.filter((id) => id !== nutrient.id) : [...current, nutrient.id])}
-                style={[styles.choice, selected && styles.selected]}>
-                <Text style={styles.label}>{nutrient.label} ({nutrient.unit})</Text>
-                <Text style={styles.check}>{selected ? '✓' : '+'}</Text>
-              </Pressable>
-            })}
+          <ScrollView style={styles.list} contentContainerStyle={styles.listContent} keyboardShouldPersistTaps="handled">
+            {available.map((nutrient) => <Pressable key={nutrient.id} accessibilityRole="checkbox"
+              accessibilityState={{ checked: pending.includes(nutrient.id) }}
+              accessibilityLabel={`${nutrient.label} daily target`}
+              onPress={() => setPending((current) => current.includes(nutrient.id)
+                ? current.filter((id) => id !== nutrient.id) : [...current, nutrient.id])}
+              style={[styles.choice, pending.includes(nutrient.id) && styles.selected]}>
+              <Text style={styles.label}>{nutrient.label} ({nutrient.unit})</Text>
+              <Text style={styles.check}>{pending.includes(nutrient.id) ? '✓' : '○'}</Text>
+            </Pressable>)}
           </ScrollView>
           <Button title={`Add selected targets (${pending.length})`} disabled={pending.length === 0} onPress={addTargets} />
           <Button title="Cancel" variant="secondary" onPress={() => setPickerOpen(false)} />
@@ -83,10 +89,10 @@ const styles = StyleSheet.create({
   remove: { minHeight: 44, justifyContent: 'center', paddingLeft: 8 },
   removeLabel: { fontFamily: fonts.medium, color: colors.muted, fontSize: 12 },
   overlay: { flex: 1, backgroundColor: 'rgba(23,61,50,0.45)', padding: 24, justifyContent: 'center' },
-  dialog: { maxHeight: '85%', padding: 20, gap: 12, borderRadius: 24, backgroundColor: colors.background },
+  dialog: { width: '100%', maxWidth: 360, alignSelf: 'center', maxHeight: '65%', padding: 20, gap: 12, borderRadius: 24, backgroundColor: colors.background },
   list: { flexShrink: 1 },
-  listContent: { gap: 8, paddingVertical: 8 },
-  choice: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 52, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   selected: { backgroundColor: colors.brandTint, borderColor: colors.brand },
   check: { fontFamily: fonts.bold, fontSize: 20, color: colors.brand },
+  listContent: { gap: 8, paddingVertical: 8 },
+  choice: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 52, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
 })

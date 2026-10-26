@@ -12,7 +12,7 @@ const ProfileContext = createContext<ProfileContextValue | null>(null)
 // Frontend prototype state. A fresh app session starts with the onboarding defaults.
 export function ProfileProvider({ children }: { children: ReactNode }) {
   const [profile, saveProfile] = useState<DietaryProfile>({
-    preference: 'vegan', avoidIngredients: [], minProteinG: null, maxCarbsG: null,
+    preference: 'none', avoidIngredients: [], minProteinG: null, maxCarbsG: null,
     watchedNutrients: defaultNutrients, dailyTargets: {},
   })
   return <ProfileContext.Provider value={{ profile, saveProfile }}>{children}</ProfileContext.Provider>
