@@ -1,171 +1,38 @@
 import type { Product } from '../types'
+import importedCatalog from '../../catalog/imported-products.json'
 
-// Sample catalog matching the Figma mockups. Replace with Spoonacular data later.
-//
-// Edge cases this data covers on purpose:
-// - upc: only some items have one (tofu, tempeh, greek-yogurt)
-// - ingredients: null (seitan, trail-mix)
-// - nutrition fields: null (seitan sugars, trail-mix all values)
-// - diet: vegan + vegetarian, vegetarian only (yogurt, eggs), none (meat, trail-mix)
-export const products: Product[] = [
-  {
-    id: 'tofu',
-    name: 'Organic firm tofu',
-    category: 'Plant proteins',
-    price: 3.49,
-    upc: '012345678905',
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '85 g', proteinG: 14, carbsG: 3, sugarsG: 0 },
-    ingredients: ['soybeans', 'water', 'calcium sulfate'],
-    allergenNote: 'Contains soy. Check the package label.',
-  },
-  {
-    id: 'seitan',
-    name: 'Original seitan',
-    category: 'Plant proteins',
-    price: 4.99,
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '85 g', proteinG: 18, carbsG: 7, sugarsG: null },
-    ingredients: null,
-    allergenNote: 'Contains wheat gluten. Check the package label.',
-  },
-  {
-    id: 'tempeh',
-    name: 'Original tempeh',
-    category: 'Plant proteins',
-    price: 4.29,
-    upc: '012345678912',
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '85 g', proteinG: 16, carbsG: 9, sugarsG: 0 },
-    ingredients: ['soybeans', 'brown rice', 'water', 'tempeh culture'],
-    allergenNote: 'Contains soy. Check the package label.',
-  },
-  {
-    id: 'edamame',
-    name: 'Shelled edamame',
-    category: 'Plant proteins',
-    price: 2.99,
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '85 g', proteinG: 9, carbsG: 7, sugarsG: 2 },
-    ingredients: ['soybeans'],
-    allergenNote: 'Contains soy. Check the package label.',
-  },
-  {
-    id: 'lentils',
-    name: 'Cooked green lentils',
-    category: 'Pantry',
-    price: 2.49,
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '100 g', proteinG: 9, carbsG: 20, sugarsG: 2 },
-    ingredients: ['green lentils', 'water'],
-    allergenNote: 'No major allergens listed. Check the package label.',
-  },
-  {
-    id: 'chickpeas',
-    name: 'Canned chickpeas',
-    category: 'Pantry',
-    price: 1.79,
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '100 g', proteinG: 7, carbsG: 22, sugarsG: 1 },
-    ingredients: ['chickpeas', 'water', 'salt'],
-    allergenNote: 'No major allergens listed. Check the package label.',
-  },
-  {
-    id: 'black-beans',
-    name: 'Canned black beans',
-    category: 'Pantry',
-    price: 1.59,
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '100 g', proteinG: 8, carbsG: 23, sugarsG: 0 },
-    ingredients: ['black beans', 'water', 'salt'],
-    allergenNote: 'No major allergens listed. Check the package label.',
-  },
-  {
-    id: 'oats',
-    name: 'Rolled oats',
-    category: 'Pantry',
-    price: 3.99,
-    // Not tagged gluten-free: regular oats are often cross-contaminated.
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '40 g dry', proteinG: 5, carbsG: 27, sugarsG: 1 },
-    ingredients: ['whole grain oats'],
-    allergenNote: 'May contain wheat from shared processing. Check the package label.',
-  },
-  {
-    id: 'brown-rice',
-    name: 'Brown rice',
-    category: 'Pantry',
-    price: 2.89,
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '45 g dry', proteinG: 3, carbsG: 34, sugarsG: 0 },
-    ingredients: ['whole grain brown rice'],
-    allergenNote: 'No major allergens listed. Check the package label.',
-  },
-  {
-    id: 'quinoa',
-    name: 'White quinoa',
-    category: 'Pantry',
-    price: 5.49,
-    diet: ['vegan', 'vegetarian'],
-    nutrition: { servingSize: '45 g dry', proteinG: 6, carbsG: 29, sugarsG: 1 },
-    ingredients: ['white quinoa'],
-    allergenNote: 'No major allergens listed. Check the package label.',
-  },
-  {
-    id: 'trail-mix',
-    name: 'Fruit and nut trail mix',
-    category: 'Pantry',
-    price: 6.49,
-    // Ingredients unknown, so no diet claim is made.
-    diet: [],
-    nutrition: { servingSize: '30 g', proteinG: null, carbsG: null, sugarsG: null },
-    ingredients: null,
-    allergenNote:
-      'May contain tree nuts and peanuts. Full allergen details unavailable. Check the package label.',
-  },
-  {
-    id: 'greek-yogurt',
-    name: 'Plain Greek yogurt',
-    category: 'Dairy & eggs',
-    price: 4.79,
-    upc: '012345678929',
-    diet: ['vegetarian'],
-    nutrition: { servingSize: '170 g', proteinG: 17, carbsG: 6, sugarsG: 4 },
-    ingredients: ['cultured pasteurized nonfat milk'],
-    allergenNote: 'Contains milk. Check the package label.',
-  },
-  {
-    id: 'eggs',
-    name: 'Large eggs',
-    category: 'Dairy & eggs',
-    price: 3.99,
-    diet: ['vegetarian'],
-    nutrition: { servingSize: '1 egg (50 g)', proteinG: 6, carbsG: 0, sugarsG: 0 },
-    ingredients: ['eggs'],
-    allergenNote: 'Contains egg. Check the package label.',
-  },
-  {
-    id: 'beef',
-    name: 'Lean ground beef',
-    category: 'Meat & poultry',
-    price: 7.99,
-    diet: [],
-    nutrition: { servingSize: '100 g raw', proteinG: 21, carbsG: 0, sugarsG: 0 },
-    ingredients: ['beef'],
-    allergenNote: 'No major allergens listed. Check the package label.',
-  },
-  {
-    id: 'chicken',
-    name: 'Chicken breast',
-    category: 'Meat & poultry',
-    price: 6.99,
-    diet: [],
-    nutrition: { servingSize: '100 g raw', proteinG: 23, carbsG: 0, sugarsG: 0 },
-    ingredients: ['chicken'],
-    allergenNote: 'No major allergens listed. Check the package label.',
-  },
+const reviewedFoods = [
+  { name: 'apple', id: 9003, category: 'Fruits', vegan: true, price: 0.49 },
+  { name: 'carrot', id: 11124, category: 'Vegetables', vegan: true, price: 0.29 },
+  { name: 'chicken breast', id: 5062, category: 'Meat & poultry', vegan: false, price: 1.49 },
+  { name: 'salmon', id: 15076, category: 'Seafood', vegan: false, price: 2.49 },
+  { name: 'banana', id: 9040, category: 'Fruits', vegan: true, price: 0.39 },
+  { name: 'broccoli', id: 11090, category: 'Vegetables', vegan: true, price: 0.79 },
+  { name: 'orange', id: 9200, category: 'Fruits', vegan: true, price: 0.59 },
+  { name: 'cauliflower', id: 11135, category: 'Vegetables', vegan: true, price: 0.69 },
+  { name: 'chicken wings', id: 5100, category: 'Meat & poultry', vegan: false, price: 0.99 },
+  { name: 'tilapia', id: 15261, category: 'Seafood', vegan: false, price: 1.29 },
 ]
 
+export const products: Product[] = reviewedFoods.map((food) => {
+  const record = importedCatalog.items.find((item) => item.query === food.name)
+  if (!record || record.status !== 'needs-review' || record.source.ingredientId !== food.id ||
+      record.source.matchedName !== food.name || record.product.nutrition.servingSize !== '100 g') {
+    throw new Error(`Missing or changed reviewed catalog entry: ${food.name}`)
+  }
+  return {
+    ...record.product,
+    name: food.name.charAt(0).toUpperCase() + food.name.slice(1),
+    category: food.category,
+    price: food.price,
+    diet: food.vegan ? ['vegan', 'vegetarian'] : [],
+    ingredients: [food.name],
+    allergenNote: 'Generic single-ingredient food, not a verified package label. Check preparation and allergens before use.',
+    source: 'spoonacular',
+    priceSource: 'demo',
+  }
+})
+
 export function getProduct(id: string): Product | undefined {
-  return products.find((p) => p.id === id)
+  return products.find((product) => product.id === id)
 }
