@@ -10,7 +10,7 @@ import { describeProfile, matchesProfile } from '../../lib/match'
 import { defaultFilters, useFilters } from '../../state/filters'
 import { colors, fonts } from '../../theme'
 
-const categories = ['All foods', 'Plant proteins', 'Pantry', 'Meat & poultry'] as const
+const categories = ['All foods', 'Fruits', 'Vegetables', 'Meat & poultry', 'Seafood'] as const
 type Category = (typeof categories)[number]
 
 export default function Shop() {

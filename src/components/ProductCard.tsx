@@ -21,6 +21,7 @@ export default function ProductCard({ product }: { product: Product }) {
     >
       <View style={[styles.art, { backgroundColor: look.background }]}>
         <PackageArt
+          imageUrl={product.imageUrl}
           label={look.label}
           bodyColor={look.bodyColor}
           width={72}
@@ -48,7 +49,10 @@ export default function ProductCard({ product }: { product: Product }) {
         </Text>
 
         <View style={styles.footer}>
-          <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+          <View>
+            <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+            {product.priceSource === 'demo' && <Text style={styles.demoPrice}>Demo / 100 g</Text>}
+          </View>
           <AddButton product={product} />
         </View>
       </View>
@@ -95,6 +99,7 @@ function AddButton({ product }: { product: Product }) {
 }
 
 const styles = StyleSheet.create({
+  demoPrice: { fontFamily: fonts.regular, fontSize: 10, color: colors.muted },
   card: {
     flex: 1,
     height: 268,
