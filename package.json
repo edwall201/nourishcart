@@ -8,7 +8,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:delivery": "tsx --test tests/geoapify.test.ts tests/deliveryLocation.test.ts"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
@@ -19,6 +20,7 @@
     "expo-font": "~57.0.4",
     "expo-haptics": "~57.0.3",
     "expo-linking": "~57.0.13",
+    "expo-location": "~57.0.22",
     "expo-router": "~57.0.27",
     "expo-status-bar": "~57.0.1",
     "react": "19.2.3",
@@ -29,9 +31,11 @@
     "react-native-web": "^0.21.2"
   },
   "devDependencies": {
+    "@types/node": "^22.20.5",
     "@types/react": "~19.2.2",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~57.0.2",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
   "private": true

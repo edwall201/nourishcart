@@ -4,6 +4,7 @@ import type { CartItem, Order, OrderStatus } from '../types'
 type PlaceOrderInput = {
   items: CartItem[]
   address: string
+  deliveryLocation?: Order['deliveryLocation']
   deliverySlot: string
   instructions?: string
   subtotal: number

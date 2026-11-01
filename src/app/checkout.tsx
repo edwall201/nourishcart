@@ -4,7 +4,8 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { SafeAreaView } from 'react-native-safe-area-context'
 import BackLink from '../components/BackLink'
 import Button from '../components/Button'
-import Chip from '../components/Chip'
+import DeliveryAddressField from '../components/DeliveryAddressField'
+import type { Coordinates } from '../lib/geoapify'
 import { DELIVERY_FEE, useCart } from '../state/cart'
 import { useOrders } from '../state/orders'
 import { colors, fonts } from '../theme'
@@ -16,21 +17,18 @@ export default function Checkout() {
   const { items, subtotal, clearCart } = useCart()
   const { placeOrder } = useOrders()
   const [address, setAddress] = useState('')
+  const [deliveryLocation, setDeliveryLocation] = useState<Coordinates | undefined>()
   const [slot, setSlot] = useState<string>(deliverySlots[0])
   const [instructions, setInstructions] = useState('')
-  const [locationNote, setLocationNote] = useState<string | null>(null)
 
   const canPlaceOrder = items.length > 0 && address.trim() !== ''
 
-  function handleUseLocation() {
-    // TODO: expo-location + Geoapify reverse geocoding, with a permission-denied fallback.
-    setLocationNote('Location lookup isn’t connected yet — type your address above.')
-  }
-
   function handlePlaceOrder() {
+    if (!canPlaceOrder) return
     const order = placeOrder({
       items,
       address: address.trim(),
+      deliveryLocation,
       deliverySlot: slot,
       instructions: instructions.trim() || undefined,
       subtotal,
@@ -52,18 +50,13 @@ export default function Checkout() {
         <Text style={styles.subtitle}>Confirm your address and delivery slot.</Text>
 
         <Text style={styles.fieldLabel}>Delivery address</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Search for your address"
-          placeholderTextColor={colors.brandDark}
+        <DeliveryAddressField
           value={address}
-          onChangeText={setAddress}
-          autoComplete="street-address"
-          textContentType="fullStreetAddress"
-          returnKeyType="done"
+          onChange={(text, coordinates) => {
+            setAddress(text)
+            setDeliveryLocation(coordinates)
+          }}
         />
-        <Chip label="Use my location" onPress={handleUseLocation} style={styles.locationButton} />
-        {locationNote && <Text style={styles.note}>{locationNote}</Text>}
 
         <Text style={styles.sectionTitle}>Delivery slot</Text>
         {deliverySlots.map((s, index) => {
@@ -150,10 +143,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 15,
     color: colors.brandDark,
-  },
-  locationButton: {
-    marginTop: 17,
-    width: 180,
   },
   note: {
     marginTop: 8,
