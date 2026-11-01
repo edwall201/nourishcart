@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import SwipeToShop, { returnToShop } from '../components/SwipeToShop'
 import Button from '../components/Button'
 import PackageArt, { packageLook } from '../components/PackageArt'
-import { demoProfile } from '../data/profile'
+import { useProfile } from '../state/profile'
 import { describeProfile, matchesProfile } from '../lib/match'
 import { DELIVERY_FEE, useCart } from '../state/cart'
 import { colors, fonts } from '../theme'
@@ -16,8 +16,7 @@ const money = (n: number) => `$${n.toFixed(2)}`
 // Figma 10 Cart. Spacing follows the 390 × 844 frame (status bar = top 47 pt).
 export default function Cart() {
   const { items, itemCount, subtotal, setQuantity } = useCart()
-  // TODO: use the saved dietary profile once onboarding persists it.
-  const profile = demoProfile
+  const { profile } = useProfile()
   const mismatched = items.filter((i) => !matchesProfile(i.product, profile)).length
 
   return (
@@ -89,6 +88,7 @@ function CartRow({ item, onChangeQuantity }: { item: CartItem; onChangeQuantity:
         style={[styles.art, { backgroundColor: look.background }]}
       >
         <PackageArt
+          imageUrl={product.imageUrl}
           label={look.label}
           bodyColor={look.bodyColor}
           width={41}

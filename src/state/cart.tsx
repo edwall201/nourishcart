@@ -1,5 +1,7 @@
-import { createContext, useContext, useMemo, useReducer, type ReactNode } from 'react'
+import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import type { CartItem, Product } from '../types'
+import { usePersistentState } from './usePersistentState'
+import { validCart } from './storageValidation'
 
 export const DELIVERY_FEE = 2.99
 
@@ -44,23 +46,27 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null)
 
-// TODO: persist cart locally (AsyncStorage) so it survives app restarts.
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, dispatch] = useReducer(reducer, [])
+  const [items, setItems, ready] = usePersistentState<CartItem[]>('@nourishcart/cart/v1', [], validCart)
 
   const value = useMemo<CartContextValue>(
     () => ({
       items,
       itemCount: items.reduce((n, i) => n + i.quantity, 0),
       subtotal: items.reduce((sum, i) => sum + i.product.price * i.quantity, 0),
-      addToCart: (product, quantity = 1) => dispatch({ type: 'add', product, quantity }),
-      setQuantity: (productId, quantity) => dispatch({ type: 'setQuantity', productId, quantity }),
-      removeFromCart: (productId) => dispatch({ type: 'remove', productId }),
-      clearCart: () => dispatch({ type: 'clear' }),
+      addToCart: (product, quantity = 1) => {
+        if (Number.isSafeInteger(quantity) && quantity > 0) setItems((current) => reducer(current, { type: 'add', product, quantity }))
+      },
+      setQuantity: (productId, quantity) => {
+        if (Number.isSafeInteger(quantity)) setItems((current) => reducer(current, { type: 'setQuantity', productId, quantity }))
+      },
+      removeFromCart: (productId) => setItems((current) => reducer(current, { type: 'remove', productId })),
+      clearCart: () => setItems([]),
     }),
-    [items],
+    [items, setItems],
   )
 
+  if (!ready) return null
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
 

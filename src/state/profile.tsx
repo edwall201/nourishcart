@@ -1,6 +1,8 @@
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { defaultNutrients } from '../data/nutrients'
 import type { DietaryProfile } from '../types'
+import { usePersistentState } from './usePersistentState'
+import { validProfile } from './storageValidation'
 
 type ProfileContextValue = {
   profile: DietaryProfile
@@ -9,12 +11,12 @@ type ProfileContextValue = {
 
 const ProfileContext = createContext<ProfileContextValue | null>(null)
 
-// Frontend prototype state. A fresh app session starts with the onboarding defaults.
 export function ProfileProvider({ children }: { children: ReactNode }) {
-  const [profile, saveProfile] = useState<DietaryProfile>({
+  const [profile, saveProfile, ready] = usePersistentState<DietaryProfile>('@nourishcart/profile/v1', {
     preference: 'vegan', avoidIngredients: [], minProteinG: null, maxCarbsG: null,
     watchedNutrients: defaultNutrients, dailyTargets: {},
-  })
+  }, validProfile)
+  if (!ready) return null
   return <ProfileContext.Provider value={{ profile, saveProfile }}>{children}</ProfileContext.Provider>
 }
 

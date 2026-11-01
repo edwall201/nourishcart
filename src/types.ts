@@ -20,6 +20,9 @@ export type Nutrition = {
 }
 
 export type Product = {
+  imageUrl?: string | null
+  source?: 'spoonacular'
+  priceSource?: 'demo'
   id: string
   name: string
   category: string

@@ -40,7 +40,7 @@ export default function ProductDetail() {
       <Text style={styles.link}>‹ Shop</Text>
     </Pressable>
     <View style={[styles.art, { backgroundColor: look.background }]}>
-      <PackageArt label={look.label} bodyColor={look.bodyColor} width={171} height={130} lidHeight={30} labelSize={35} labelTop={32} subSize={16} subTop={84} />
+      <PackageArt imageUrl={product.imageUrl} label={look.label} bodyColor={look.bodyColor} width={171} height={130} lidHeight={30} labelSize={35} labelTop={32} subSize={16} subTop={84} />
     </View>
     <Text style={styles.title}>{product.name}</Text>
     <Text style={ui.subtitle}>{product.category} · {product.nutrition.servingSize} serving</Text>
@@ -54,7 +54,9 @@ export default function ProductDetail() {
     <View style={styles.reasons}>{profileExplanation(product, profile).map((reason) => <Text key={reason} style={ui.small}>{reason}</Text>)}</View>
     <NutritionOverview key={product.id} nutrition={product.nutrition} profile={profile}
       onEdit={() => router.push({ pathname: '/onboarding', params: { edit: 'true', returnProductId: product.id } })} />
-    <Text style={ui.small}>Sample catalog · Live Spoonacular data is not connected.</Text>
+    <Text style={ui.small}>{product.source === 'spoonacular'
+      ? 'Source: Spoonacular ingredient snapshot. Nutrition and demo price per 100 g; preparation can change values.'
+      : 'Sample catalog with demonstration nutrition and prices.'}</Text>
     <Text style={[ui.small, styles.ingredients]}>Ingredients: {product.ingredients ? `${product.ingredients.join(', ')}.` : 'Unknown. Check the package label.'}</Text>
     {product.allergenNote && <Text style={styles.allergen}>{product.allergenNote}</Text>}
     <View style={ui.cta}>

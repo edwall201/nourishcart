@@ -1,5 +1,7 @@
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import type { DietaryProfile } from '../types'
+import { usePersistentState } from './usePersistentState'
+import { validFilters } from './storageValidation'
 
 export type SortOrder = 'recommended' | 'price-ascending' | 'price-descending' | 'name'
 
@@ -21,8 +23,9 @@ type FiltersContextValue = {
 const FiltersContext = createContext<FiltersContextValue | null>(null)
 
 export function FiltersProvider({ children }: { children: ReactNode }) {
-  const [filters, setFilters] = useState<ShoppingFilters>(defaultFilters)
+  const [filters, setFilters, ready] = usePersistentState<ShoppingFilters>('@nourishcart/filters/v1', defaultFilters, validFilters)
 
+  if (!ready) return null
   return <FiltersContext.Provider value={{ filters, setFilters }}>{children}</FiltersContext.Provider>
 }
 
