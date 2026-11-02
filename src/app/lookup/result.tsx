@@ -1,17 +1,25 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router'
-import { Text, StyleSheet } from 'react-native'
+import { useMemo } from 'react'
+import { ActivityIndicator, Text, StyleSheet, View } from 'react-native'
 import Button from '../../components/Button'
 import LookupMessage from '../../components/LookupMessage'
 import ProductCard from '../../components/ProductCard'
 import Screen from '../../components/Screen'
-import { products } from '../../data/products'
+import { useProducts } from '../../state/ProductsProvider'
 import { normalizeBarcode } from '../../lib/barcode'
 import { colors, fonts, fontSize } from '../../theme'
 
 export default function LookupResult() {
+  const { products, loading, error } = useProducts()
   const { barcode: raw } = useLocalSearchParams<{ barcode?: string | string[] }>()
   const barcode = typeof raw === 'string' ? normalizeBarcode(raw) : null
-  const product = barcode ? products.find(item => item.upc && normalizeBarcode(item.upc) === barcode) : undefined
+  const product = useMemo(
+    () => barcode ? products.find(item => item.upc && normalizeBarcode(item.upc) === barcode) : undefined,
+    [products, barcode],
+  )
+
+  if (loading) return <View style={styles.status}><ActivityIndicator color={colors.brand} /></View>
+  if (error) return <View style={styles.status}><Text style={styles.note}>Unable to load products: {error}</Text></View>
 
   if (!barcode) {
     return (
@@ -35,5 +43,6 @@ export default function LookupResult() {
 }
 
 const styles = StyleSheet.create({
+  status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   note: { fontFamily: fonts.regular, fontSize: fontSize.body, lineHeight: 22, color: colors.muted },
 })

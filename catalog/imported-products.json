@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "fetchedAt": "2026-10-26T15:59:24.720Z",
   "requestedCount": 30,
-  "complete": false,
+  "complete": true,
   "notes": "Review matches, preparation state, categories, diets, licensing and pricing before app integration. All nutrient amounts are for 100 g, not a recommended serving.",
   "items": [
     {
@@ -818,6 +818,210 @@
           "potassiumMg": 170,
           "calciumMg": 40,
           "ironMg": 0.47
+        }
+      }
+    },
+    {
+      "query": "scallops",
+      "status": "needs-review",
+      "source": {
+        "provider": "spoonacular",
+        "ingredientId": 10015172,
+        "matchedName": "scallops",
+        "matchMethod": "exact-name"
+      },
+      "product": {
+        "id": "ingredient-10015172",
+        "name": "scallops",
+        "category": "Uncategorized",
+        "price": null,
+        "imageUrl": "https://img.spoonacular.com/ingredients_250x250/scallops.jpg",
+        "diet": [],
+        "ingredients": null,
+        "nutrition": {
+          "servingSize": "100 g",
+          "proteinG": 12.06,
+          "carbsG": 3.18,
+          "sugarsG": 0,
+          "caloriesKcal": 69,
+          "fatG": 0.49,
+          "saturatedFatG": 0.13,
+          "fiberG": 0,
+          "sodiumMg": 392,
+          "cholesterolMg": 24,
+          "potassiumMg": 205,
+          "calciumMg": 6,
+          "ironMg": 0.38
+        }
+      }
+    },
+    {
+      "query": "nectarine",
+      "status": "needs-review",
+      "source": {
+        "provider": "spoonacular",
+        "ingredientId": 9191,
+        "matchedName": "nectarine",
+        "matchMethod": "exact-name"
+      },
+      "product": {
+        "id": "ingredient-9191",
+        "name": "nectarine",
+        "category": "Uncategorized",
+        "price": null,
+        "imageUrl": "https://img.spoonacular.com/ingredients_250x250/nectarines.jpg",
+        "diet": [],
+        "ingredients": null,
+        "nutrition": {
+          "servingSize": "100 g",
+          "proteinG": 1.06,
+          "carbsG": 9.18,
+          "sugarsG": 7.89,
+          "caloriesKcal": 39,
+          "fatG": 0.28,
+          "saturatedFatG": 0,
+          "fiberG": 1.5,
+          "sodiumMg": 13,
+          "cholesterolMg": 0,
+          "potassiumMg": 131,
+          "calciumMg": 2,
+          "ironMg": 0.3
+        }
+      }
+    },
+    {
+      "query": "red cabbage",
+      "status": "needs-review",
+      "source": {
+        "provider": "spoonacular",
+        "ingredientId": 11112,
+        "matchedName": "red cabbage",
+        "matchMethod": "exact-name"
+      },
+      "product": {
+        "id": "ingredient-11112",
+        "name": "red cabbage",
+        "category": "Uncategorized",
+        "price": null,
+        "imageUrl": "https://img.spoonacular.com/ingredients_250x250/red-cabbage.png",
+        "diet": [],
+        "ingredients": null,
+        "nutrition": {
+          "servingSize": "100 g",
+          "proteinG": 1.43,
+          "carbsG": 7.37,
+          "sugarsG": 3.83,
+          "caloriesKcal": 31,
+          "fatG": 0.16,
+          "saturatedFatG": 0.02,
+          "fiberG": 2.1,
+          "sodiumMg": 27,
+          "cholesterolMg": 0,
+          "potassiumMg": 243,
+          "calciumMg": 45,
+          "ironMg": 0.8
+        }
+      }
+    },
+    {
+      "query": "beef tenderloin",
+      "status": "needs-review",
+      "source": {
+        "provider": "spoonacular",
+        "ingredientId": 23372,
+        "matchedName": "beef tenderloin",
+        "matchMethod": "exact-name"
+      },
+      "product": {
+        "id": "ingredient-23372",
+        "name": "beef tenderloin",
+        "category": "Uncategorized",
+        "price": null,
+        "imageUrl": "https://img.spoonacular.com/ingredients_250x250/beef-tenderloin.png",
+        "diet": [],
+        "ingredients": null,
+        "nutrition": {
+          "servingSize": "100 g",
+          "proteinG": null,
+          "carbsG": null,
+          "sugarsG": null,
+          "caloriesKcal": null,
+          "fatG": null,
+          "saturatedFatG": null,
+          "fiberG": null,
+          "sodiumMg": null,
+          "cholesterolMg": null,
+          "potassiumMg": null,
+          "calciumMg": null,
+          "ironMg": null
+        }
+      }
+    },
+    {
+      "query": "mussels",
+      "status": "needs-review",
+      "source": {
+        "provider": "spoonacular",
+        "ingredientId": 15164,
+        "matchedName": "mussels",
+        "matchMethod": "exact-name"
+      },
+      "product": {
+        "id": "ingredient-15164",
+        "name": "mussels",
+        "category": "Uncategorized",
+        "price": null,
+        "imageUrl": "https://img.spoonacular.com/ingredients_250x250/mussels.jpg",
+        "diet": [],
+        "ingredients": null,
+        "nutrition": {
+          "servingSize": "100 g",
+          "proteinG": 6.07,
+          "carbsG": 1.88,
+          "sugarsG": 0,
+          "caloriesKcal": 43.86,
+          "fatG": 1.14,
+          "saturatedFatG": 0.22,
+          "fiberG": 0,
+          "sodiumMg": 145.86,
+          "cholesterolMg": 14.28,
+          "potassiumMg": 163.2,
+          "calciumMg": 13.26,
+          "ironMg": 2.01
+        }
+      }
+    },
+    {
+      "query": "brussels sprouts",
+      "status": "needs-review",
+      "source": {
+        "provider": "spoonacular",
+        "ingredientId": 11098,
+        "matchedName": "brussels sprouts",
+        "matchMethod": "exact-name"
+      },
+      "product": {
+        "id": "ingredient-11098",
+        "name": "brussels sprouts",
+        "category": "Uncategorized",
+        "price": null,
+        "imageUrl": "https://img.spoonacular.com/ingredients_250x250/brussels-sprouts.jpg",
+        "diet": [],
+        "ingredients": null,
+        "nutrition": {
+          "servingSize": "100 g",
+          "proteinG": 3.38,
+          "carbsG": 8.95,
+          "sugarsG": 2.2,
+          "caloriesKcal": 43,
+          "fatG": 0.3,
+          "saturatedFatG": 0.06,
+          "fiberG": 3.8,
+          "sodiumMg": 25,
+          "cholesterolMg": 0,
+          "potassiumMg": 389,
+          "calciumMg": 42,
+          "ironMg": 1.4
         }
       }
     }

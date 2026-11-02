@@ -1,21 +1,22 @@
 import { router, useLocalSearchParams } from 'expo-router'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { useMemo, useState } from 'react'
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native'
 import Button from '../../components/Button'
 import { dietaryStyles as ui } from '../../components/DietaryUI'
 import QuantitySelector from '../../components/QuantitySelector'
 import Screen from '../../components/Screen'
 import { defaultNutrients, formatAmount, nutrients } from '../../data/nutrients'
-import { getProduct, products } from '../../data/products'
+import { useProducts } from '../../state/ProductsProvider'
 import { useCart } from '../../state/cart'
 import type { Product } from '../../types'
 import { useProfile } from '../../state/profile'
 import { colors, fonts } from '../../theme'
 
 export default function Compare() {
+  const { products, getProduct, loading, error } = useProducts()
   const { id } = useLocalSearchParams<{ id: string }>()
-  const product = getProduct(id)
-  const alternatives = products.filter((item) => item.id !== id)
+  const product = useMemo(() => getProduct(id), [getProduct, id])
+  const alternatives = useMemo(() => products.filter((item) => item.id !== id), [products, id])
   const alternative = alternatives[0]
   const { profile } = useProfile()
   const { addToCart, itemCount } = useCart()
@@ -35,11 +36,14 @@ export default function Compare() {
     else router.replace(product ? `/product/${product.id}` : '/shop')
   }
 
+  if (loading) return <View style={styles.status}><ActivityIndicator color={colors.brand} /></View>
+  if (error) return <View style={styles.status}><Text style={ui.subtitle}>Unable to load products: {error}</Text></View>
+
   return <Screen>
     <Text style={ui.title}>Compare alternatives</Text>
     <Text style={ui.subtitle}>Compare price and nutrients per labeled serving. Serving sizes may differ.</Text>
     <Text style={ui.small}>Use − / + to choose how many items to buy. Nutrition stays per serving.</Text>
-    {!product ? <Text style={ui.label}>This product is not in the sample catalog.</Text>
+    {!product ? <><Text style={ui.title}>Product not found</Text><Text style={ui.label}>This product is not in the sample catalog.</Text></>
       : !alternative ? <Text style={ui.label}>No alternatives available yet.</Text>
         : <>
           <View style={styles.table}>
@@ -78,6 +82,7 @@ export default function Compare() {
 }
 
 const styles = StyleSheet.create({
+  status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   productHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: 6 },
   add: { minHeight: 28, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.brand, flexShrink: 0 },
   addLabel: { fontFamily: fonts.semibold, fontSize: 11, color: colors.surface },
