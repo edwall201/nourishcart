@@ -6,6 +6,7 @@ const object = (value: unknown): value is RecordValue => value !== null && typeo
 const nonnegative = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0
 const limit = (value: unknown) => value === null || nonnegative(value)
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every((item) => typeof item === 'string')
+const coordinate = (value: unknown, max: number) => typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= max
 const nutrientIds = new Set(['proteinG', 'carbsG', 'sugarsG', 'caloriesKcal', 'fatG', 'saturatedFatG', 'fiberG', 'sodiumMg', 'cholesterolMg', 'potassiumMg', 'calciumMg', 'ironMg'])
 
 export function validProfile(value: unknown): value is DietaryProfile {
@@ -44,6 +45,8 @@ export function validOrders(value: unknown): value is Order[] {
     typeof order.id === 'string' && /^NC-\d+$/.test(order.id) && validCart(order.items) && order.items.length > 0 &&
     typeof order.address === 'string' && typeof order.deliverySlot === 'string' &&
     (order.instructions === undefined || typeof order.instructions === 'string') &&
+    (order.deliveryLocation === undefined || (object(order.deliveryLocation) &&
+      coordinate(order.deliveryLocation.latitude, 90) && coordinate(order.deliveryLocation.longitude, 180))) &&
     nonnegative(order.subtotal) && nonnegative(order.deliveryFee) && nonnegative(order.total) &&
     typeof order.placedAt === 'string' && Number.isFinite(Date.parse(order.placedAt))) &&
     new Set(value.map((order) => order.id)).size === value.length

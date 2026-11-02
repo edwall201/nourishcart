@@ -6,7 +6,7 @@ Team: Ryan Huang, Christine Yang, Keying Jia, Edward Huang
 
 ## Getting started
 
-Requirements: Node 20+ and the **Expo Go** app on your phone (iOS App Store / Google Play).
+Requirements: Node 22 LTS or newer and the **Expo Go** app on your phone (iOS App Store / Google Play).
 
 ```bash
 npm ci          # install exact versions from package-lock.json
@@ -74,6 +74,46 @@ Some routes still render a `Placeholder` showing their Figma frame and owner. We
 Run `npm run web` or `npm start`. Follow Welcome → Build my dietary profile → Save & start shopping → choose a product. Use the Profile tab to review preferences, then Edit dietary preferences to change them. Saved settings update product nutrient highlights and dietary explanations within the current app session. Nutrition preference shortcuts only select displayed nutrients; they never assign amounts. Optional daily goals/upper limits are manually entered and start blank. Daily targets initially show Calories and Protein (plus existing saved targets); use + Add daily target to choose any additional nutrient from a dropdown. Targets are independent of nutrient highlights; Remove clears an amount and hides its field. Target selection never changes nutrient highlights. Preferences can always be customized with extra nutrient highlights. Only positive, finite targets can be saved. Changing highlights preserves previously entered daily targets.
 
 This is a frontend prototype using the existing sample catalog. Preferences are held in memory and reset when the app restarts; no backend or device persistence is connected. Product details supports tofu and seitan, marks missing information as Unknown, and uses the existing in-memory cart. Planned portions (0.5–10 servings) scale nutrient values and, when a personal target exists, show a contribution progress bar. Planned portions do not change cart quantities or record food intake. The bottom Compare alternatives button opens a modal with sample-catalog price and per-serving nutrient comparisons. Close it to return to the original product. Editing nutrients from a product returns to that product after saving; editing from Profile still returns to Profile. Swipe right on a product to return directly to Shop. Downstream cart/checkout routes remain at their existing implementation stage.
+
+## Delivery address and location (Edward)
+
+Checkout supports manual addresses, Geoapify address autocomplete, and foreground
+device location with Geoapify reverse geocoding. To enable lookup:
+
+1. Create a project/key in [Geoapify MyProjects](https://myprojects.geoapify.com/).
+2. Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_GEOAPIFY_API_KEY`.
+3. Restart Expo (`npm run ios` for the iOS simulator).
+
+The key is bundled into the client app by Expo; use a dedicated client key and
+configure restrictions appropriate to the target platform in Geoapify. Never
+commit `.env.local`. Without a key, checkout explains that lookup is unavailable
+and accepts a manually entered address.
+
+Typing at least three characters searches after 400 ms and shows up to five
+suggestions. Selecting a suggestion fills the address and saves its coordinates
+on the simulated order. Editing the address clears those coordinates. Manual
+entry remains available and does not require a suggestion or location permission.
+Suggestions are not proof that an address is deliverable; review the full street
+number and add the apartment/unit before placing an order.
+
+“Use my location” requests only foreground permission, gets one position, stops
+location updates, and sends the coordinates to Geoapify to fill an address. It can
+be cancelled; editing the address also cancels pending work. Permission denial,
+disabled location services, no results, network errors, rate limits, and timeouts
+leave the existing address intact and allow manual entry. Blocked permission
+provides an Open settings action. No background tracking is enabled. A custom
+native build must be rebuilt for permission configuration changes; Expo Go uses
+its own permission text.
+
+For an iOS simulator demo, choose a simulated location in Simulator → Features →
+Location before using location lookup. Test allow/deny permission, address
+selection, editing after selection, offline lookup, and manual checkout. Orders,
+including their coordinates, are saved on the device and survive app restarts.
+
+Run `npm run test:delivery`, `npm run typecheck`, and `npm run lint` for checks.
+API references: [Expo Location](https://docs.expo.dev/versions/v58.0.0/sdk/location/),
+[Geoapify autocomplete](https://apidocs.geoapify.com/docs/geocoding/address-autocomplete/),
+[reverse geocoding](https://apidocs.geoapify.com/docs/geocoding/reverse-geocoding/).
 
 ## Workflow
 

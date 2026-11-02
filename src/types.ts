@@ -55,6 +55,7 @@ export type Order = {
   id: string // e.g. "NC-1042"
   items: CartItem[]
   address: string
+  deliveryLocation?: { latitude: number; longitude: number }
   deliverySlot: string
   instructions?: string
   subtotal: number

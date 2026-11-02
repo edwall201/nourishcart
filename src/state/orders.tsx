@@ -6,6 +6,7 @@ import { validOrders } from './storageValidation'
 type PlaceOrderInput = {
   items: CartItem[]
   address: string
+  deliveryLocation?: Order['deliveryLocation']
   deliverySlot: string
   instructions?: string
   subtotal: number

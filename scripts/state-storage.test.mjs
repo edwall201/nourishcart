@@ -52,4 +52,8 @@ test('order validation preserves historical products and rejects invalid records
   assert.equal(validOrders([{ ...order, total: -1 }]), false)
   assert.equal(validOrders([{ ...order, items: [] }]), false)
   assert.equal(validOrders([order, order]), false)
+  assert.equal(validOrders([{ ...order, deliveryLocation: { latitude: 35.99, longitude: -78.9 } }]), true)
+  for (const deliveryLocation of [null, { latitude: 91, longitude: 0 }, { latitude: 0, longitude: '0' }]) {
+    assert.equal(validOrders([{ ...order, deliveryLocation }]), false)
+  }
 })
