@@ -1,12 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router'
-import { useState } from 'react'
-import { StyleSheet, Text, TextInput, View } from 'react-native'
+import { useMemo, useState } from 'react'
+import { ActivityIndicator, StyleSheet, Text, TextInput, View } from 'react-native'
 import Button from '../components/Button'
 import Chip from '../components/Chip'
 import DailyTargetsEditor from '../components/DailyTargetsEditor'
 import { dietaryStyles as ui, InfoCard } from '../components/DietaryUI'
 import Screen from '../components/Screen'
-import { getProduct } from '../data/products'
+import { useProducts } from '../state/ProductsProvider'
 import { defaultNutrients, nutrients, nutritionPresets, validDailyTarget, type NutrientId } from '../data/nutrients'
 import { useProfile } from '../state/profile'
 import { colors } from '../theme'
@@ -19,8 +19,12 @@ const options: { value: DietaryPreference; label: string }[] = [
 ]
 
 export default function Onboarding() {
+  const { getProduct, loading, error } = useProducts()
   const { edit, returnProductId } = useLocalSearchParams<{ edit?: string; returnProductId?: string }>()
-  const returnProduct = typeof returnProductId === 'string' ? getProduct(returnProductId) : undefined
+  const returnProduct = useMemo(
+    () => typeof returnProductId === 'string' ? getProduct(returnProductId) : undefined,
+    [getProduct, returnProductId],
+  )
   const editing = edit === 'true'
   const { profile, saveProfile } = useProfile()
   const [preference, setPreference] = useState(profile.preference)
@@ -50,6 +54,9 @@ export default function Onboarding() {
     if (returnProduct) router.dismissTo(`/product/${returnProduct.id}`)
     else router.replace(editing ? '/profile' : '/shop')
   }
+
+  if (loading) return <View style={styles.status}><ActivityIndicator color={colors.brand} /></View>
+  if (error) return <View style={styles.status}><Text style={ui.subtitle}>Unable to load products: {error}</Text></View>
 
   return <Screen back={{ label: returnProduct ? 'Product' : editing ? 'Profile' : 'Welcome', href: returnProduct ? `/product/${returnProduct.id}` : editing ? '/profile' : '/' }}>
     <Text style={ui.title}>Your food, your way</Text>
@@ -89,6 +96,7 @@ export default function Onboarding() {
 }
 
 const styles = StyleSheet.create({
+  status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingHorizontal: 17 },
 })

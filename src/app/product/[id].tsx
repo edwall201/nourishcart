@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { useMemo, useState } from 'react'
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native'
 import Button from '../../components/Button'
 import { dietaryStyles as ui, InfoCard } from '../../components/DietaryUI'
 import NutritionOverview from '../../components/NutritionOverview'
@@ -8,7 +8,7 @@ import PackageArt, { packageLook } from '../../components/PackageArt'
 import QuantitySelector from '../../components/QuantitySelector'
 import Screen from '../../components/Screen'
 import SwipeToShop, { returnToShop } from '../../components/SwipeToShop'
-import { getProduct } from '../../data/products'
+import { useProducts } from '../../state/ProductsProvider'
 import { matchesProfile } from '../../lib/match'
 import { profileExplanation } from '../../lib/profileExplanation'
 import { useCart } from '../../state/cart'
@@ -16,13 +16,16 @@ import { useProfile } from '../../state/profile'
 import { colors, fonts } from '../../theme'
 
 export default function ProductDetail() {
+  const { getProduct, loading, error } = useProducts()
   const { id } = useLocalSearchParams<{ id: string }>()
-  const product = getProduct(id)
+  const product = useMemo(() => getProduct(id), [getProduct, id])
   const { profile } = useProfile()
   const { addToCart, itemCount } = useCart()
   const [quantities, setQuantities] = useState<Record<string, number>>({})
   const [addedQuantity, setAddedQuantity] = useState(0)
   const [addedId, setAddedId] = useState<string | null>(null)
+  if (loading) return <View style={styles.status}><ActivityIndicator color={colors.brand} /></View>
+  if (error) return <View style={styles.status}><Text style={ui.subtitle}>Unable to load products: {error}</Text></View>
   if (!product) return <Screen back={{ label: 'Shop', href: '/shop' }}>
     <Text style={ui.title}>Product not found</Text>
     <Text style={ui.subtitle}>This product is not in our sample catalog.</Text>
@@ -74,6 +77,7 @@ export default function ProductDetail() {
 }
 
 const styles = StyleSheet.create({
+  status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   back: { alignSelf: 'flex-start' },
   link: { color: colors.brand, fontFamily: fonts.bold, fontSize: 14 },
   art: { marginTop: 8, height: 185, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },

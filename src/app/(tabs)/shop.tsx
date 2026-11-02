@@ -1,11 +1,11 @@
 import { router } from 'expo-router'
 import { useMemo, useState } from 'react'
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import CartButton from '../../components/CartButton'
 import Chip from '../../components/Chip'
 import ProductCard from '../../components/ProductCard'
-import { products } from '../../data/products'
+import { useProducts } from '../../state/ProductsProvider'
 import { describeProfile, matchesProfile } from '../../lib/match'
 import { defaultFilters, useFilters } from '../../state/filters'
 import { colors, fonts } from '../../theme'
@@ -14,6 +14,7 @@ const categories = ['All foods', 'Fruits', 'Vegetables', 'Meat & poultry', 'Seaf
 type Category = (typeof categories)[number]
 
 export default function Shop() {
+  const { products, loading, error } = useProducts()
   const { filters, setFilters } = useFilters()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<Category>('All foods')
@@ -30,7 +31,7 @@ export default function Shop() {
     if (filters.sort === 'price-descending') results.sort((first, second) => second.price - first.price)
     if (filters.sort === 'name') results.sort((first, second) => first.name.localeCompare(second.name))
     return results
-  }, [query, category, filters])
+  }, [products, query, category, filters])
 
   const sortLabels = {
     recommended: '',
@@ -54,6 +55,13 @@ export default function Shop() {
 
   const rows: (typeof products)[] = []
   for (let i = 0; i < visible.length; i += 2) rows.push(visible.slice(i, i + 2))
+
+  if (loading) return <SafeAreaView style={[styles.safeArea, styles.status]} edges={['top']}>
+    <ActivityIndicator color={colors.brand} />
+  </SafeAreaView>
+  if (error) return <SafeAreaView style={[styles.safeArea, styles.status]} edges={['top']}>
+    <Text style={styles.empty}>Unable to load products: {error}</Text>
+  </SafeAreaView>
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
@@ -118,6 +126,7 @@ export default function Shop() {
 }
 
 const styles = StyleSheet.create({
+  status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
