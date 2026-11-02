@@ -17,7 +17,7 @@ export default function OrderConfirmation() {
   const continueShopping = () => router.navigate('/shop')
 
   if (!order) {
-    // e.g. the app was reloaded and simulated orders aren't persisted yet.
+    // e.g. an unknown id, or saved orders were discarded because they failed validation.
     return (
       <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
         <ScrollView contentContainerStyle={styles.content}>

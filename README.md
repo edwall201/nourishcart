@@ -107,11 +107,11 @@ its own permission text.
 
 For an iOS simulator demo, choose a simulated location in Simulator → Features →
 Location before using location lookup. Test allow/deny permission, address
-selection, editing after selection, offline lookup, and manual checkout. Orders
-and coordinates are still kept only in memory and cleared on app restart.
+selection, editing after selection, offline lookup, and manual checkout. Orders,
+including their coordinates, are saved on the device and survive app restarts.
 
 Run `npm run test:delivery`, `npm run typecheck`, and `npm run lint` for checks.
-API references: [Expo Location](https://docs.expo.dev/versions/v57.0.0/sdk/location/),
+API references: [Expo Location](https://docs.expo.dev/versions/v58.0.0/sdk/location/),
 [Geoapify autocomplete](https://apidocs.geoapify.com/docs/geocoding/address-autocomplete/),
 [reverse geocoding](https://apidocs.geoapify.com/docs/geocoding/reverse-geocoding/).
 
