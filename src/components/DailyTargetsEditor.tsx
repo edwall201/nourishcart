@@ -67,6 +67,7 @@ const styles = StyleSheet.create({
   removeLabel: { fontFamily: fonts.medium, color: colors.muted, fontSize: 12 },
   addButton: { minHeight: 52, padding: 14, borderWidth: 1, borderColor: colors.brand, borderRadius: 12, justifyContent: 'center' },
   dropdown: { maxHeight: 260, borderWidth: 1, borderColor: colors.border, borderRadius: 12 },
-  choice: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 52, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   check: { fontFamily: fonts.bold, fontSize: 20, color: colors.brand },
+  listContent: { gap: 8, paddingVertical: 8 },
+  choice: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 52, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
 })

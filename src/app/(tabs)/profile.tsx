@@ -1,7 +1,7 @@
 import { router } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
 import Button from '../../components/Button'
-import { dietaryStyles as ui, InfoCard } from '../../components/DietaryUI'
+import { dietaryStyles as ui } from '../../components/DietaryUI'
 import { defaultNutrients, formatAmount, nutrients } from '../../data/nutrients'
 import Screen from '../../components/Screen'
 import { useProfile } from '../../state/profile'
@@ -34,7 +34,6 @@ export default function Profile() {
       <Text style={ui.label}>Ingredients to avoid</Text>
       <Text style={ui.input}>{profile.avoidIngredients.join(', ') || 'None selected'}</Text>
     </View>
-    <View style={ui.section}><InfoCard title="Make informed comparisons">Unknown data is clearly marked.</InfoCard></View>
     <View style={ui.cta}><Button title="Edit dietary preferences" onPress={() => router.push('/onboarding?edit=true')} /></View>
   </Screen>
 }
