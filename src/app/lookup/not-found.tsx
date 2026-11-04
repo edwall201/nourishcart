@@ -10,7 +10,7 @@ export default function LookupNotFound() {
   return (
     <Screen back={{ label: 'Scan', href: '/scan' }}>
       <LookupMessage title="Product not found">
-        {barcode ? `Barcode ${barcode} is not in our demonstration catalog.` : 'No product barcode was provided.'} Live product lookup is not connected yet. Check the digits or try another product.
+        {barcode ? `Barcode ${barcode} is not saved in our catalog.` : 'No product barcode was provided.'} Check the digits or try another product.
       </LookupMessage>
       <Button title="Scan again" onPress={() => router.dismissTo('/scan')} />
       <Button title="Enter barcode manually" variant="secondary" onPress={() => router.replace('/lookup/manual')} />

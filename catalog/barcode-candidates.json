@@ -1,0 +1,3820 @@
+{
+  "schemaVersion": 1,
+  "provider": "spoonacular",
+  "endpoint": "/food/ingredients/map",
+  "requestedCount": 30,
+  "complete": true,
+  "notes": "Packaged-product candidates, not verified matches to the generic ingredient catalog. Check product name, preparation and package before using. Barcode validation checks format and check digit only.",
+  "items": [
+    {
+      "query": "apple",
+      "fetchedAt": "2026-10-28T19:16:30.423Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 23883,
+          "title": "Chiquita Juicy Red Apple Bites, 2 oz, 5 count",
+          "upc": "074904201719",
+          "barcodeValid": true
+        },
+        {
+          "productId": 61696,
+          "title": "Andersons Maple Syrup Andersons  Apple Syrup, 12 oz",
+          "upc": "030576100125",
+          "barcodeValid": true
+        },
+        {
+          "productId": 7707,
+          "title": "Peeled Peeled  Apple Clusters, 2.1 oz",
+          "upc": "185889000836",
+          "barcodeValid": true
+        },
+        {
+          "productId": 34093,
+          "title": "White House Spiced Apple Rings",
+          "upc": "043600000407",
+          "barcodeValid": true
+        },
+        {
+          "productId": 41584,
+          "title": "Lucky Leaf Red Spiced Apple Rings, 14.5 Oz",
+          "upc": "028500130751",
+          "barcodeValid": true
+        },
+        {
+          "productId": 35340,
+          "title": "Musselman's Red Spiced Apple Rings, 14.5 oz",
+          "upc": "037323139094",
+          "barcodeValid": true
+        },
+        {
+          "productId": 110673,
+          "title": "Hot Kid Rice Biscuits",
+          "upc": "686352840992",
+          "barcodeValid": true
+        },
+        {
+          "productId": 12006,
+          "title": "Baker Naturals Pie Filling, Apple, 25.5 Oz",
+          "upc": "041725107254",
+          "barcodeValid": true
+        },
+        {
+          "productId": 43048,
+          "title": "Newman's Own Organics Licorice Twists, Sour Apple, 5 Oz Packages",
+          "upc": "757645018500",
+          "barcodeValid": true
+        },
+        {
+          "productId": 39140,
+          "title": "Grandma Hoerners Big Slice Fit Apples, 4.5 oz",
+          "upc": "018522031556",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14636,
+          "title": "Dole Fruit Bowls Apples - Diced in 100% Juice",
+          "upc": "038900020705",
+          "barcodeValid": true
+        },
+        {
+          "productId": 57971,
+          "title": "LAFFY TAFFY Rope Sour Apple 0.81 oz. Pack",
+          "upc": "028000778965",
+          "barcodeValid": true
+        },
+        {
+          "productId": 38201,
+          "title": "Manischewitz Cake Mix, Apple Crumb, 12 Oz",
+          "upc": "072700007115",
+          "barcodeValid": true
+        },
+        {
+          "productId": 10356,
+          "title": "Grandma Hoerners Big Slice Pure Apples, 4.5 oz",
+          "upc": "018522031440",
+          "barcodeValid": true
+        },
+        {
+          "productId": 35370,
+          "title": "Chiquita Chiquita Bites Apple, 4 ea",
+          "upc": "074904201726",
+          "barcodeValid": true
+        },
+        {
+          "productId": 15360,
+          "title": "Bob Evans Tasteful Sides Glazed Apples, 20 oz",
+          "upc": "075900005585",
+          "barcodeValid": true
+        },
+        {
+          "productId": 125659,
+          "title": "Dippin' Stix Sliced Apples - Caramel",
+          "upc": "649632000806",
+          "barcodeValid": true
+        },
+        {
+          "productId": 40483,
+          "title": "Crunch Pak Dipperz Sweet Apples with Caramel Dip",
+          "upc": "732313000049",
+          "barcodeValid": true
+        },
+        {
+          "productId": 40497,
+          "title": "Crunch Pak Dipperz Sweet Apples With Chocolate Dip",
+          "upc": "732313000063",
+          "barcodeValid": true
+        },
+        {
+          "productId": 107351,
+          "title": "Dippin' Stix Sliced Apples - Yogurt Fruit Dip",
+          "upc": "649632000820",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "carrot",
+      "fetchedAt": "2026-10-28T19:16:43.124Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 72679,
+          "title": "Bolthouse Farms Carrots - Chips",
+          "upc": "071464172091",
+          "barcodeValid": true
+        },
+        {
+          "productId": 21469,
+          "title": "Green Giant Julienne Cut Carrots",
+          "upc": "605806124013",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78147,
+          "title": "Pictsweet Farms® Simple Harvest Sliced Carrots 12 oz. Bag",
+          "upc": "070560933322",
+          "barcodeValid": true
+        },
+        {
+          "productId": 36460,
+          "title": "vegetable",
+          "upc": "033383660004",
+          "barcodeValid": true
+        },
+        {
+          "productId": 15012,
+          "title": "Grimmway Farms Shredded Carrots",
+          "upc": "078783506101",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72677,
+          "title": "Manns Packing Manns Sunny Shores Broccoli &amp; Carrots, 12 oz",
+          "upc": "716519013058",
+          "barcodeValid": true
+        },
+        {
+          "productId": 81765,
+          "title": "Goya Goya  Sliced Carrots, 14.5 oz",
+          "upc": "041331125734",
+          "barcodeValid": true
+        },
+        {
+          "productId": 21931,
+          "title": "Del Monte Sliced Carrots, 14.5 Oz",
+          "upc": "024000162995",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14336,
+          "title": "S&w Carrots - Sliced",
+          "upc": "011194284565",
+          "barcodeValid": true
+        },
+        {
+          "productId": 16768,
+          "title": "S&WÂ® Julienne Fancy French Style Carrots 14.5 oz. Can",
+          "upc": "011194290580",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14338,
+          "title": "The Allens Carrots - Sliced Tiny Tender",
+          "upc": "034700934112",
+          "barcodeValid": true
+        },
+        {
+          "productId": 63981,
+          "title": "Del Monte Peas & Carrots, Canned Vegetables, 14.5 oz Can",
+          "upc": "024000163114",
+          "barcodeValid": true
+        },
+        {
+          "productId": 21807,
+          "title": "Del Monte Harvest Selects Peas & Carrots, 8.5 Oz",
+          "upc": "024000013204",
+          "barcodeValid": true
+        },
+        {
+          "productId": 28520,
+          "title": "American Roland Roland Belgian Carrots, 88 oz",
+          "upc": "041224432307",
+          "barcodeValid": true
+        },
+        {
+          "productId": 49661,
+          "title": "Le Sueur Whole Tender Baby Carrots, 15 Oz",
+          "upc": "020000113074",
+          "barcodeValid": true
+        },
+        {
+          "productId": 40672,
+          "title": "S&W Premium Peas & Carrots, 14.5 Oz",
+          "upc": "011194327552",
+          "barcodeValid": true
+        },
+        {
+          "productId": 13969,
+          "title": "La Costena Pickled Sliced Carrots, 14.1 Oz",
+          "upc": "076397202181",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72517,
+          "title": "Empacadora San Marcos San Marcos Carrots, 11 oz",
+          "upc": "074234831136",
+          "barcodeValid": true
+        },
+        {
+          "productId": 80135,
+          "title": "Embasa Carrots - In Escabeche",
+          "upc": "075386012909",
+          "barcodeValid": true
+        },
+        {
+          "productId": 30102,
+          "title": "Glory Foods Seasoned Southern Style Honey Carrots, Canned Vegetables, 15.5 oz",
+          "upc": "736393502141",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "chicken breast",
+      "fetchedAt": "2026-10-28T19:16:43.361Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 178233,
+          "title": "Bell & Evans Chicken Breasts Boneless Skinless",
+          "upc": "159092001348",
+          "barcodeValid": true
+        },
+        {
+          "productId": 178553,
+          "title": "Empire Kosher Chicken Breasts Boneless Skinless",
+          "upc": "212570400009",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14417,
+          "title": "Just Bare Chicken Breast Fillets",
+          "upc": "024105590051",
+          "barcodeValid": true
+        },
+        {
+          "productId": 41291,
+          "title": "Tyson Chicken Breast Tenderloins All Natural",
+          "upc": "023700162229",
+          "barcodeValid": true
+        },
+        {
+          "productId": 34041,
+          "title": "Tyson Boneless Skineless Chicken Breast, 5 lb (Frozen)",
+          "upc": "023700543929",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6613,
+          "title": "Perdue Perdue Perfect Portions Chicken Breasts, 24 oz",
+          "upc": "072745068393",
+          "barcodeValid": true
+        },
+        {
+          "productId": 162972,
+          "title": "Valley Fresh Chicken Breast - 100% Natural in Water",
+          "upc": "074785032839",
+          "barcodeValid": true
+        },
+        {
+          "productId": 89389,
+          "title": "Hormel No Salt Added Premium Chicken Breast, in Water, 5 oz Can",
+          "upc": "037600169011",
+          "barcodeValid": true
+        },
+        {
+          "productId": 70513,
+          "title": "Tyson® White Premium Chunk Chicken Breast, 12.5 oz.",
+          "upc": "023700038234",
+          "barcodeValid": true
+        },
+        {
+          "productId": 137863,
+          "title": "VALLEY FRESH 100% Natural Premium White Chunk Chicken Breast, 5 oz",
+          "upc": "074785052806",
+          "barcodeValid": true
+        },
+        {
+          "productId": 15673,
+          "title": "HORMEL Premium Chicken Breast, 10 oz",
+          "upc": "037600369749",
+          "barcodeValid": true
+        },
+        {
+          "productId": 178259,
+          "title": "Perdue Chicken Breasts Boneless Skinless - 5 CT",
+          "upc": "072745068676",
+          "barcodeValid": true
+        },
+        {
+          "productId": 49089,
+          "title": "Tyson Chicken Breast Chunks",
+          "upc": "023700029188",
+          "barcodeValid": true
+        },
+        {
+          "productId": 178228,
+          "title": "Tyson® Grilled & Ready® Chicken Breast Chunks 6 oz. Bag",
+          "upc": "023700031440",
+          "barcodeValid": true
+        },
+        {
+          "productId": 177820,
+          "title": "Tyson Chicken Breast Tenders",
+          "upc": "023700028495",
+          "barcodeValid": true
+        },
+        {
+          "productId": 41315,
+          "title": "Hillshire Farm® Ultra Thin Sliced Deli Lunch Meat, Rotisserie Seasoned Chicken Breast, 9 oz",
+          "upc": "044500977509",
+          "barcodeValid": true
+        },
+        {
+          "productId": 51400,
+          "title": "Any'tizers Chicken Breast Chunks - with General Tso Sauce",
+          "upc": "023700020284",
+          "barcodeValid": true
+        },
+        {
+          "productId": 147204,
+          "title": "InnovAsian Orange Chicken Frozen Asian Meal, 18 oz",
+          "upc": "695119120109",
+          "barcodeValid": true
+        },
+        {
+          "productId": 79673,
+          "title": "Perdue Baked Homestyle Chicken Breast Cutlets",
+          "upc": "072745001659",
+          "barcodeValid": true
+        },
+        {
+          "productId": 147132,
+          "title": "White Castle Sliders Chicken Breast",
+          "upc": "082988040087",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "salmon",
+      "fetchedAt": "2026-10-28T19:16:43.559Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 19609,
+          "title": "Raincoast Trading Raincoast Trading  Salmon, 5.65 oz",
+          "upc": "810757005629",
+          "barcodeValid": true
+        },
+        {
+          "productId": 24459,
+          "title": "Crown Prince Pink Salmon, 7.5 Oz.",
+          "upc": "073230008962",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78207,
+          "title": "PINK BTY PNK SLMN PC CAN",
+          "upc": "073030103508",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78189,
+          "title": "Rubinstein's Red Salmon",
+          "upc": "072900001333",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78184,
+          "title": "Deming's Salmon - Pink Skinless & Boneless Wild Alaskan",
+          "upc": "021100012212",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78176,
+          "title": "Pillar Rock Fancy Wild Alaskan Pink Salmon 14.75 Oz Can",
+          "upc": "073030103140",
+          "barcodeValid": true
+        },
+        {
+          "productId": 90031,
+          "title": "Ocean Beauty Seafoods Pillar Rock  Red Salmon, 14.75 oz",
+          "upc": "073030101702",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78200,
+          "title": "Wild Planet Wild Pink Salmon, 6 Oz.",
+          "upc": "829696000473",
+          "barcodeValid": true
+        },
+        {
+          "productId": 51145,
+          "title": "Rushing Waters Atlantic Salmon",
+          "upc": "653298200111",
+          "barcodeValid": true
+        },
+        {
+          "productId": 85252,
+          "title": "Ducktrap Smoked Atlantic Salmon",
+          "upc": "082674038534",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67845,
+          "title": "Echo Falls Salmon - Smoked Scottish",
+          "upc": "048313772047",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67784,
+          "title": "Salmolux Salmolux  Wild Alaskan Salmon, 1 lb",
+          "upc": "016468420618",
+          "barcodeValid": true
+        },
+        {
+          "productId": 85234,
+          "title": "Ducktrap River Salmon",
+          "upc": "082674038923",
+          "barcodeValid": true
+        },
+        {
+          "productId": 34398,
+          "title": "Morey's Wild Salmon Fillets Wood Roasted - 2 CT",
+          "upc": "015292204548",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67790,
+          "title": "Morey's Wild Salmon Garlic Cracked Pepper Fillets - 2 CT",
+          "upc": "015292204494",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67915,
+          "title": "Henry And Lisa'S Natural Seafood Wild Alaskan Pink Salmon, 6 Oz.",
+          "upc": "812410000217",
+          "barcodeValid": true
+        },
+        {
+          "productId": 22054,
+          "title": "SeaBear SeaBear  Salmon, 3.5 oz",
+          "upc": "034507040016",
+          "barcodeValid": true
+        },
+        {
+          "productId": 19608,
+          "title": "Natural Sea No Salt Added Pink Salmon, 7.5 Oz.",
+          "upc": "042563003050",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67929,
+          "title": "Lean Cuisine Honestly Good Lemongrass Salmon",
+          "upc": "013800554802",
+          "barcodeValid": true
+        },
+        {
+          "productId": 30495,
+          "title": "Sea Cuisine® Applewood Smoked Salmon 10 oz. Box",
+          "upc": "035493012711",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "banana",
+      "fetchedAt": "2026-10-28T19:16:43.743Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 187428,
+          "title": "Beech-Nut Stage 1 Bananas",
+          "upc": "052200071014",
+          "barcodeValid": true
+        },
+        {
+          "productId": 22473,
+          "title": "Buddy Fruits Blended Apple & Banana, 3.2 Oz.",
+          "upc": "718122530441",
+          "barcodeValid": true
+        },
+        {
+          "productId": 187399,
+          "title": "Beech-Nut Classics Stage 2 Apple & Banana",
+          "upc": "052200005491",
+          "barcodeValid": true
+        },
+        {
+          "productId": 202526,
+          "title": "Crunchies Strawberry Bananas, Freeze Dri",
+          "upc": "030684984778",
+          "barcodeValid": true
+        },
+        {
+          "productId": 188387,
+          "title": "Love Child Organics Puree Blueberries, Apples + Bananas",
+          "upc": "858860002029",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72759,
+          "title": "Dole Frozen Sliced Strawberries and Bananas, All Natural, 14oz Resealable Bag",
+          "upc": "071202171218",
+          "barcodeValid": true
+        },
+        {
+          "productId": 185128,
+          "title": "Ahold Simply Enjoy Sorbetto Strawberry Banana",
+          "upc": "688267126659",
+          "barcodeValid": true
+        },
+        {
+          "productId": 184832,
+          "title": "Beech-Nut Veggies On-The-Go Zucchini, Spinach & Banana Blend Stage 2",
+          "upc": "052200010303",
+          "barcodeValid": true
+        },
+        {
+          "productId": 129601,
+          "title": "Vosges Super Dark Chocolate Bar Coconut Ash & Banana",
+          "upc": "810048013494",
+          "barcodeValid": true
+        },
+        {
+          "productId": 188260,
+          "title": "Xing Juice Natural Strawberry Banana Fruit Drink, 23.5 Fl. Oz.",
+          "upc": "838128000042",
+          "barcodeValid": true
+        },
+        {
+          "productId": 155446,
+          "title": "SunRype 100% Fruit & Veggie Strip",
+          "upc": "057961023388",
+          "barcodeValid": true
+        },
+        {
+          "productId": 100561,
+          "title": "Dianaas Bananas Milk Chocolate Banana Babies, 10 oz",
+          "upc": "743490000104",
+          "barcodeValid": true
+        },
+        {
+          "productId": 172171,
+          "title": "Dole, 100% Pineapple Orange Banana, 59 Fl. Oz.",
+          "upc": "048500256763",
+          "barcodeValid": true
+        },
+        {
+          "productId": 180899,
+          "title": "Iskream Reduced Fat No Sugar Added Banana",
+          "upc": "858452002062",
+          "barcodeValid": true
+        },
+        {
+          "productId": 25941,
+          "title": "PowerBar Performance Series Power Gel Pouch Strawberry Banana",
+          "upc": "097421450040",
+          "barcodeValid": true
+        },
+        {
+          "productId": 103976,
+          "title": "Popsicle Ice Pops",
+          "upc": "077567168924",
+          "barcodeValid": true
+        },
+        {
+          "productId": 172075,
+          "title": "V8 V-Fusion Light Strawberry Banana, 8 oz., 6 pack",
+          "upc": "051000192936",
+          "barcodeValid": true
+        },
+        {
+          "productId": 66961,
+          "title": "Chobani Greek Yogurt Strawberry Banana On The Bottom, 5.3 OZ",
+          "upc": "818290012807",
+          "barcodeValid": true
+        },
+        {
+          "productId": 158487,
+          "title": "Yoplait Original Strawberry Banana Pint",
+          "upc": "070640007516",
+          "barcodeValid": true
+        },
+        {
+          "productId": 170533,
+          "title": "Silk Juice Blend",
+          "upc": "025293001749",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "broccoli",
+      "fetchedAt": "2026-10-28T19:16:43.939Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 97321,
+          "title": "Mann's Broccoli Wokly Steam in Bag",
+          "upc": "716519013010",
+          "barcodeValid": true
+        },
+        {
+          "productId": 97585,
+          "title": "Green Giant® Steamers® Chopped Broccoli 12 oz. Bag",
+          "upc": "020000273334",
+          "barcodeValid": true
+        },
+        {
+          "productId": 178522,
+          "title": "Ahold Broccoli Cuts",
+          "upc": "688267009327",
+          "barcodeValid": true
+        },
+        {
+          "productId": 178526,
+          "title": "Ahold Steam Ready Broccoli Cuts",
+          "upc": "688267068829",
+          "barcodeValid": true
+        },
+        {
+          "productId": 86241,
+          "title": "Pictsweet Broccoli Cuts",
+          "upc": "070560909426",
+          "barcodeValid": true
+        },
+        {
+          "productId": 103495,
+          "title": "Pictsweet Broccoli Florets",
+          "upc": "070560978064",
+          "barcodeValid": true
+        },
+        {
+          "productId": 163489,
+          "title": "Birds Eye Broccoli Cuts, 14.4 oz",
+          "upc": "014500004130",
+          "barcodeValid": true
+        },
+        {
+          "productId": 177590,
+          "title": "Ahold Broccoli Cuts",
+          "upc": "688267009266",
+          "barcodeValid": true
+        },
+        {
+          "productId": 178515,
+          "title": "Ahold Broccoli Spears",
+          "upc": "688267009662",
+          "barcodeValid": true
+        },
+        {
+          "productId": 55099,
+          "title": "Cascadian Farm Broccoli",
+          "upc": "021908501352",
+          "barcodeValid": true
+        },
+        {
+          "productId": 113615,
+          "title": "Birds Eye Broccoli Spears",
+          "upc": "014500001870",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72295,
+          "title": "Birds Eye Tender Broccoli Cuts",
+          "upc": "014500002976",
+          "barcodeValid": true
+        },
+        {
+          "productId": 87402,
+          "title": "Birds Eye Florets Broccoli 10 Oz Box",
+          "upc": "014500002129",
+          "barcodeValid": true
+        },
+        {
+          "productId": 160799,
+          "title": "Birds Eye Chopped Broccoli 10 Oz Box",
+          "upc": "014500001887",
+          "barcodeValid": true
+        },
+        {
+          "productId": 87421,
+          "title": "Cascadian Farm Broccoli - Organic Florets",
+          "upc": "021908500287",
+          "barcodeValid": true
+        },
+        {
+          "productId": 158193,
+          "title": "Dr. Praeger's Kids Broccoli Littles, 10 oz",
+          "upc": "080868002460",
+          "barcodeValid": true
+        },
+        {
+          "productId": 17148,
+          "title": "Classic Cooking Lite Broccoli Bake",
+          "upc": "704863770024",
+          "barcodeValid": true
+        },
+        {
+          "productId": 85105,
+          "title": "Laurie's Kitchen Soup Mix Gluten Free, Cheddar Broccoli, 6.75 Ounce",
+          "upc": "783987721105",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14507,
+          "title": "Garden Lites Broccoli Souffle",
+          "upc": "704863017020",
+          "barcodeValid": true
+        },
+        {
+          "productId": 106964,
+          "title": "Bear Creek Pasta Mix, Cheddar Broccoli, 10.3 Oz",
+          "upc": "760263911207",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "orange",
+      "fetchedAt": "2026-10-28T19:16:44.142Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 51246,
+          "title": "Sunkist Fruit Fun Ready-To-Eat Sliced Orange Packs - 5 CT",
+          "upc": "605049334897",
+          "barcodeValid": true
+        },
+        {
+          "productId": 135677,
+          "title": "Reese Clementine Oranges in Light Syrup",
+          "upc": "070670009801",
+          "barcodeValid": true
+        },
+        {
+          "productId": 32868,
+          "title": "Zevia Soda Zero Calorie Orange Can, 6/12 Fl Oz",
+          "upc": "894773001032",
+          "barcodeValid": true
+        },
+        {
+          "productId": 157259,
+          "title": "Tropicana Pure Premium 100% Orange, 12 Fl. Oz.",
+          "upc": "048500017760",
+          "barcodeValid": true
+        },
+        {
+          "productId": 37795,
+          "title": "Natural Nectar Mini Mints - Orange - .5 oz - Case of 18",
+          "upc": "817252010431",
+          "barcodeValid": true
+        },
+        {
+          "productId": 167892,
+          "title": "Dole Pineapple Orange Juice with Added Vitamin C, 6 oz Fruit Juice Cans, 6 Ct",
+          "upc": "038900009403",
+          "barcodeValid": true
+        },
+        {
+          "productId": 144160,
+          "title": "Terry's Chocolate Orange - Dark",
+          "upc": "070221115593",
+          "barcodeValid": true
+        },
+        {
+          "productId": 42528,
+          "title": "Del Monte SunFresh Mandarin Oranges",
+          "upc": "024000507710",
+          "barcodeValid": true
+        },
+        {
+          "productId": 175197,
+          "title": "5-hour ENERGY Shot, Regular Strength, Orange, 1.93 oz, 2 count",
+          "upc": "719410300029",
+          "barcodeValid": true
+        },
+        {
+          "productId": 179029,
+          "title": "Simply Delish Natural Jel Dessert - Orange - Case Of 6 - 1.6 Oz.",
+          "upc": "751217901023",
+          "barcodeValid": true
+        },
+        {
+          "productId": 37796,
+          "title": "Orange Tic Tac® Mints 3-1 oz. Packs",
+          "upc": "009800007332",
+          "barcodeValid": true
+        },
+        {
+          "productId": 63925,
+          "title": "Puerto Rico Merch Te Orange/te Verde",
+          "upc": "083703300653",
+          "barcodeValid": true
+        },
+        {
+          "productId": 174988,
+          "title": "Ester-C Zesty Orange Mix Vitamin Mineral Supplement",
+          "upc": "025077306787",
+          "barcodeValid": true
+        },
+        {
+          "productId": 174733,
+          "title": "Gerber Smart Nourish 2nd Foods Banana Pineapple Orange Medley - 2CT",
+          "upc": "015000073893",
+          "barcodeValid": true
+        },
+        {
+          "productId": 114002,
+          "title": "Danimals Squeezables Orange, 2 Oz., 8 Count",
+          "upc": "036632009739",
+          "barcodeValid": true
+        },
+        {
+          "productId": 163536,
+          "title": "14.5 oz Kona Coast Polynesian Orange Teriyaki, ea",
+          "upc": "039796002318",
+          "barcodeValid": true
+        },
+        {
+          "productId": 117917,
+          "title": "Sweet Lear Sweet Drop Stevia Valencia Orange, 2 fl oz",
+          "upc": "716123123884",
+          "barcodeValid": true
+        },
+        {
+          "productId": 46203,
+          "title": "Trident Splash Orange Swirl, 9 Ct",
+          "upc": "012546074049",
+          "barcodeValid": true
+        },
+        {
+          "productId": 150960,
+          "title": "Kraft Salad Dressing: Fruit Essence Mandarin Orange w/Sesame Dressing, 16 oz",
+          "upc": "021000024216",
+          "barcodeValid": true
+        },
+        {
+          "productId": 179726,
+          "title": "CareOne Multiple Vitamins Adult Gummies Daily Well Being Berry, Peach & Orange - 150 CT",
+          "upc": "041520001566",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "cauliflower",
+      "fetchedAt": "2026-10-28T19:16:44.406Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 411141,
+          "title": "Green Giant® Riced Veggies Cauliflower 10 oz. Bag",
+          "upc": "190569123101",
+          "barcodeValid": true
+        },
+        {
+          "productId": 407197,
+          "title": "Mann's Culinary Cuts Cauliflower Cauliettes",
+          "upc": "716519069017",
+          "barcodeValid": true
+        },
+        {
+          "productId": 407471,
+          "title": "Hanover Riced Cauliflower, 10 OZ",
+          "upc": "028800280781",
+          "barcodeValid": true
+        },
+        {
+          "productId": 182820,
+          "title": "Marketside Cauliflower Florets, 10 oz",
+          "upc": "605806122316",
+          "barcodeValid": true
+        },
+        {
+          "productId": 177632,
+          "title": "Ahold Cauliflower",
+          "upc": "688267009242",
+          "barcodeValid": true
+        },
+        {
+          "productId": 408006,
+          "title": "Ocean Mist Farms Cauliflower",
+          "upc": "000651111117",
+          "barcodeValid": true
+        },
+        {
+          "productId": 178520,
+          "title": "Steam Ready Cauliflower",
+          "upc": "688267068850",
+          "barcodeValid": true
+        },
+        {
+          "productId": 88792,
+          "title": "Birds Eye Cauliflower Florets, Frozen Vegetable, 14.4 OZ",
+          "upc": "014500004307",
+          "barcodeValid": true
+        },
+        {
+          "productId": 96640,
+          "title": "BIRDS EYE Broccoli Florets And Cauliflower, 14.4 oz",
+          "upc": "014500004741",
+          "barcodeValid": true
+        },
+        {
+          "productId": 414822,
+          "title": "Birds Eye Veggie Made Riced Cauliflower, 10 Oz",
+          "upc": "014500026903",
+          "barcodeValid": true
+        },
+        {
+          "productId": 191589,
+          "title": "Lindon Farms Freeze Dried Cauliflower, 31 oz",
+          "upc": "819222011288",
+          "barcodeValid": true
+        },
+        {
+          "productId": 203483,
+          "title": "Great Value: Cauliflower, 16 Oz",
+          "upc": "078742373973",
+          "barcodeValid": true
+        },
+        {
+          "productId": 202276,
+          "title": "Mezzetta Dilled Cauliflower Flowerettes, 16 oz (Pack of 6)",
+          "upc": "030684948725",
+          "barcodeValid": true
+        },
+        {
+          "productId": 20459,
+          "title": "Giulianos Specialty Foods Giuliano  Cauliflower, 16 oz",
+          "upc": "076479609167",
+          "barcodeValid": true
+        },
+        {
+          "productId": 152930,
+          "title": "George DeLallo DeLallo  Cauliflower, 25.5 oz",
+          "upc": "072368201412",
+          "barcodeValid": true
+        },
+        {
+          "productId": 409916,
+          "title": "Birds Eye Steamfresh Chef's Favorites Garlic Cauliflower Lightly Seasoned",
+          "upc": "014500021649",
+          "barcodeValid": true
+        },
+        {
+          "productId": 108623,
+          "title": "Birds Eye Steamfresh Chef's Favorites Garlic Cauliflower, 12 Oz",
+          "upc": "014500011640",
+          "barcodeValid": true
+        },
+        {
+          "productId": 426636,
+          "title": "Hanover Riced Asian Stir Fry Style Riced Cauliflower, 10 oz",
+          "upc": "028800280798",
+          "barcodeValid": true
+        },
+        {
+          "productId": 411151,
+          "title": "Green Giant® Cauliflower Veggie Tots 14 oz. Bag",
+          "upc": "190569123002",
+          "barcodeValid": true
+        },
+        {
+          "productId": 179136,
+          "title": "Ahold Steam Ready Broccoli, Carrots & Cauliflower in Cheese Sauce",
+          "upc": "688267127557",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "chicken wings",
+      "fetchedAt": "2026-10-28T19:16:44.605Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 26620,
+          "title": "RED WING",
+          "upc": "031487799965",
+          "barcodeValid": true
+        },
+        {
+          "productId": 74656,
+          "title": "Tyson Wings Iqf",
+          "upc": "023700162236",
+          "barcodeValid": true
+        },
+        {
+          "productId": 130948,
+          "title": "La Paloma White Wings All-Purpose Enriched-Bleached Flour, 5 lbs",
+          "upc": "041460101555",
+          "barcodeValid": true
+        },
+        {
+          "productId": 45424,
+          "title": "Uncle Dougie'S No-Fry Wing Marinade, 18 Oz.",
+          "upc": "094282183018",
+          "barcodeValid": true
+        },
+        {
+          "productId": 51981,
+          "title": "Perdue Buffalo Style Glazed Chicken Wings (28 oz.)",
+          "upc": "072745825552",
+          "barcodeValid": true
+        },
+        {
+          "productId": 86279,
+          "title": "Wing It Chicken Wing Sauce",
+          "upc": "098582102014",
+          "barcodeValid": true
+        },
+        {
+          "productId": 130792,
+          "title": "Anytizers Tyson Any'tizer Buffalo Style Hot Wings",
+          "upc": "023700011183",
+          "barcodeValid": true
+        },
+        {
+          "productId": 34002,
+          "title": "Foster Farms Wings Hot 'N Spicy",
+          "upc": "075278909706",
+          "barcodeValid": true
+        },
+        {
+          "productId": 16681,
+          "title": "Tyson Any'tizers Chicken Hot Wings Buffalo Style",
+          "upc": "023700053022",
+          "barcodeValid": true
+        },
+        {
+          "productId": 24285,
+          "title": "Tyson Any'tizers Chicken Wings Hot 'N Spicy",
+          "upc": "023700004475",
+          "barcodeValid": true
+        },
+        {
+          "productId": 47767,
+          "title": "Tyson Wings",
+          "upc": "023700011176",
+          "barcodeValid": true
+        },
+        {
+          "productId": 47210,
+          "title": "TGI Fridays Frozen Appetizers Buffalo Style Chicken Wings, 25.5 oz. Box",
+          "upc": "046704098424",
+          "barcodeValid": true
+        },
+        {
+          "productId": 18378,
+          "title": "Tyson Any'tizers Wings Honey BBQ Seasoned",
+          "upc": "023700042804",
+          "barcodeValid": true
+        },
+        {
+          "productId": 21920,
+          "title": "Foster Farms Honey BBQ Glazed Wings, 24.0 OZ",
+          "upc": "075278909713",
+          "barcodeValid": true
+        },
+        {
+          "productId": 36548,
+          "title": "T.G.I. Friday's Chicken Wings",
+          "upc": "046704068304",
+          "barcodeValid": true
+        },
+        {
+          "productId": 99377,
+          "title": "GUY FIERI, SAUCE BBQ KOREAN WING, 12 OZ, (Pack of 6)",
+          "upc": "876045004514",
+          "barcodeValid": true
+        },
+        {
+          "productId": 80778,
+          "title": "TGI Fridays Honey BBQ Chicken Wings, 9 oz Box",
+          "upc": "046704098486",
+          "barcodeValid": true
+        },
+        {
+          "productId": 34035,
+          "title": "Pilgrims Chicken Wings",
+          "upc": "077013160335",
+          "barcodeValid": true
+        },
+        {
+          "productId": 47205,
+          "title": "PERDUE Lightly Breaded Chicken Wings Buffalo Style (28 oz.)",
+          "upc": "072745824036",
+          "barcodeValid": true
+        },
+        {
+          "productId": 80772,
+          "title": "MorningStar Farms Veggie Wings",
+          "upc": "028989100016",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "tilapia",
+      "fetchedAt": "2026-10-28T19:16:44.792Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 180927,
+          "title": "Whole Tilapia Gutted Scaled",
+          "upc": "894659002672",
+          "barcodeValid": true
+        },
+        {
+          "productId": 181215,
+          "title": "Chef Express Parmesan Crusted Tilapia",
+          "upc": "060795427802",
+          "barcodeValid": true
+        },
+        {
+          "productId": 26610,
+          "title": "Ocean Eclipse Tilapia",
+          "upc": "897848001074",
+          "barcodeValid": true
+        },
+        {
+          "productId": 196355,
+          "title": "Sea Best Gutted And Scaled Tilapia, 3 lb",
+          "upc": "075391975275",
+          "barcodeValid": true
+        },
+        {
+          "productId": 139354,
+          "title": "McCormick Recipe Inspirations Mediterranean Herb Crusted Tilapia",
+          "upc": "041234010106",
+          "barcodeValid": true
+        },
+        {
+          "productId": 85316,
+          "title": "Bumble Bee Tilapia",
+          "upc": "086600777009",
+          "barcodeValid": true
+        },
+        {
+          "productId": 103173,
+          "title": "Bumble Bee Tilapia",
+          "upc": "086600777016",
+          "barcodeValid": true
+        },
+        {
+          "productId": 212337,
+          "title": "High Liner Tilapia - Basil Pesto",
+          "upc": "079300011931",
+          "barcodeValid": true
+        },
+        {
+          "productId": 203071,
+          "title": "McCormick Lemon Pepper Dill Tilapia Recipe & Seasoning Mix, 1.06 oz, (Pack of 6)",
+          "upc": "030684335310",
+          "barcodeValid": true
+        },
+        {
+          "productId": 195160,
+          "title": "Treasures of the Sea Butter Herb Tilapia, 16 oz",
+          "upc": "728575940520",
+          "barcodeValid": true
+        },
+        {
+          "productId": 186433,
+          "title": "Gourmet Bay Toasted Crumb Tilapia",
+          "upc": "073129743318",
+          "barcodeValid": true
+        },
+        {
+          "productId": 190967,
+          "title": "Treasures from the Sea Parmesan Encrusted Tilapia Fillets, 16 oz",
+          "upc": "728575940292",
+          "barcodeValid": true
+        },
+        {
+          "productId": 85225,
+          "title": "Gorton's Skillet Crisp Classic Seasonings Tilapia Fillets, 4 servings",
+          "upc": "044400153607",
+          "barcodeValid": true
+        },
+        {
+          "productId": 186411,
+          "title": "Gourmet Bay All Natural Toasted Crumb Citrus Coconut Tilapia",
+          "upc": "073129748771",
+          "barcodeValid": true
+        },
+        {
+          "productId": 91060,
+          "title": "Trident Seafoods Trident Seafoods  Tilapia, 12 oz",
+          "upc": "028029127720",
+          "barcodeValid": true
+        },
+        {
+          "productId": 186340,
+          "title": "Gourmet Bay Sun Dried Tomato Tilapia",
+          "upc": "073129748788",
+          "barcodeValid": true
+        },
+        {
+          "productId": 136799,
+          "title": "Sea Cuisine® Cracked Peppercorn Tilapia 10 oz. Box.",
+          "upc": "035493012698",
+          "barcodeValid": true
+        },
+        {
+          "productId": 211936,
+          "title": "Gorton's Tilapia - Pretzel Crusted",
+          "upc": "044400193306",
+          "barcodeValid": true
+        },
+        {
+          "productId": 182777,
+          "title": "Sea Cuisine Tilapia Tortilla Crusted",
+          "upc": "035493894676",
+          "barcodeValid": true
+        },
+        {
+          "productId": 180583,
+          "title": "Sea Cuisine Tilapia Parmesan Crusted",
+          "upc": "035493895925",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "lemon",
+      "fetchedAt": "2026-10-28T19:16:44.988Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 143029,
+          "title": "Amelia Sparkling Water Lemon-Lime - 4 PK",
+          "upc": "687923000586",
+          "barcodeValid": true
+        },
+        {
+          "productId": 171804,
+          "title": "Lakewood Organic Pure Lemon Lemon, 12.5 Fl Oz",
+          "upc": "042608125754",
+          "barcodeValid": true
+        },
+        {
+          "productId": 98657,
+          "title": "Del's Fresh Fruit Lemon Dry Mix - 8 PK",
+          "upc": "095445100163",
+          "barcodeValid": true
+        },
+        {
+          "productId": 182716,
+          "title": "Airborne Original Immune Support Supplement Effervescent Tablets Lemon-Lime - 10 CT",
+          "upc": "647865100041",
+          "barcodeValid": true
+        },
+        {
+          "productId": 46801,
+          "title": "Sathers Lemon Drops (3.1oz per pack)",
+          "upc": "075602101455",
+          "barcodeValid": true
+        },
+        {
+          "productId": 182262,
+          "title": "Fruit2O Flavored Water Beverage Natural Cucumber Lemon - 6 CT",
+          "upc": "019063232488",
+          "barcodeValid": true
+        },
+        {
+          "productId": 22588,
+          "title": "Fever-Tree Premium Natural Mixers Bitter Lemon",
+          "upc": "898195001045",
+          "barcodeValid": true
+        },
+        {
+          "productId": 177718,
+          "title": "Fizzy Lizzy 100% Natural Raspberry Lemon - 4 PK",
+          "upc": "810142400084",
+          "barcodeValid": true
+        },
+        {
+          "productId": 178671,
+          "title": "Airborne Blast of Vitamin C Hot Soothing Mix Immune Support Supplement Packets Honey Lemon - 10 CT",
+          "upc": "647865303459",
+          "barcodeValid": true
+        },
+        {
+          "productId": 161803,
+          "title": "Dr. Oetker Pie Filling & Dessert Mix, Lemon, 7.5 oz",
+          "upc": "058336121012",
+          "barcodeValid": true
+        },
+        {
+          "productId": 151468,
+          "title": "Canada Dry Tonic Water",
+          "upc": "078000157451",
+          "barcodeValid": true
+        },
+        {
+          "productId": 12285,
+          "title": "Lucky Leaf Premium Lemon Filling & Topping, 22 oz Can",
+          "upc": "028500100303",
+          "barcodeValid": true
+        },
+        {
+          "productId": 99391,
+          "title": "Jell-O Jigglers Berry Blue & Lemon Zoo Mold Kit 12 oz Box",
+          "upc": "043000057025",
+          "barcodeValid": true
+        },
+        {
+          "productId": 177717,
+          "title": "Ferrara Pan Lemonhead Candy Lemon",
+          "upc": "041420126543",
+          "barcodeValid": true
+        },
+        {
+          "productId": 26802,
+          "title": "Mrs Smiths Food Mrs Smith Lemon",
+          "upc": "027700040068",
+          "barcodeValid": true
+        },
+        {
+          "productId": 154210,
+          "title": "Polar Diet Soda, Half &amp; Half, 1 L",
+          "upc": "071537020564",
+          "barcodeValid": true
+        },
+        {
+          "productId": 182114,
+          "title": "Halls Defense Sugar Free Creamy Lemon Dietary Supplement Drops - 17 CT",
+          "upc": "312546630222",
+          "barcodeValid": true
+        },
+        {
+          "productId": 175245,
+          "title": "Vitafusion Vitamin D3 Adult Vitamins Bone & Immune Support Gummy - 150 CT",
+          "upc": "027917021348",
+          "barcodeValid": true
+        },
+        {
+          "productId": 172748,
+          "title": "Nabisco Oreo Lemon Crème Sandwich Cookies Family Size, 18.4 Oz.",
+          "upc": "044000037314",
+          "barcodeValid": true
+        },
+        {
+          "productId": 26914,
+          "title": "Stauffer Biscuit Stauffers Lemon Snaps, 14 oz",
+          "upc": "072320124414",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "spinach",
+      "fetchedAt": "2026-10-28T19:16:45.188Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 22292,
+          "title": "Woodstock Woodstock  Spinach, 10 oz",
+          "upc": "042563001643",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72361,
+          "title": "Birds Eye Spinach - Cut Leaf",
+          "upc": "014500004062",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72442,
+          "title": "Hanover Steam in Bag Premium Leaf Spinach, 12 oz",
+          "upc": "028800279013",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78126,
+          "title": "Pictsweet Leaf Spinach",
+          "upc": "070560871761",
+          "barcodeValid": true
+        },
+        {
+          "productId": 19739,
+          "title": "Earthbound Farm Organic Cut Organic Spinach",
+          "upc": "032601025106",
+          "barcodeValid": true
+        },
+        {
+          "productId": 13880,
+          "title": "Allens Popeye Spinach, Canned Vegetables, 27 oz",
+          "upc": "034700064123",
+          "barcodeValid": true
+        },
+        {
+          "productId": 17935,
+          "title": "Allens Popeye Spinach, Canned Vegetables, 13.5 oz",
+          "upc": "034700065106",
+          "barcodeValid": true
+        },
+        {
+          "productId": 43126,
+          "title": "S&W Leaf Spinach",
+          "upc": "011194345204",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14889,
+          "title": "Allens Popeye Chopped Spinach, Canned Vegetables, 13.5 oz",
+          "upc": "034700054117",
+          "barcodeValid": true
+        },
+        {
+          "productId": 21802,
+          "title": "Del Monte Leaf Spinach, 7.75 Oz",
+          "upc": "024000014904",
+          "barcodeValid": true
+        },
+        {
+          "productId": 13972,
+          "title": "Del Monte Frest Cut Leaf Spinach, 27 Oz",
+          "upc": "024000014812",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72328,
+          "title": "Cascadian Farm Organic, Cut Spinach, Premium Frozen Vegetables, Non-GMO, 10 oz",
+          "upc": "021908505077",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72396,
+          "title": "Green Giant Steamers Spinach, 9 oz",
+          "upc": "020000176819",
+          "barcodeValid": true
+        },
+        {
+          "productId": 41455,
+          "title": "Del Monte Fresh Cut Leaf Spinach, 13.5 Oz",
+          "upc": "024000163176",
+          "barcodeValid": true
+        },
+        {
+          "productId": 32940,
+          "title": "Pumpkin Tree Peter Rabbit Organics Apple, Pea & Spinach Organic Fruit & Vegetable Puree, 4.4 oz",
+          "upc": "815367010025",
+          "barcodeValid": true
+        },
+        {
+          "productId": 52601,
+          "title": "Tasty Bite Kashmir Spinach, 10 Oz",
+          "upc": "782733000037",
+          "barcodeValid": true
+        },
+        {
+          "productId": 28443,
+          "title": "Glory Foods Seasoned Southern Style Spinach, Canned Vegetables, 27 oz",
+          "upc": "736393106325",
+          "barcodeValid": true
+        },
+        {
+          "productId": 64279,
+          "title": "Kitchens Of India Palak Paneer Spinach With Cottage Cheese And Sauce, 10 Oz",
+          "upc": "841905010318",
+          "barcodeValid": true
+        },
+        {
+          "productId": 22828,
+          "title": "Cedar's Wraps Spinach",
+          "upc": "044115110155",
+          "barcodeValid": true
+        },
+        {
+          "productId": 77230,
+          "title": "HappyBaby Organic Finger Food for Babies Green Puffs",
+          "upc": "852697001200",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "whole chicken",
+      "fetchedAt": "2026-10-28T19:16:45.455Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 6699,
+          "title": "Roots Cubed Chicken 16 oz",
+          "upc": "094572400160",
+          "barcodeValid": true
+        },
+        {
+          "productId": 64096,
+          "title": "S&amp;W - Garbanzo Beans - Chick Peas - 15.5 Oz. Can",
+          "upc": "072273391642",
+          "barcodeValid": true
+        },
+        {
+          "productId": 58845,
+          "title": "PERDUE Bourbon Style Boneless Chicken Wyngz (26 oz.)",
+          "upc": "072745804519",
+          "barcodeValid": true
+        },
+        {
+          "productId": 29434,
+          "title": "McCormick Golden Dipt Fry Easy Extra Crispy Seasoned Chicken Fry Mix, 8 oz",
+          "upc": "041234734125",
+          "barcodeValid": true
+        },
+        {
+          "productId": 39780,
+          "title": "Evol Lean &amp; Fit Coconut Lemongrass Chicken 9.0-Ounce (8 Count)",
+          "upc": "891627009077",
+          "barcodeValid": true
+        },
+        {
+          "productId": 46850,
+          "title": "Health Valley Soup, Organic Cream Of Chicken, 14.5 Oz",
+          "upc": "035742229129",
+          "barcodeValid": true
+        },
+        {
+          "productId": 35974,
+          "title": "LEAN CUISINE MARKETPLACE Chicken with Almonds 8.5 oz. Box",
+          "upc": "013800523259",
+          "barcodeValid": true
+        },
+        {
+          "productId": 32316,
+          "title": "Campbell's Skillet Sauces Thai Curry Chicken 9oz",
+          "upc": "051000199263",
+          "barcodeValid": true
+        },
+        {
+          "productId": 13665,
+          "title": "Knorr Pasta Soup Mix Chicken Noodle 3.5 oz",
+          "upc": "048001716285",
+          "barcodeValid": true
+        },
+        {
+          "productId": 27673,
+          "title": "LEAN CUISINE COMFORT Glazed Chicken 8.5 oz. Box",
+          "upc": "013800166104",
+          "barcodeValid": true
+        },
+        {
+          "productId": 68979,
+          "title": "Lean Cuisine Salad Additions Southwest-Style Chicken, 7.125 oz",
+          "upc": "013800212009",
+          "barcodeValid": true
+        },
+        {
+          "productId": 23865,
+          "title": "Weight Watchers Smart Ones Satisfying Selections Chicken with Broccoli & Cheese, 11.7 oz",
+          "upc": "025800029457",
+          "barcodeValid": true
+        },
+        {
+          "productId": 69583,
+          "title": "Smart Ones Chicken Oriental with Soy Sauce, Vegetables &amp; Rice, 9 oz Box",
+          "upc": "025800022496",
+          "barcodeValid": true
+        },
+        {
+          "productId": 35951,
+          "title": "Michelina's® Lean Gourmet® Buffalo-Style Chicken Snackers 4.5 oz. Tray",
+          "upc": "717854106559",
+          "barcodeValid": true
+        },
+        {
+          "productId": 51207,
+          "title": "STOUFFER'S CLASSICS Honey Chipotle Chicken",
+          "upc": "013800100283",
+          "barcodeValid": true
+        },
+        {
+          "productId": 22830,
+          "title": "Banquet Frozen Pot Pie Dinner, Chicken &amp; Broccoli, 7-Ounce",
+          "upc": "031000101008",
+          "barcodeValid": true
+        },
+        {
+          "productId": 44586,
+          "title": "Healthy Choice Cafe Steamers Chicken Red Pepper Alfredo 10.3 oz",
+          "upc": "072655405103",
+          "barcodeValid": true
+        },
+        {
+          "productId": 10173,
+          "title": "Marie Callender's Frozen Pot Pie Dinner, Chicken, Multi-Pack, 4-Count, 10 Ounce",
+          "upc": "021131301040",
+          "barcodeValid": true
+        },
+        {
+          "productId": 32618,
+          "title": "Marie Callender's Frozen Pot Pie Dinner, Chicken, 10 Ounce",
+          "upc": "021131501112",
+          "barcodeValid": true
+        },
+        {
+          "productId": 35964,
+          "title": "Zatarain's Frozen Blackened Chicken With Yellow Rice, 10.5 oz",
+          "upc": "071429002517",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "lime",
+      "fetchedAt": "2026-10-28T19:16:45.637Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 186532,
+          "title": "MET-Rx Quik Creatine HCL Dietary Supplement Lemon Lime",
+          "upc": "786560532334",
+          "barcodeValid": true
+        },
+        {
+          "productId": 101282,
+          "title": "Zevia Zero Sugar Lemon Lime with Bitters Mixer, 7.5 fl oz, 24 Pack of Cans",
+          "upc": "849429001010",
+          "barcodeValid": true
+        },
+        {
+          "productId": 135024,
+          "title": "Helados Mexico 8/6 Lime Fruit",
+          "upc": "682082060013",
+          "barcodeValid": true
+        },
+        {
+          "productId": 175412,
+          "title": "CareOne Lemon Lime Energy Booster- 2 PK",
+          "upc": "041520878687",
+          "barcodeValid": true
+        },
+        {
+          "productId": 406106,
+          "title": "5-Hour Energy Dietary Supplement Regular Strength Citrus Lime, 1.93 FL OZ",
+          "upc": "719410400019",
+          "barcodeValid": true
+        },
+        {
+          "productId": 53475,
+          "title": "Twang Margarita Salt Lemon/Lime, 6 OZ (Pack of 12)",
+          "upc": "023604301007",
+          "barcodeValid": true
+        },
+        {
+          "productId": 41382,
+          "title": "Diet Coke with Lime Soft Drink, 2 Liters",
+          "upc": "049000052015",
+          "barcodeValid": true
+        },
+        {
+          "productId": 187313,
+          "title": "Streit's Candy Fruit Slices, Assorted, 8 Oz",
+          "upc": "070227501635",
+          "barcodeValid": true
+        },
+        {
+          "productId": 406711,
+          "title": "Gunther's Gourmet Mango Salsa Lime",
+          "upc": "813090006612",
+          "barcodeValid": true
+        },
+        {
+          "productId": 213672,
+          "title": "Kikkoman® Lime Ponzu, 15 oz",
+          "upc": "041390023026",
+          "barcodeValid": true
+        },
+        {
+          "productId": 406072,
+          "title": "Sabra Veggie Fusions Guacamole Mango Lime",
+          "upc": "040822343640",
+          "barcodeValid": true
+        },
+        {
+          "productId": 156183,
+          "title": "Sage Valley Salsa, Chipotle Lime Medium, 16 Oz",
+          "upc": "030684016998",
+          "barcodeValid": true
+        },
+        {
+          "productId": 222087,
+          "title": "Ahold Finishing Butter Chipotle Lime",
+          "upc": "688267160028",
+          "barcodeValid": true
+        },
+        {
+          "productId": 406117,
+          "title": "Vlasic Bold Habanero Lime Flavored Topper 14.5 fl oz",
+          "upc": "054100021366",
+          "barcodeValid": true
+        },
+        {
+          "productId": 20327,
+          "title": "Jet-Puffed Fruity-Fun Orange, Strawberry, Lemon & Lime Mini Marshmallows, 10 oz Bag",
+          "upc": "600699001564",
+          "barcodeValid": true
+        },
+        {
+          "productId": 209585,
+          "title": "Chobani Key Lime 2% 4pk",
+          "upc": "818290014511",
+          "barcodeValid": true
+        },
+        {
+          "productId": 188146,
+          "title": "POWERADE Lemon Lime, 20 fl oz, 8 Pack",
+          "upc": "049000047127",
+          "barcodeValid": true
+        },
+        {
+          "productId": 196414,
+          "title": "Tampico Lemon Lime Limonada, 20 fl oz",
+          "upc": "095188045950",
+          "barcodeValid": true
+        },
+        {
+          "productId": 201353,
+          "title": "Chip Eyv Sea Salt N Lime, 4.5 Oz (pack O",
+          "upc": "030684373053",
+          "barcodeValid": true
+        },
+        {
+          "productId": 177986,
+          "title": "Gardein? Chipotle Lime Crispy Fingers 9.5 oz. Bag",
+          "upc": "842234000803",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "kale",
+      "fetchedAt": "2026-10-28T19:16:45.858Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 98623,
+          "title": "Earthbound Farm Kale",
+          "upc": "032601026059",
+          "barcodeValid": true
+        },
+        {
+          "productId": 187404,
+          "title": "Dole Power Up Greens Baby Kale",
+          "upc": "071430900147",
+          "barcodeValid": true
+        },
+        {
+          "productId": 181680,
+          "title": "Nature's Promise Organic Baby Kale",
+          "upc": "688267137358",
+          "barcodeValid": true
+        },
+        {
+          "productId": 201821,
+          "title": "Nature's Greens Organic Baby Kale, 5 oz",
+          "upc": "688962017153",
+          "barcodeValid": true
+        },
+        {
+          "productId": 222853,
+          "title": "Ahold Chopped Leaf Kale",
+          "upc": "688267009679",
+          "barcodeValid": true
+        },
+        {
+          "productId": 100409,
+          "title": "Earthbound Farm® Organic Baby Kale 5oz Tray",
+          "upc": "032601900281",
+          "barcodeValid": true
+        },
+        {
+          "productId": 178933,
+          "title": "Ahold Kale Chopped",
+          "upc": "688267020933",
+          "barcodeValid": true
+        },
+        {
+          "productId": 115988,
+          "title": "Pictsweet Pictsweet Deluxe Kale, 12 oz",
+          "upc": "070560882415",
+          "barcodeValid": true
+        },
+        {
+          "productId": 188580,
+          "title": "Pictsweet Cut Leaf Kale",
+          "upc": "070560882019",
+          "barcodeValid": true
+        },
+        {
+          "productId": 192845,
+          "title": "Pictsweet Deluxe Baby Leaf Kale",
+          "upc": "070560882316",
+          "barcodeValid": true
+        },
+        {
+          "productId": 209383,
+          "title": "Cascadian Farm Kale - Organic",
+          "upc": "021908460277",
+          "barcodeValid": true
+        },
+        {
+          "productId": 189802,
+          "title": "Beech-Nut Stage 2 Just Apple & Kale",
+          "upc": "052200072202",
+          "barcodeValid": true
+        },
+        {
+          "productId": 74597,
+          "title": "Fresh Spinach plus Baby Kale, 13.25 oz",
+          "upc": "012842410046",
+          "barcodeValid": true
+        },
+        {
+          "productId": 188399,
+          "title": "Kale Krunch, Quite Cheezy, 2.2 Ounce",
+          "upc": "827455000689",
+          "barcodeValid": true
+        },
+        {
+          "productId": 222700,
+          "title": "HappyTot Organics Fiber & Protein Organic Pears, Kiwi & Kale",
+          "upc": "819573011708",
+          "barcodeValid": true
+        },
+        {
+          "productId": 218169,
+          "title": "The Allens Sunshine Kale - Seasoned Southern Style Greens",
+          "upc": "070522234115",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14109,
+          "title": "Glory Foods Seasoned Southern Style Kale Greens, Canned Vegetables, 27 oz",
+          "upc": "736393102006",
+          "barcodeValid": true
+        },
+        {
+          "productId": 158702,
+          "title": "Nature's Promise Muffins",
+          "upc": "688267053030",
+          "barcodeValid": true
+        },
+        {
+          "productId": 201567,
+          "title": "Nature's Greens Savory Selections Shredded Kale with Balsamic Bacon Butter, 10 oz",
+          "upc": "688962002067",
+          "barcodeValid": true
+        },
+        {
+          "productId": 187741,
+          "title": "Simply Enjoy Phyllo Pastry Purses Artichoke & Kale - 6 CT",
+          "upc": "688267003448",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "grapefruit",
+      "fetchedAt": "2026-10-28T19:16:46.045Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 515089,
+          "title": "True Citrus True Grapefruit Crystallized Grapefruit 32 packets (3 boxes 96 total packets)",
+          "upc": "626961690649",
+          "barcodeValid": true
+        },
+        {
+          "productId": 528653,
+          "title": "(24 Bottles) Q Grapefruit, 6.7 Fl Oz",
+          "upc": "856544008138",
+          "barcodeValid": true
+        },
+        {
+          "productId": 406888,
+          "title": "Spindrift Sparkling Grapefruit",
+          "upc": "856579000022",
+          "barcodeValid": true
+        },
+        {
+          "productId": 406483,
+          "title": "Aquafina Sparkling Orange Grapefruit Water, 12 Fl. Oz.",
+          "upc": "012000152078",
+          "barcodeValid": true
+        },
+        {
+          "productId": 740261,
+          "title": "Q Drinks Sparkling Grapefruit - Case of 6 - 16.9 fl oz",
+          "upc": "walmart_product_126153893",
+          "barcodeValid": false
+        },
+        {
+          "productId": 1600985,
+          "title": "Organic Grapefruit, 4lb bag",
+          "upc": "095829310744",
+          "barcodeValid": true
+        },
+        {
+          "productId": 51393,
+          "title": "Roland Grapefruit Mix, Segments In Light Syrup, 14.5 Oz",
+          "upc": "041224638228",
+          "barcodeValid": true
+        },
+        {
+          "productId": 166437,
+          "title": "Izze Juice Beverage",
+          "upc": "836093001040",
+          "barcodeValid": true
+        },
+        {
+          "productId": 606631,
+          "title": "Grapefruit Powder",
+          "upc": "842432102866",
+          "barcodeValid": true
+        },
+        {
+          "productId": 542791,
+          "title": "Q Drinks Grapefruit Spectacular Sparkling Grapefruit 12 oz Cans - Pack of 4",
+          "upc": "047393605801",
+          "barcodeValid": true
+        },
+        {
+          "productId": 729047,
+          "title": "White Claw Ruby Grapefruit Single 19.2oz. Can",
+          "upc": "635985260448",
+          "barcodeValid": true
+        },
+        {
+          "productId": 211693,
+          "title": "Fruit Naturals Grapefruit - Red",
+          "upc": "024000510024",
+          "barcodeValid": true
+        },
+        {
+          "productId": 666957,
+          "title": "Grapefruit Powder",
+          "upc": "842432102880",
+          "barcodeValid": true
+        },
+        {
+          "productId": 430936,
+          "title": "NV Salado Creek Winery & Vineyard Rio Grapefruit",
+          "upc": "wine_nv_salado_creek_winery_vineyard_rio_grapefruit",
+          "barcodeValid": false
+        },
+        {
+          "productId": 670463,
+          "title": "Purity Organic Sparkling Grapefruit, 12oz, 24 Ct",
+          "upc": "850001465151",
+          "barcodeValid": true
+        },
+        {
+          "productId": 656369,
+          "title": "Zevia Soda - Zero Calorie - Grapefruit Citrus - Can - 6/12 oz - case of 4",
+          "upc": "738324239034",
+          "barcodeValid": true
+        },
+        {
+          "productId": 412998,
+          "title": "Aquafina Orange Grapefruit Sparkling Water, 12 Fl. Oz., 8 Count",
+          "upc": "012000161698",
+          "barcodeValid": true
+        },
+        {
+          "productId": 604647,
+          "title": "Labatt Blue Light Grapefruit 12/12b",
+          "upc": "070310014103",
+          "barcodeValid": true
+        },
+        {
+          "productId": 1272987,
+          "title": "Q DRNKS GRAPEFRUIT 4PK 6.7OZ BOTTLE, 26.8 OZ",
+          "upc": "851694003651",
+          "barcodeValid": true
+        },
+        {
+          "productId": 709119,
+          "title": "(12 Cans) Q Grapefruit, 7.5 Fl Oz",
+          "upc": "856544008046",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "lettuce",
+      "fetchedAt": "2026-10-28T19:16:46.243Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 4653232,
+          "title": "Monday Night Space Lettuce Dipa 6/12c",
+          "upc": "walmart_product_454959063",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4633554,
+          "title": "Fresh N Easy Shredded Lettuce 8oz",
+          "upc": "walmart_product_10323596",
+          "barcodeValid": false
+        },
+        {
+          "productId": 75425,
+          "title": "Dole Shredded Lettuce",
+          "upc": "071430010655",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4633632,
+          "title": "Fresh 'n Easy: Shredded Lettuce, 18 oz",
+          "upc": "walmart_product_10323657",
+          "barcodeValid": false
+        },
+        {
+          "productId": 182814,
+          "title": "Dole Shredded Lettuce Family Sized, 16 Oz.",
+          "upc": "071430846162",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4105068,
+          "title": "BrightFarms Sunny Crunch Lettuce, 8 oz",
+          "upc": "walmart_product_378515323",
+          "barcodeValid": false
+        },
+        {
+          "productId": 5093356,
+          "title": "Manns Sunny Shores: Red Leaf Singles Lettuce, 6 oz",
+          "upc": "walmart_product_10824571",
+          "barcodeValid": false
+        },
+        {
+          "productId": 539123,
+          "title": "Romaine Lettuce Hearts, 3 Pack",
+          "upc": "014500855510",
+          "barcodeValid": true
+        },
+        {
+          "productId": 834313,
+          "title": "Organic Romaine Lettuce Hearts, 3 Pack",
+          "upc": "885761000175",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6829690,
+          "title": "Marketside Chopped Romaine Lettuce Mix, 9 oz",
+          "upc": "681131221412",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4828416,
+          "title": "Dole Fresh Favorites Shredded Lettuce, 10 Oz.",
+          "upc": "walmart_product_10402886",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4626178,
+          "title": "Fresh Express 5-Lettuce Mix, 6 Oz.",
+          "upc": "walmart_product_10314583",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4547668,
+          "title": "Bowery Farming Baby Kale Mix Pesticide-Free Lettuce, Locally Grown Salad Greens, Non-GMO, 8oz",
+          "upc": "851536007625",
+          "barcodeValid": true
+        },
+        {
+          "productId": 3531608,
+          "title": "Bowery Farming Baby Kale Mix Pesticide-Free Lettuce, Locally Grown Salad Greens, Non-GMO, 10oz",
+          "upc": "851536007632",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78750,
+          "title": "Nature's Promise Organics Organic Sweet Baby Lettuce",
+          "upc": "688267086403",
+          "barcodeValid": true
+        },
+        {
+          "productId": 410348,
+          "title": "Nature's Promise Organic Sweet Baby Lettuce",
+          "upc": "688267154553",
+          "barcodeValid": true
+        },
+        {
+          "productId": 179731,
+          "title": "Dole Sweet Baby Lettuces",
+          "upc": "071430010549",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6498090,
+          "title": "Dole Sweet Baby Lettuce, 5 Oz.",
+          "upc": "walmart_product_133461020",
+          "barcodeValid": false
+        },
+        {
+          "productId": 550965,
+          "title": "Wild Lettuce (Lactuca Virosa) Glycerite, Organic Dried Herb Alcohol-Free Liquid Extract, Bitter Lettuce, Glycerite Herbal Supplement 2x4 oz",
+          "upc": "723836075829",
+          "barcodeValid": true
+        },
+        {
+          "productId": 5086808,
+          "title": "Dole Perfect Harvest Lettuce & Toppings with Dressing Salad Mix, 8.75 Oz., 2.8 Fl. Oz.",
+          "upc": "walmart_product_10813962",
+          "barcodeValid": false
+        }
+      ]
+    },
+    {
+      "query": "ground turkey",
+      "fetchedAt": "2026-10-28T19:16:46.504Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 189692,
+          "title": "Shelton's Ground Turkey",
+          "upc": "048481005411",
+          "barcodeValid": true
+        },
+        {
+          "productId": 200418,
+          "title": "Perdue Fresh Ground Turkey",
+          "upc": "072745102769",
+          "barcodeValid": true
+        },
+        {
+          "productId": 195870,
+          "title": "Butterball All Natural Fresh 93%/7% Lean Ground Turkey, 1.25 lbs.",
+          "upc": "022655715849",
+          "barcodeValid": true
+        },
+        {
+          "productId": 97454,
+          "title": "Jennie-O Lean Ground Turkey Roll, 16 ounce (1 pound)",
+          "upc": "042222130189",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14418,
+          "title": "Empire Kosher Ground Turkey",
+          "upc": "071627077812",
+          "barcodeValid": true
+        },
+        {
+          "productId": 12436,
+          "title": "Shady Brook Farms Ground Turkey",
+          "upc": "072322546047",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14999,
+          "title": "Perdue Fit & Easy Fresh Extra Lean Ground Turkey Breast",
+          "upc": "072745102783",
+          "barcodeValid": true
+        },
+        {
+          "productId": 181831,
+          "title": "Ahold Ground Turkey Breast",
+          "upc": "688267118418",
+          "barcodeValid": true
+        },
+        {
+          "productId": 20945,
+          "title": "Honeysuckle White® 93% Lean / 7% Fat Ground Turkey Tray, 1.2 lbs",
+          "upc": "642205501045",
+          "barcodeValid": true
+        },
+        {
+          "productId": 24466,
+          "title": "Butterball® All Natural Ground Turkey 16 oz. Tray",
+          "upc": "022655715610",
+          "barcodeValid": true
+        },
+        {
+          "productId": 24951,
+          "title": "Perdue Ground Turkey",
+          "upc": "072745102776",
+          "barcodeValid": true
+        },
+        {
+          "productId": 56349,
+          "title": "Jennie-o GROUND TURKEY (023027) - 85/15 ALL NATURAL",
+          "upc": "042222230278",
+          "barcodeValid": true
+        },
+        {
+          "productId": 135308,
+          "title": "Honeysuckle White 85% Lean Ground Turkey 1lb",
+          "upc": "642205503285",
+          "barcodeValid": true
+        },
+        {
+          "productId": 74094,
+          "title": "Jennie-o Ground Turkey (002001) - 93/7 Lean",
+          "upc": "039272020010",
+          "barcodeValid": true
+        },
+        {
+          "productId": 192322,
+          "title": "Jennie-O Lean Ground Turkey Roll, 48 ounce (3 pound)",
+          "upc": "042222130257",
+          "barcodeValid": true
+        },
+        {
+          "productId": 143514,
+          "title": "Nature's Promise 94% Lean Ground Turkey",
+          "upc": "688267083662",
+          "barcodeValid": true
+        },
+        {
+          "productId": 179897,
+          "title": "Shady Brook Farms® 85% Lean / 15% Fat Ground Turkey, 3 lbs",
+          "upc": "072322553151",
+          "barcodeValid": true
+        },
+        {
+          "productId": 133282,
+          "title": "Shady Brook Farms® Italian Style Seasoned Ground Turkey, 1.3 lbs",
+          "upc": "072322550983",
+          "barcodeValid": true
+        },
+        {
+          "productId": 60504,
+          "title": "Jennie-O Turkey Store Ground Turkey",
+          "upc": "042222020428",
+          "barcodeValid": true
+        },
+        {
+          "productId": 36553,
+          "title": "Festive Ground Turkey Roll, Frozen 1.0 lbs",
+          "upc": "042222216708",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "tuna",
+      "fetchedAt": "2026-10-28T19:16:46.681Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 67910,
+          "title": "Genova Tonno Solid Light Tuna in Olive Oil, 5 oz",
+          "upc": "048000132659",
+          "barcodeValid": true
+        },
+        {
+          "productId": 53506,
+          "title": "Wild Selections Tropical Solid Light Skipjack Tuna in Water 5 oz",
+          "upc": "086600270005",
+          "barcodeValid": true
+        },
+        {
+          "productId": 53479,
+          "title": "StarKist Selects Low Sodium Chunk Light Tuna in Water, 4.5 Ounce Can",
+          "upc": "080000006790",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67923,
+          "title": "Genova Albacore Tuna in Olive Oil, 5 oz",
+          "upc": "048000002150",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67865,
+          "title": "Alimentos Prosalud Neptuna  Tuna, 5.6 oz",
+          "upc": "813958009403",
+          "barcodeValid": true
+        },
+        {
+          "productId": 46961,
+          "title": "Iberia White Meat Tuna In Tomato Sauce, 4 oz",
+          "upc": "075669110131",
+          "barcodeValid": true
+        },
+        {
+          "productId": 56523,
+          "title": "Bumble Bee Solid White Albacore Tuna in Water 5 oz",
+          "upc": "086600000053",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67890,
+          "title": "Chicken of the Sea Chunk Light Tuna in Oil, 12 oz",
+          "upc": "048000004666",
+          "barcodeValid": true
+        },
+        {
+          "productId": 53501,
+          "title": "Chicken of The Sea Chunk Light Tuna in Water To-Go Cups, 2.8 oz, 2 Count Box",
+          "upc": "048000003003",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78182,
+          "title": "Chicken Of The Sea Tuna - Albacore Premium White In Water",
+          "upc": "048000007971",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78185,
+          "title": "Alimentos Prosalud Tonnino  Tuna, 4 oz",
+          "upc": "813958009052",
+          "barcodeValid": true
+        },
+        {
+          "productId": 53497,
+          "title": "StarKist® Albacore White Tuna in Water - 2.6 oz Pouch",
+          "upc": "080000495228",
+          "barcodeValid": true
+        },
+        {
+          "productId": 52009,
+          "title": "Chicken of the Sea Solid White Albacore Tuna in Water, 3 oz, 3 count",
+          "upc": "048000090300",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78208,
+          "title": "(4 cans) Chicken of the Sea Chunk Albacore Tuna in Water, 5 oz can",
+          "upc": "048000700551",
+          "barcodeValid": true
+        },
+        {
+          "productId": 30486,
+          "title": "Alimentos Prosalud Neptuna  Tuna, 5.6 oz",
+          "upc": "813958009441",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78210,
+          "title": "Bumble Bee Prime Fillet Solid White Albacore Tuna in Water, Omega-3, 5oz can",
+          "upc": "086600241906",
+          "barcodeValid": true
+        },
+        {
+          "productId": 49647,
+          "title": "OLD BAY Classic Tuna Cake Mix, 1 oz",
+          "upc": "070328024026",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67897,
+          "title": "Starkist Tuna Creations Zesty Lemon Pepper",
+          "upc": "080000495181",
+          "barcodeValid": true
+        },
+        {
+          "productId": 73638,
+          "title": "Bumble Bee Sensations Spicy Thai Chili Seasoned Tuna with Crackers, 3.6 Ounce Tuna Kit, High Protein Food and Snacks",
+          "upc": "086600707358",
+          "barcodeValid": true
+        },
+        {
+          "productId": 56158,
+          "title": "Sam Mills Cheesy Tuna",
+          "upc": "897660002648",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "pear",
+      "fetchedAt": "2026-10-28T19:16:46.860Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 50597,
+          "title": "Del Monte Lite Sliced Pears Lite, 15 oz",
+          "upc": "024000167303",
+          "barcodeValid": true
+        },
+        {
+          "productId": 117022,
+          "title": "Del Monte Pear Halves in 100% Juice",
+          "upc": "024000167242",
+          "barcodeValid": true
+        },
+        {
+          "productId": 142960,
+          "title": "Del Monte Lite Pear Halves in Extra Light Syrup, 15 oz",
+          "upc": "024000167273",
+          "barcodeValid": true
+        },
+        {
+          "productId": 69921,
+          "title": "Del Monte Pear Halves Lite",
+          "upc": "024000017462",
+          "barcodeValid": true
+        },
+        {
+          "productId": 155686,
+          "title": "Roland Pears",
+          "upc": "041224633001",
+          "barcodeValid": true
+        },
+        {
+          "productId": 59472,
+          "title": "Del Monte Sliced Pears in Heavy Syrup, 8.5 oz",
+          "upc": "024000027973",
+          "barcodeValid": true
+        },
+        {
+          "productId": 132179,
+          "title": "Del Monte Pear Halves in Heavy Syrup, 29 Oz",
+          "upc": "024000010227",
+          "barcodeValid": true
+        },
+        {
+          "productId": 117018,
+          "title": "Del Monte Pear Halves in Heavy Syrup, 15.25 oz can",
+          "upc": "024000167259",
+          "barcodeValid": true
+        },
+        {
+          "productId": 50592,
+          "title": "Del Monte Canned Fruit Sliced Pears in Heavy Syrup 15.25 oz Can",
+          "upc": "024000167297",
+          "barcodeValid": true
+        },
+        {
+          "productId": 116708,
+          "title": "Del Monte Pear Chunks 15.25oz",
+          "upc": "024000058175",
+          "barcodeValid": true
+        },
+        {
+          "productId": 154176,
+          "title": "Del Monte Cinnamon Pear Halves in Light Syrup, 15 Oz",
+          "upc": "024000035176",
+          "barcodeValid": true
+        },
+        {
+          "productId": 114256,
+          "title": "Libby's Pear Halves - Bartlett In Pear Juice",
+          "upc": "021300161390",
+          "barcodeValid": true
+        },
+        {
+          "productId": 54623,
+          "title": "Del Monte® Diced Pears in Extra Light Syrup 4-4 oz. Pull-Top Cans",
+          "upc": "024000025603",
+          "barcodeValid": true
+        },
+        {
+          "productId": 106958,
+          "title": "S&W Sun Pears",
+          "upc": "011194213503",
+          "barcodeValid": true
+        },
+        {
+          "productId": 125323,
+          "title": "Del Monte No Sugar Added Sliced Bartlett Pears Packed in Water, Artificially Sweetened 14.5 oz. Can",
+          "upc": "024000132097",
+          "barcodeValid": true
+        },
+        {
+          "productId": 16165,
+          "title": "Del Monte Fruit Cup Snacks Diced Pears in 100% Juice fruit, 4 Oz, 4 Count",
+          "upc": "024000393443",
+          "barcodeValid": true
+        },
+        {
+          "productId": 22674,
+          "title": "Del Monte Vanilla Pears 4pk",
+          "upc": "024000522522",
+          "barcodeValid": true
+        },
+        {
+          "productId": 167049,
+          "title": "Nantucket Nectars Pomegranate Pear, 16 Fl. Oz.",
+          "upc": "726284000016",
+          "barcodeValid": true
+        },
+        {
+          "productId": 16597,
+          "title": "Rutherford & Meyer Fruit Paste",
+          "upc": "872016001032",
+          "barcodeValid": true
+        },
+        {
+          "productId": 33524,
+          "title": "(4 Cups) Dole Diced Pears in 100% Fruit Juice, 4.3oz Fruit Bowls",
+          "upc": "038900029005",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "ground chicken",
+      "fetchedAt": "2026-10-28T19:16:47.063Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 3800270,
+          "title": "The Spice Lab Island Jerk Seasoning - All Purpose Jamaican Jerk Chicken Blend for Chicken Liver, Ground Pork & Seafood – 1 lb Resealable Bag - Kosher Vegan Seasoning – Caribbean Blend – 7054",
+          "upc": "walmart_product_491234874",
+          "barcodeValid": false
+        },
+        {
+          "productId": 5298324,
+          "title": "The Spice Lab Island Jerk Seasoning - All Purpose Jamaican Jerk Chicken Blend for Chicken Liver, Ground Pork & Seafood - 4 oz Shaker Jar 3 Pack - Kosher Vegan Seasoning – Caribbean Blend – 7054",
+          "upc": "walmart_product_766137849",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4912792,
+          "title": "Foster Farms Ground Chicken",
+          "upc": "walmart_product_10533757",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4888680,
+          "title": "The Spice Lab Island Jerk Seasoning - All Purpose Jamaican Jerk Chicken Blend for Chicken Liver, Ground Pork & Seafood - 4 oz Shaker Jar 3 Pack - Kosher Vegan Seasoning – Caribbean Blend – 7054",
+          "upc": "walmart_product_291507418",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4357596,
+          "title": "The Spice Lab Island Jerk Seasoning - All Purpose Jamaican Jerk Chicken Blend for Chicken Liver, Ground Pork & Seafood – 1 lb Resealable Bag - Kosher Vegan Seasoning – Caribbean Blend – 7054",
+          "upc": "walmart_product_777392118",
+          "barcodeValid": false
+        },
+        {
+          "productId": 7645954,
+          "title": "SPICED Chicken Seasoning Blend, 12 Oz of Ground Chicken Seasoning in Closable Bag for Cooking, Great for Roasting, Grilling and Even Baking Your Meat",
+          "upc": "850038464820",
+          "barcodeValid": true
+        },
+        {
+          "productId": 101992,
+          "title": "Perdue Ground Chicken (1 lb.)",
+          "upc": "072745063695",
+          "barcodeValid": true
+        },
+        {
+          "productId": 7038498,
+          "title": "Ground Chicken Tray, 2 lb",
+          "upc": "walmart_product_503233630",
+          "barcodeValid": false
+        },
+        {
+          "productId": 7064350,
+          "title": "PERDUE HARVESTLAND Ground Chicken Patties",
+          "upc": "walmart_product_142545222",
+          "barcodeValid": false
+        },
+        {
+          "productId": 6926550,
+          "title": "Premium Green Sichuan Peppercorn Powder Ground 1.08oz , An Extra Mouth-numbing Spice, Essential Ingredients for Green Sichuan Pepper Fish and Sichuan Peppercorn Chicken",
+          "upc": "850026364101",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4088734,
+          "title": "All Natural* Ground Chicken Tray, 1 lb",
+          "upc": "walmart_product_252658774",
+          "barcodeValid": false
+        },
+        {
+          "productId": 185034,
+          "title": "Nature's Promise Ground Chicken Breast",
+          "upc": "688267142598",
+          "barcodeValid": true
+        },
+        {
+          "productId": 5870006,
+          "title": "Syracuse Ground Chicken Breast , 15 Pound -- 1 each",
+          "upc": "092379003188",
+          "barcodeValid": true
+        },
+        {
+          "productId": 179806,
+          "title": "Perdue Fresh Ground Chicken Patties (1 lb.)",
+          "upc": "072745004414",
+          "barcodeValid": true
+        },
+        {
+          "productId": 192191,
+          "title": "Tyson All Natural Ground Chicken, 16 oz",
+          "upc": "075620510260",
+          "barcodeValid": true
+        },
+        {
+          "productId": 5090900,
+          "title": "All Natural* Ground Chicken Tray, 2 lb",
+          "upc": "075620679097",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4858238,
+          "title": "Pilgrim's Pride: Ground Dark Meat Chicken, 16 oz",
+          "upc": "walmart_product_10449394",
+          "barcodeValid": false
+        },
+        {
+          "productId": 6283394,
+          "title": "Perdue Organic Ground Chicken",
+          "upc": "walmart_product_1068271003",
+          "barcodeValid": false
+        },
+        {
+          "productId": 3665512,
+          "title": "Hungry Planet Chicken™ Plant-Based Ground 12oz",
+          "upc": "walmart_product_948198162",
+          "barcodeValid": false
+        },
+        {
+          "productId": 529359,
+          "title": "Mighty Spark Ground Chicken: Sweet Thai-Style",
+          "upc": "854147008418",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "shrimp",
+      "fetchedAt": "2026-10-28T19:16:47.260Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 61753,
+          "title": "National Fish & Seafood National Fish & Seafood  Shrimp, 32 oz",
+          "upc": "041625990451",
+          "barcodeValid": true
+        },
+        {
+          "productId": 68233,
+          "title": "Minatos Minato Hawaiian Style Shrimp Marinade",
+          "upc": "892649000059",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67966,
+          "title": "World Finer Foods Reese  Shrimp, 7 oz",
+          "upc": "070670006152",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67889,
+          "title": "Chicken of the Sea Tiny Shrimp, 4 oz",
+          "upc": "048000000620",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67850,
+          "title": "Pacific Pearl Tiny Shrimp, 4 oz",
+          "upc": "071759001136",
+          "barcodeValid": true
+        },
+        {
+          "productId": 48658,
+          "title": "Seapack World Catch Shrimp Scamip",
+          "upc": "748824892028",
+          "barcodeValid": true
+        },
+        {
+          "productId": 29755,
+          "title": "Tastee Choice Shrimp Primavera",
+          "upc": "746167810020",
+          "barcodeValid": true
+        },
+        {
+          "productId": 62558,
+          "title": "P.F. Chang's Shrimp in a Garlic Sauce",
+          "upc": "036200078228",
+          "barcodeValid": true
+        },
+        {
+          "productId": 36277,
+          "title": "Gorton's Crispy Beer Batter Shrimp",
+          "upc": "044400151801",
+          "barcodeValid": true
+        },
+        {
+          "productId": 69566,
+          "title": "Tai Pei Garlic Shrimp",
+          "upc": "070077001231",
+          "barcodeValid": true
+        },
+        {
+          "productId": 50036,
+          "title": "Margaritaville Island Lime Shrimp",
+          "upc": "025753028279",
+          "barcodeValid": true
+        },
+        {
+          "productId": 30524,
+          "title": "Gortons Gortons Skillet Crisp Shrimp, 10 oz",
+          "upc": "044400153805",
+          "barcodeValid": true
+        },
+        {
+          "productId": 73685,
+          "title": "Seapak Shrimp Co. Shrimp - Butterfly Oven Crispy",
+          "upc": "041322109149",
+          "barcodeValid": true
+        },
+        {
+          "productId": 62456,
+          "title": "Pagoda Egg Rolls - Pork & Shrimp",
+          "upc": "072180692788",
+          "barcodeValid": true
+        },
+        {
+          "productId": 30526,
+          "title": "Sea Pak Shrimp Company Oven Crunchy Popcorn Shrimp",
+          "upc": "041322108500",
+          "barcodeValid": true
+        },
+        {
+          "productId": 85266,
+          "title": "Gortons Shrimp",
+          "upc": "044400151702",
+          "barcodeValid": true
+        },
+        {
+          "productId": 68305,
+          "title": "Sea Pak Shrimp Company Coconut Shrimp",
+          "upc": "041322109101",
+          "barcodeValid": true
+        },
+        {
+          "productId": 51217,
+          "title": "Steamfresh Chicken & Shrimp",
+          "upc": "014500013415",
+          "barcodeValid": true
+        },
+        {
+          "productId": 51623,
+          "title": "Van Egg Rolls Shrimp - 4 CT",
+          "upc": "015788481309",
+          "barcodeValid": true
+        },
+        {
+          "productId": 36275,
+          "title": "Margaritaville Volcano Shrimp",
+          "upc": "025753028781",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "peach",
+      "fetchedAt": "2026-10-28T19:16:47.438Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 31393,
+          "title": "Del Monte Lite Sliced Yellow Cling Peaches In Extra Light Syrup, 15 Oz",
+          "upc": "024000167198",
+          "barcodeValid": true
+        },
+        {
+          "productId": 52928,
+          "title": "Polar Peach Slices in Light Syrup, 10.0 OZ",
+          "upc": "074027061085",
+          "barcodeValid": true
+        },
+        {
+          "productId": 36092,
+          "title": "Del Monte® Lite Sliced Yellow Cling Peaches in Extra Light Syrup 29 oz. Can",
+          "upc": "024000017455",
+          "barcodeValid": true
+        },
+        {
+          "productId": 46798,
+          "title": "Del Monte Lite Yellow Cling Peach Halves in Extra Light Syrup, 15 oz",
+          "upc": "024000167167",
+          "barcodeValid": true
+        },
+        {
+          "productId": 41592,
+          "title": "Libby's Yellow Cling Peach Slices in Heavy Syrup, 15.25 oz",
+          "upc": "021300140791",
+          "barcodeValid": true
+        },
+        {
+          "productId": 28591,
+          "title": "Del Monte Sliced Peaches, 20 oz",
+          "upc": "024000010623",
+          "barcodeValid": true
+        },
+        {
+          "productId": 56917,
+          "title": "Del Monte Sliced Peaches in 100% Juice, 15 Oz",
+          "upc": "024000167136",
+          "barcodeValid": true
+        },
+        {
+          "productId": 44378,
+          "title": "Margaret Holmes Peaches",
+          "upc": "039100001303",
+          "barcodeValid": true
+        },
+        {
+          "productId": 36091,
+          "title": "Del Monte Sliced Yellow Cling Peaches in Heavy Syrup, 8.5 Oz",
+          "upc": "024000021421",
+          "barcodeValid": true
+        },
+        {
+          "productId": 36090,
+          "title": "Del Monte Peach Halves Yellow Cling Peaches in Heavy Syrup, 29 oz",
+          "upc": "024000010418",
+          "barcodeValid": true
+        },
+        {
+          "productId": 47377,
+          "title": "S&w Peaches - Yellow Cling Slices",
+          "upc": "011194187545",
+          "barcodeValid": true
+        },
+        {
+          "productId": 27530,
+          "title": "S&w Peaches - Natural Style Yellow Cling Slices in Lightly Sweetened Juice 15 oz",
+          "upc": "011194117085",
+          "barcodeValid": true
+        },
+        {
+          "productId": 41591,
+          "title": "Libby's Sliced Peaches",
+          "upc": "021300141095",
+          "barcodeValid": true
+        },
+        {
+          "productId": 30331,
+          "title": "Del Monte Orchard Select Sliced Cling Peaches",
+          "upc": "024000577423",
+          "barcodeValid": true
+        },
+        {
+          "productId": 25397,
+          "title": "(4 Cups) Dole No Sugar Added Yellow Cling Diced Peaches, 4oz Fruit Bowls",
+          "upc": "038900029197",
+          "barcodeValid": true
+        },
+        {
+          "productId": 40630,
+          "title": "Del Monte Peach",
+          "upc": "024000507925",
+          "barcodeValid": true
+        },
+        {
+          "productId": 43286,
+          "title": "Dole Yellow Cling Sliced Peaches in 100% Fruit Juice, 23.5oz Jar",
+          "upc": "038900030988",
+          "barcodeValid": true
+        },
+        {
+          "productId": 14682,
+          "title": "Del Monte Superfruit Peach Chunks, 6 oz Cup",
+          "upc": "024000577324",
+          "barcodeValid": true
+        },
+        {
+          "productId": 20336,
+          "title": "Organic India Organic India  Tulsi Tea, 18 ea",
+          "upc": "801541500130",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8424,
+          "title": "Jardines Salsa",
+          "upc": "022531502815",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "cabbage",
+      "fetchedAt": "2026-10-28T19:16:47.647Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 5328098,
+          "title": "Pumpkin Stand Mixer Cover, Hand Drawn Cabbage Motifs in Colorful Composition Autumn Tones Pattern, Kitchen Appliance Organizer Bag Cover with Pockets, 5 Quarts, Grey Teal Multicolor, by Ambesonne",
+          "upc": "walmart_product_334196975",
+          "barcodeValid": false
+        },
+        {
+          "productId": 5935852,
+          "title": "Ajumma Republic Korean Fire Kimchi / Pickled Cabbage 5.64oz (160g)",
+          "upc": "walmart_product_1615190715",
+          "barcodeValid": false
+        },
+        {
+          "productId": 3664156,
+          "title": "DELLING Korean Original Cabbage with Radish Slice Kimchi Seasoning Sauce Product of Korea (10.6 oz, 1 Pack)",
+          "upc": "765066888206",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4053910,
+          "title": "ACE CABBAGE POWDER-454g",
+          "upc": "850027981215",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6409232,
+          "title": "Bukata Kitchen Keto Cabbage Swallow with Psyllium Husk & Flax Seed",
+          "upc": "643570967351",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8116764,
+          "title": "Gourmet Blend, Clover, Cabbage & Fenugreek",
+          "upc": "0035971406667",
+          "barcodeValid": true
+        },
+        {
+          "productId": 3602690,
+          "title": "Dobrova Brand Sour Cabbage Leaves, 51.8 Ounce Jar",
+          "upc": "165690406447",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8256150,
+          "title": "Korean merinated cabbage",
+          "upc": "0079519166026",
+          "barcodeValid": true
+        },
+        {
+          "productId": 17283,
+          "title": "King's Cabbage - Mild Kimchi Korean Marinated",
+          "upc": "079519111026",
+          "barcodeValid": true
+        },
+        {
+          "productId": 50393,
+          "title": "King's Kimchi Korean Marinated Spicy Cabbage 14 oz. Jar",
+          "upc": "079519111033",
+          "barcodeValid": true
+        },
+        {
+          "productId": 5606288,
+          "title": "King's Mild Kimchi Korean Marinated Cabbage 15 oz. Jar",
+          "upc": "walmart_product_15673668",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4973950,
+          "title": "(12 Pack)Kuhne Cabbage - Red, 24 oz.",
+          "upc": "walmart_product_887228588",
+          "barcodeValid": false
+        },
+        {
+          "productId": 8153264,
+          "title": "Pepper Cabbage",
+          "upc": "0041497193585",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8149982,
+          "title": "Seasoned cabbage",
+          "upc": "0041443118433",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6459080,
+          "title": "(4 Pack) Margaret Holmes Seasoned Cabbage, 15 Oz",
+          "upc": "walmart_product_288599902",
+          "barcodeValid": false
+        },
+        {
+          "productId": 94841,
+          "title": "The Allens Cabbage - Seasoned",
+          "upc": "034700836119",
+          "barcodeValid": true
+        },
+        {
+          "productId": 64628,
+          "title": "Glory Foods Seasoned Southern Style Country Cabbage, Canned Vegetables, 15.5 oz",
+          "upc": "736393502165",
+          "barcodeValid": true
+        },
+        {
+          "productId": 5253844,
+          "title": "Glory Foods Seasoned Southern Style Country Cabbage, 15 oz (Pack of 12)",
+          "upc": "walmart_product_19475919",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4125536,
+          "title": "(4 Pack) Glory Foods Seasoned Southern Style Country Cabbage, 15 Oz",
+          "upc": "walmart_product_579889784",
+          "barcodeValid": false
+        },
+        {
+          "productId": 196449,
+          "title": "Nature's Greens Savory Selections Shredded Collards & Cabbage with Smoky Bacon Butter, 10 oz",
+          "upc": "688962020108",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "scallops",
+      "fetchedAt": "2026-10-28T19:16:47.832Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 3514026,
+          "title": "PME GMC191 Geometric MultiCutter-Fish Scale/Scallop, Small, White",
+          "upc": "walmart_product_855686412",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4893290,
+          "title": "North Atlantic Wild Caught Sea Scallops, 12 oz",
+          "upc": "826504436004",
+          "barcodeValid": true
+        },
+        {
+          "productId": 176029,
+          "title": "Scallops Sea - 10-15 ct",
+          "upc": "212665800004",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4280456,
+          "title": "FZ RTG Sea Scallops",
+          "upc": "731149440319",
+          "barcodeValid": true
+        },
+        {
+          "productId": 1085025,
+          "title": "Sam's Choice Wild Caught All Natural Sea Scallops, 16 oz",
+          "upc": "078742329963",
+          "barcodeValid": true
+        },
+        {
+          "productId": 5451278,
+          "title": "Frozen Seafood Premium U/10 Dry Sea Scallops, 5 Pound -- 2 per case",
+          "upc": "walmart_product_1030179150",
+          "barcodeValid": false
+        },
+        {
+          "productId": 3648292,
+          "title": "FPI Quick Frozen Natural Wild Sea Scallop 5lbs (PACK OF 2)",
+          "upc": "walmart_product_340000595",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4954444,
+          "title": "Panamei Premium Panamei Scallops 80/110",
+          "upc": "665072640686",
+          "barcodeValid": true
+        },
+        {
+          "productId": 3770518,
+          "title": "(2 Pack) Wh scalloped Apples",
+          "upc": "walmart_product_390523065",
+          "barcodeValid": false
+        },
+        {
+          "productId": 414373,
+          "title": "Wh scalloped Apples",
+          "upc": "043600003019",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4521578,
+          "title": "(6 Pack) Wh scalloped Apples",
+          "upc": "walmart_product_677027899",
+          "barcodeValid": false
+        },
+        {
+          "productId": 186205,
+          "title": "Simply Enjoy Scallops Wrapped in Bacon - 12 CT",
+          "upc": "688267137136",
+          "barcodeValid": true
+        },
+        {
+          "productId": 175987,
+          "title": "Simply Enjoy Scallops Wrapped with Pre-Cooked Bacon - 12 CT",
+          "upc": "688267062247",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4819498,
+          "title": "Cuisine Innovations Bacon Wrapped Scallop, 1 Ounce - 100 per case.",
+          "upc": "030499103081",
+          "barcodeValid": true
+        },
+        {
+          "productId": 221516,
+          "title": "Kitchens Seafood Stuffed Scallops",
+          "upc": "075730083005",
+          "barcodeValid": true
+        },
+        {
+          "productId": 3778800,
+          "title": "Kraft Velveeta Bacon Scalloped Cheesy Potatoes  10.52 oz. Box",
+          "upc": "walmart_product_17247579",
+          "barcodeValid": false
+        },
+        {
+          "productId": 222854,
+          "title": "Matlaw's New England Style Stuffed Scallops - 6 CT",
+          "upc": "041625920069",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4513052,
+          "title": "Matlaws Stuffed Scallops, 6 ea",
+          "upc": "walmart_product_668625775",
+          "barcodeValid": false
+        },
+        {
+          "productId": 189665,
+          "title": "Idahoan Premium Steakhouse Scalloped Red Potatoes, 5.22 oz",
+          "upc": "029700001988",
+          "barcodeValid": true
+        },
+        {
+          "productId": 506729,
+          "title": "(2 Pack) Idahoan Premium Steakhouse Scalloped Red Potatoes, 5.22 oz (2 pack)",
+          "upc": "walmart_product_48235755",
+          "barcodeValid": false
+        }
+      ]
+    },
+    {
+      "query": "nectarine",
+      "fetchedAt": "2026-10-28T19:16:48.077Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 8453486,
+          "title": "Nectarines chair jaune pretes a deguster",
+          "upc": "3000050033932",
+          "barcodeValid": true
+        },
+        {
+          "productId": 3949516,
+          "title": "Torie & Howard Organic Gluten Free Chewie Fruities Candy 4 Flavor Variety Bundle: Blood Orange & Honey, Meyer Lemon & Raspberry, Pomegranate & Nectarine and Asst. Flavors, 4 Oz",
+          "upc": "walmart_product_139184582",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4414370,
+          "title": "Torie & Howard Chewie Fruities Organic Candy Pomegranate & Nectarine, 4 Ounce Bag",
+          "upc": "walmart_product_886546131",
+          "barcodeValid": false
+        },
+        {
+          "productId": 3917608,
+          "title": "Gilan Nectarine",
+          "upc": "728897467804",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8364090,
+          "title": "Nectarines",
+          "upc": "0799424003109",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8386776,
+          "title": "California Nectarines",
+          "upc": "0851362002221",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4441904,
+          "title": "Dried Nectarine",
+          "upc": "walmart_product_970480865",
+          "barcodeValid": false
+        },
+        {
+          "productId": 8402724,
+          "title": "Sliced Nectarines",
+          "upc": "0859002004062",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8402730,
+          "title": "Sliced Nectarines",
+          "upc": "0859002004185",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8302370,
+          "title": "Nectarines",
+          "upc": "0609207617648",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8246158,
+          "title": "Nectarines Halves",
+          "upc": "0077890358108",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8201804,
+          "title": "Tops, nectarine halves",
+          "upc": "0070784502762",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8421826,
+          "title": "P'tite Nectarine",
+          "upc": "2000000034378",
+          "barcodeValid": false
+        },
+        {
+          "productId": 8314216,
+          "title": "Legendary Fruits Organic Nectarine Conserve",
+          "upc": "0664315555121",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4736342,
+          "title": "Torie & Howard, Original Chewie Fruities, Organic Candy Chews, Pomegranate & Nectarine, 4 oz (113.40 g)",
+          "upc": "walmart_product_495824518",
+          "barcodeValid": false
+        },
+        {
+          "productId": 7108958,
+          "title": "Torie And Howard Organic Hard Candy - Pomegranate And Nectarine - 2 Oz - Case Of 8",
+          "upc": "walmart_product_469759217",
+          "barcodeValid": false
+        },
+        {
+          "productId": 716441,
+          "title": "Torie And Howard Organic Hard Candy - Pomegranate And Nectarine - 2 Oz - Case Of 8",
+          "upc": "660402336659",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4235722,
+          "title": "Torie And Howard Organic Hard Candy - Pomegranate And Nectarine - 2 Oz - Case Of 8",
+          "upc": "654322728168",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6487156,
+          "title": "Torie And Howard Organic Hard Candy - Pomegranate And Nectarine - 2 Oz - Case Of 8",
+          "upc": "021959136794",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6630950,
+          "title": "Torie And Howard - Chewy Fruities Organic Candy Chews - Pomegranate And Nectarine, 2.1 Oz",
+          "upc": "853715003411",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "red cabbage",
+      "fetchedAt": "2026-10-28T19:16:48.257Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 5475664,
+          "title": "Food Coloring Red Cabbage Powder | Water Soluble Food Dye | Net, 1.76 Ounce (Pack Of 1)",
+          "upc": "walmart_product_1630299098",
+          "barcodeValid": false
+        },
+        {
+          "productId": 125307,
+          "title": "Dole Shredded Red Cabbage, 10 Oz.",
+          "upc": "071430002018",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4451066,
+          "title": "Taylor Farms® Shredded Red Cabbage 8oz Bag",
+          "upc": "030223021162",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8061890,
+          "title": "Kroger, fresh selections, romaine lettuce carrots & red cabbage, romaine blend",
+          "upc": "0011110910387",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8056382,
+          "title": "Broccoli slaw, broccoli, carrots, red cabbage",
+          "upc": "0011110024589",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6143,
+          "title": "Fresh Express Iceberg, Romaine, Carrots & Red Cabbage, 12 oz",
+          "upc": "071279108049",
+          "barcodeValid": true
+        },
+        {
+          "productId": 195676,
+          "title": "Agrosik Red Cabbage with Apples, 16 oz (Pack of 6)",
+          "upc": "030684937415",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72479,
+          "title": "Agrosik Agrosik  Red Cabbage, 16 oz",
+          "upc": "666254001141",
+          "barcodeValid": true
+        },
+        {
+          "productId": 19701,
+          "title": "Steinfeld's Red Cabbage",
+          "upc": "041820201109",
+          "barcodeValid": true
+        },
+        {
+          "productId": 198984,
+          "title": "Aunt Nellie's Sweet & Sour Red Cabbage, 16 oz (Pack of 6)",
+          "upc": "030684945120",
+          "barcodeValid": true
+        },
+        {
+          "productId": 25496,
+          "title": "KUHNE CABBAGE RED 24 OZ",
+          "upc": "039045460548",
+          "barcodeValid": true
+        },
+        {
+          "productId": 5255068,
+          "title": "Aunt Nellie's Sweet & Sour Red Cabbage,",
+          "upc": "walmart_product_19476564",
+          "barcodeValid": false
+        },
+        {
+          "productId": 135121,
+          "title": "Aunt Nellie's Sweet & Sour Red Cabbage, 16 Oz",
+          "upc": "044300059573",
+          "barcodeValid": true
+        },
+        {
+          "productId": 150500,
+          "title": "Reese Red Cabbage",
+          "upc": "070670005865",
+          "barcodeValid": true
+        },
+        {
+          "productId": 5325340,
+          "title": "Gundelsheim Barrel Red Cabbage , 19.4 Oz",
+          "upc": "030684953101",
+          "barcodeValid": true
+        },
+        {
+          "productId": 200798,
+          "title": "Hengstenberg Traditional Red Cabbage, 24 oz, (Pack of 6)",
+          "upc": "030684954313",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6383946,
+          "title": "(6 Pack)Rich Hengstenberg Hengstenberg Red Cabbage, 24 oz",
+          "upc": "walmart_product_707951969",
+          "barcodeValid": false
+        },
+        {
+          "productId": 3550910,
+          "title": "***Discontinued by Kehe 06/1***Kuhne Prepared Red Cabbage, 24 oz, (Pack of 12)",
+          "upc": "walmart_product_33652948",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4245960,
+          "title": "KUHNE CRAFT RED CABBAGE",
+          "upc": "039045460791",
+          "barcodeValid": true
+        },
+        {
+          "productId": 204051,
+          "title": "Hengstenberg Red Cabbage With Apple, 24 oz (Pack of 6)",
+          "upc": "030684942617",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "beef tenderloin",
+      "fetchedAt": "2026-10-28T19:16:48.445Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 7874170,
+          "title": "2 lb Traditional Rub Beef Tenderloin Roast for Chateaubriand from Kansas City Steaks",
+          "upc": "758341771478",
+          "barcodeValid": true
+        },
+        {
+          "productId": 175962,
+          "title": "Beef Tenderloin Tips",
+          "upc": "208115300002",
+          "barcodeValid": true
+        },
+        {
+          "productId": 177627,
+          "title": "Petite Beef Tenderloin Roast",
+          "upc": "212940400004",
+          "barcodeValid": true
+        },
+        {
+          "productId": 185176,
+          "title": "Freirich Petite Filet Of Beef Steakhouse",
+          "upc": "037971107414",
+          "barcodeValid": true
+        },
+        {
+          "productId": 185181,
+          "title": "Freirich Petite Filet Of Beef Teriyaki",
+          "upc": "037971107438",
+          "barcodeValid": true
+        },
+        {
+          "productId": 183763,
+          "title": "Certified Angus Beef Tenderloin Boneless Fresh",
+          "upc": "281143200001",
+          "barcodeValid": true
+        },
+        {
+          "productId": 175881,
+          "title": "Beef Tenderloin Tips",
+          "upc": "221148000008",
+          "barcodeValid": true
+        },
+        {
+          "productId": 175916,
+          "title": "Beef Tenderloin Medallions - 3 ct",
+          "upc": "826102000140",
+          "barcodeValid": true
+        },
+        {
+          "productId": 4634178,
+          "title": "Stampede Grillers: Ranch Cut & Boneless & Restaurant Style Beef Fillets, 2.25 lb",
+          "upc": "706073579800",
+          "barcodeValid": true
+        },
+        {
+          "productId": 176077,
+          "title": "Simply Enjoy Black Peppered Bacon Beef Tenderloins - 15 CT",
+          "upc": "688267062261",
+          "barcodeValid": true
+        },
+        {
+          "productId": 192916,
+          "title": "Chef's Requested: Filet Of Beef Meat, 10 Oz",
+          "upc": "722175910259",
+          "barcodeValid": true
+        },
+        {
+          "productId": 734195,
+          "title": "Chefs Requested Foods Chefs Requested  Beef Filets, 10 oz",
+          "upc": "053997223891",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6924542,
+          "title": "Lundy Garlic And Herb Beef Filet",
+          "upc": "206638000003",
+          "barcodeValid": true
+        },
+        {
+          "productId": 8066790,
+          "title": "Filet Of Beef Tenderloin",
+          "upc": "0011161471110",
+          "barcodeValid": true
+        },
+        {
+          "productId": 6924522,
+          "title": "Smithfield Filet Of Beef Coated With Portabello Mushroom Seasoning",
+          "upc": "walmart_product_20743539",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4188320,
+          "title": "Chef's Requested Garlic Peppercorn Filet of Beef, 16 oz",
+          "upc": "walmart_product_22129929",
+          "barcodeValid": false
+        },
+        {
+          "productId": 4634202,
+          "title": "Chefs Requested Bacon Wrapped Beef Tenderloin Twin Pack",
+          "upc": "walmart_product_10324409",
+          "barcodeValid": false
+        },
+        {
+          "productId": 202346,
+          "title": "Ledbetter Bacon Wrapped Beef Tenderloin Filets, 2 count",
+          "upc": "053997223945",
+          "barcodeValid": true
+        },
+        {
+          "productId": 179064,
+          "title": "Simply Enjoy Beef Tenderloin Wellington Style",
+          "upc": "688267125584",
+          "barcodeValid": true
+        },
+        {
+          "productId": 7069978,
+          "title": "Jim Beam® Applewood Smoked Beef Filets With Peppercorn Bourbon Sauce (Net Wt. 24oz)",
+          "upc": "walmart_product_180304155",
+          "barcodeValid": false
+        }
+      ]
+    },
+    {
+      "query": "mussels",
+      "fetchedAt": "2026-10-28T19:16:48.630Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 176572,
+          "title": "Mussels - 32-36 ct",
+          "upc": "201225840000",
+          "barcodeValid": true
+        },
+        {
+          "productId": 222903,
+          "title": "PanaPesca Cooked Mussel Meats",
+          "upc": "614583624029",
+          "barcodeValid": true
+        },
+        {
+          "productId": 78183,
+          "title": "Roland Mussels Smoked in Oil, 7 oz",
+          "upc": "041224243286",
+          "barcodeValid": true
+        },
+        {
+          "productId": 185534,
+          "title": "Food Science of Vermont Sea Mussel Capsules - 180 CT",
+          "upc": "026664336415",
+          "barcodeValid": true
+        },
+        {
+          "productId": 131446,
+          "title": "Roland Premium Hand Packed Fancy Smoked Mussels, 3 oz Can",
+          "upc": "041224240025",
+          "barcodeValid": true
+        },
+        {
+          "productId": 194760,
+          "title": "Pampa Fancy Smoked Mussels, in Vegetable Oil, 3 Oz",
+          "upc": "876941005103",
+          "barcodeValid": true
+        },
+        {
+          "productId": 196149,
+          "title": "Ty Ling Smoked Mussels in Cottonseed Oil, 3.66 oz, (Pack of 10)",
+          "upc": "030684338434",
+          "barcodeValid": true
+        },
+        {
+          "productId": 198074,
+          "title": "Roland Naturally Smoked Mussels, 3 oz (Pack of 10)",
+          "upc": "030684871139",
+          "barcodeValid": true
+        },
+        {
+          "productId": 104138,
+          "title": "Bantry Bay Mussels in a Garlic Butter Sauce, 1 lb",
+          "upc": "856382003005",
+          "barcodeValid": true
+        },
+        {
+          "productId": 195176,
+          "title": "Iberia Mussels in Pickled Sauce, 4 oz",
+          "upc": "075669110179",
+          "barcodeValid": true
+        },
+        {
+          "productId": 159067,
+          "title": "Reese Mussels in Red Pepper Sauce, 4 oz",
+          "upc": "070670005155",
+          "barcodeValid": true
+        },
+        {
+          "productId": 181022,
+          "title": "Ducktrap River of Maine Smoked Mussels",
+          "upc": "082674039234",
+          "barcodeValid": true
+        },
+        {
+          "productId": 217561,
+          "title": "St. Andrews Mussels - In A Butter and Garlic Sauce",
+          "upc": "073030805389",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67801,
+          "title": "Roland Marinated Mussels, 7 oz",
+          "upc": "041224243200",
+          "barcodeValid": true
+        },
+        {
+          "productId": 144911,
+          "title": "Bantry Bay Mussels in a Tomato and Garlic Butter Sauce",
+          "upc": "856382003012",
+          "barcodeValid": true
+        },
+        {
+          "productId": 100102,
+          "title": "Roland Mussels A La Nicoise, 7 oz",
+          "upc": "041224243262",
+          "barcodeValid": true
+        },
+        {
+          "productId": 67783,
+          "title": "Roland Mussels",
+          "upc": "041224243248",
+          "barcodeValid": true
+        },
+        {
+          "productId": 203996,
+          "title": "Roland Mussels In Mango-Chili Sauce, 7 Oz",
+          "upc": "041224243224",
+          "barcodeValid": true
+        },
+        {
+          "productId": 217602,
+          "title": "St. Andrews Mussels - Breaded",
+          "upc": "073030805419",
+          "barcodeValid": true
+        },
+        {
+          "productId": 412573,
+          "title": "Bantry Bay Mussels Meats in a Thai Curry Sauce",
+          "upc": "856382003432",
+          "barcodeValid": true
+        }
+      ]
+    },
+    {
+      "query": "brussels sprouts",
+      "fetchedAt": "2026-10-28T19:16:48.813Z",
+      "status": "needs-review",
+      "candidates": [
+        {
+          "productId": 72351,
+          "title": "Hanover Petite Brussels Sprouts Spears, 14 oz",
+          "upc": "028800294108",
+          "barcodeValid": true
+        },
+        {
+          "productId": 208382,
+          "title": "Birds Eye Steamfresh Brussel Sprouts - Premium Selects",
+          "upc": "014500015686",
+          "barcodeValid": true
+        },
+        {
+          "productId": 207053,
+          "title": "Steam'ables Deluxe Brussels Sprouts - Baby",
+          "upc": "070560979511",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72765,
+          "title": "Deluxe Brussels Sprouts - Baby",
+          "upc": "070560928137",
+          "barcodeValid": true
+        },
+        {
+          "productId": 177540,
+          "title": "Ahold Brussels Sprouts",
+          "upc": "688267006777",
+          "barcodeValid": true
+        },
+        {
+          "productId": 200767,
+          "title": "Pictsweet Clr Bag Brussels Sprouts 56oz",
+          "upc": "070560928502",
+          "barcodeValid": true
+        },
+        {
+          "productId": 203352,
+          "title": "Pictsweet Farms® Farm Favorites Baby Brussels Sprouts 16 oz. Bag",
+          "upc": "070560928403",
+          "barcodeValid": true
+        },
+        {
+          "productId": 210386,
+          "title": "Pictsweet Farms® Farm Favorites Deluxe Baby Brussels Sprouts 10 oz.Bag",
+          "upc": "070560928205",
+          "barcodeValid": true
+        },
+        {
+          "productId": 182178,
+          "title": "Eat Smart Brussels Sprouts",
+          "upc": "709351322228",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72353,
+          "title": "Birds Eye Brussels Sprouts",
+          "upc": "014500011589",
+          "barcodeValid": true
+        },
+        {
+          "productId": 182122,
+          "title": "Eat Smart Brussels Sprouts",
+          "upc": "709351123139",
+          "barcodeValid": true
+        },
+        {
+          "productId": 193614,
+          "title": "Pictsweet® Farms Simple Harvest Brussels Sprouts 12 oz. Bag",
+          "upc": "070560929110",
+          "barcodeValid": true
+        },
+        {
+          "productId": 177475,
+          "title": "Ahold SteamReady Brussel Sprouts",
+          "upc": "688267068843",
+          "barcodeValid": true
+        },
+        {
+          "productId": 179245,
+          "title": "Ahold Brussels Sprouts",
+          "upc": "688267009761",
+          "barcodeValid": true
+        },
+        {
+          "productId": 103060,
+          "title": "Birds Eye Steamfresh Singles Baby Brussels Sprouts - 4 CT",
+          "upc": "014500012562",
+          "barcodeValid": true
+        },
+        {
+          "productId": 97190,
+          "title": "C&W Petite Brussels Sprouts",
+          "upc": "070332000863",
+          "barcodeValid": true
+        },
+        {
+          "productId": 113872,
+          "title": "Woodstock Woodstock  Brussels Sprouts, 10 oz",
+          "upc": "042563015954",
+          "barcodeValid": true
+        },
+        {
+          "productId": 72617,
+          "title": "Pictsweet Pictsweet Deluxe Sides Brussels Sprouts, 7 oz",
+          "upc": "070560974110",
+          "barcodeValid": true
+        },
+        {
+          "productId": 179139,
+          "title": "Ahold Steam Ready Brussels Sprouts",
+          "upc": "688267127540",
+          "barcodeValid": true
+        },
+        {
+          "productId": 214408,
+          "title": "Libby's Brussels Sprout w/Butter Sauce - Steam and Go",
+          "upc": "037100061860",
+          "barcodeValid": true
+        }
+      ]
+    }
+  ]
+}

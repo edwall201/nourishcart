@@ -53,22 +53,30 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    const { data, error: queryError } = await supabase
+  const load = useCallback(() => {
+    return Promise.resolve(supabase
       .from('products')
       .select('id, name, category, price, image_url, diet')
       .neq('category', 'Uncategorized') // unreviewed foods stay hidden until they get a category
-      .order('name')
-
-    if (queryError) {
-      setError(queryError.message)
-    } else {
-      setProducts((data ?? []).map(toProduct).filter((p): p is Product => p !== null))
-    }
-    setLoading(false)
+      .order('name'))
+      .then(({ data, error: queryError }) => {
+        if (queryError) {
+          setError(queryError.message)
+        } else {
+          setProducts((data ?? []).map(toProduct).filter((p): p is Product => p !== null))
+        }
+      })
+      .catch(() => {
+        setError('Unable to load catalog foods. Check your connection and try again.')
+      })
+      .finally(() => setLoading(false))
   }, [])
+
+  const reload = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+    await load()
+  }, [load])
 
   useEffect(() => {
     load()
@@ -78,9 +86,9 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
     products,
     loading,
     error,
-    reload: load,
+    reload,
     getProduct: (id: string) => products.find((product) => product.id === id),
-  }), [products, loading, error, load])
+  }), [products, loading, error, reload])
 
   return <ProductsContext.Provider value={value}>{children}</ProductsContext.Provider>
 }
