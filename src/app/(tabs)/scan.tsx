@@ -1,5 +1,5 @@
-import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera'
-import { router, useFocusEffect } from 'expo-router'
+import { CameraView, useCameraPermissions, type BarcodeScanningResult, type BarcodeType } from 'expo-camera'
+import { router, useFocusEffect, useIsFocused } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, AppState, Linking, Platform, StyleSheet, Text, View } from 'react-native'
 import Button from '../../components/Button'
@@ -8,11 +8,13 @@ import Screen from '../../components/Screen'
 import { normalizeBarcode } from '../../lib/barcode'
 import { colors, fonts, fontSize, radius, spacing } from '../../theme'
 
+const barcodeScannerSettings: { barcodeTypes: BarcodeType[] } = { barcodeTypes: ['ean13', 'ean8', 'upc_a', 'itf14'] }
+
 export default function Scan() {
   const [permission, requestPermission, refreshPermission] = useCameraPermissions()
-  const [focused, setFocused] = useState(false)
+  const focused = useIsFocused()
   const [completed, setCompleted] = useState(false)
-  const [appState, setAppState] = useState(AppState.currentState)
+  const [appState, setAppState] = useState(AppState.currentState ?? 'active')
   const [torch, setTorch] = useState(false)
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -24,19 +26,21 @@ export default function Scan() {
   useFocusEffect(useCallback(() => {
     scanned.current = false
     setCompleted(false)
-    setFocused(true)
     setTorch(false)
     setReady(false)
     setCameraError(false)
     setError(null)
     refreshPermission().catch(() => setError('Unable to check camera access. Please try again.'))
-    return () => { scanned.current = true; setFocused(false) }
+    return () => { scanned.current = true }
   }, [refreshPermission]))
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', next => {
       setAppState(next)
-      setReady(false)
+      // iOS permission dialogs temporarily make the app inactive. Keep the
+      // same camera view and its readiness through that transition.
+      if (next === 'background') setReady(false)
+      if (next !== 'active') setTorch(false)
       if (next === 'active') {
         refreshPermission().catch(() => setError('Unable to check camera access. Please try again.'))
       }
@@ -49,7 +53,14 @@ export default function Scan() {
     setError(null)
     try {
       if (permission?.canAskAgain === false) await Linking.openSettings()
-      else await requestPermission()
+      else {
+        const result = await requestPermission()
+        if (!result.granted) {
+          setError(result.canAskAgain
+            ? 'Camera access was not allowed. Tap Allow camera to try again.'
+            : 'Camera access is off. In iPhone Settings, enable Camera for Expo Go, then return here.')
+        }
+      }
     } catch {
       setError('Unable to open camera permissions. You can enter a barcode manually below.')
     } finally {
@@ -58,7 +69,7 @@ export default function Scan() {
   }
 
   function handleBarcode({ data }: BarcodeScanningResult) {
-    if (scanned.current || !focused || AppState.currentState !== 'active') return
+    if (scanned.current || !focused || !ready || appState !== 'active') return
     const barcode = normalizeBarcode(data)
     if (!barcode) {
       setError('That barcode could not be read as a product code. Try again or enter the number manually.')
@@ -71,7 +82,24 @@ export default function Scan() {
     router.push({ pathname: '/lookup/result', params: { barcode } })
   }
 
-  const cameraActive = focused && appState === 'active' && permission?.granted && !completed && !cameraError
+  const cameraMounted = Platform.OS !== 'web' && focused && appState !== 'background' && permission?.granted && !completed && !cameraError
+
+  useEffect(() => {
+    if (!cameraMounted || appState !== 'active' || ready) return
+    const timeout = setTimeout(() => {
+      setCameraError(true)
+      setError('The camera did not finish starting. Try camera again. If this continues, close and reopen Expo Go and check its Camera permission in iPhone Settings.')
+    }, 12_000)
+    return () => clearTimeout(timeout)
+  }, [cameraMounted, appState, ready, attempt])
+
+  function restartCamera() {
+    setCameraError(false)
+    setError(null)
+    setReady(false)
+    setTorch(false)
+    setAttempt(value => value + 1)
+  }
 
   return (
     <Screen>
@@ -80,33 +108,46 @@ export default function Scan() {
       {Platform.OS === 'web' ? (
         <LookupMessage title="Scan on your phone">Open NourishCart in Expo Go on iOS or Android to scan a product. You can also enter a barcode below.</LookupMessage>
       ) : !permission ? (
-        <View style={styles.loading}><ActivityIndicator color={colors.brand} /><Text style={styles.body}>Checking camera access…</Text></View>
+        <>
+          <View style={styles.loading}><ActivityIndicator color={colors.brand} /><Text style={styles.body}>Checking camera access…</Text></View>
+          {error && <Button title="Retry camera access" onPress={() => {
+            setError(null)
+            refreshPermission().catch(() => setError('Unable to check camera access. Close and reopen Expo Go, then try again.'))
+          }} />}
+        </>
       ) : !permission.granted ? (
         <>
           <LookupMessage title={permission.canAskAgain ? 'Allow camera access' : 'Camera access is off'}>
             {permission.canAskAgain
               ? 'NourishCart uses your back camera to read product barcodes. Allow camera access to start scanning.'
-              : 'Enable camera access for NourishCart in your phone settings, then return here to scan.'}
+              : 'Enable Camera for Expo Go in iPhone Settings (or NourishCart if using an installed build), then return here to scan.'}
           </LookupMessage>
           <Button title={busy ? 'Opening…' : permission.canAskAgain ? 'Allow camera' : 'Open settings'} onPress={enableCamera} disabled={busy} />
         </>
       ) : cameraError ? (
         <>
           <LookupMessage title="Camera unavailable">The camera could not start. Close other apps using the camera and try again, or enter a barcode manually.</LookupMessage>
-          <Button title="Try camera again" onPress={() => { setCameraError(false); setError(null); setReady(false); setAttempt(value => value + 1) }} />
+          <Button title="Try camera again" onPress={restartCamera} />
         </>
       ) : (
         <>
-          <View style={styles.preview}>
-            {cameraActive && <CameraView
+          <View style={styles.preview} collapsable={false}>
+            {cameraMounted && <CameraView
               key={attempt}
-              style={StyleSheet.absoluteFill}
+              style={styles.camera}
               facing="back"
+              active={appState === 'active'}
+              autofocus="on"
               enableTorch={torch}
-              barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a', 'itf14'] }}
-              onBarcodeScanned={ready ? handleBarcode : undefined}
+              barcodeScannerSettings={barcodeScannerSettings}
+              onBarcodeScanned={handleBarcode}
               onCameraReady={() => setReady(true)}
-              onMountError={() => { setCameraError(true); setReady(false); setTorch(false) }}
+              onMountError={({ message }) => {
+                setCameraError(true)
+                setReady(false)
+                setTorch(false)
+                setError(message || 'The camera could not start. Check Camera access for Expo Go in iPhone Settings.')
+              }}
             />}
             <View pointerEvents="none" style={styles.overlay}>
               <View style={styles.frame} />
@@ -128,7 +169,8 @@ const styles = StyleSheet.create({
   body: { fontFamily: fonts.regular, fontSize: fontSize.body, lineHeight: 22, color: colors.muted },
   loading: { padding: spacing.xl, gap: spacing.md, alignItems: 'center' },
   preview: { height: 340, borderRadius: radius.xl, overflow: 'hidden', backgroundColor: colors.brandDark },
-  overlay: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: spacing.xl, padding: spacing.xl },
+  camera: { flex: 1, width: '100%' },
+  overlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'transparent', justifyContent: 'center', alignItems: 'center', gap: spacing.xl, padding: spacing.xl },
   frame: { width: '100%', height: 150, borderWidth: 3, borderRadius: radius.lg, borderColor: colors.surface },
   hint: { fontFamily: fonts.semibold, fontSize: fontSize.body, color: colors.surface, backgroundColor: colors.brandDark, padding: spacing.sm, borderRadius: radius.sm },
 })

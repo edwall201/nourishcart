@@ -12,6 +12,8 @@
     "test:delivery": "tsx --test tests/geoapify.test.ts tests/deliveryLocation.test.ts",
     "catalog:import": "node scripts/import-catalog.mjs",
     "catalog:test": "node --test scripts/import-catalog.test.mjs",
+    "barcodes:upload": "node --import tsx scripts/upload-barcodes.ts",
+    "barcodes:test": "node --import tsx --test tests/barcodes.test.ts",
     "state:test": "node --test scripts/state-storage.test.mjs"
   },
   "dependencies": {
