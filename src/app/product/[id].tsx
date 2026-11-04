@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router'
 import { useMemo, useState } from 'react'
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Button from '../../components/Button'
 import NutritionOverview from '../../components/NutritionOverview'
@@ -9,7 +9,6 @@ import QuantitySelector from '../../components/QuantitySelector'
 import SwipeToShop, { returnToShop } from '../../components/SwipeToShop'
 import { useProducts } from '../../state/ProductsProvider'
 import { matchesProfile } from '../../lib/match'
-import { profileExplanation } from '../../lib/profileExplanation'
 import { useCart } from '../../state/cart'
 import { useProfile } from '../../state/profile'
 import { colors, fonts, spacing } from '../../theme'
@@ -24,7 +23,6 @@ export default function ProductDetail() {
   const [addedQuantity, setAddedQuantity] = useState(0)
   const [addedId, setAddedId] = useState<string | null>(null)
   const [ingredientsOpen, setIngredientsOpen] = useState(false)
-  const [dietModalOpen, setDietModalOpen] = useState(false)
   const insets = useSafeAreaInsets()
 
   if (loading) return <View style={styles.status}><ActivityIndicator color={colors.brand} /></View>
@@ -48,7 +46,6 @@ export default function ProductDetail() {
   const added = addedId === product.id
   const quantity = quantities[product.id] ?? 1
   const dietLabel = product.diet.includes('vegan') ? 'Vegan' : product.diet.includes('vegetarian') ? 'Vegetarian' : 'No label'
-  const reasons = profileExplanation(product, profile)
 
   return (
     <SwipeToShop>
@@ -74,16 +71,11 @@ export default function ProductDetail() {
           </View>
 
           {hasCriteria && (
-            <Pressable
-              accessibilityRole="button"
-              style={[styles.matchBanner, matching ? styles.matchGreen : styles.matchAmber]}
-              onPress={() => setDietModalOpen(true)}
-            >
+            <View style={[styles.matchBanner, matching ? styles.matchGreen : styles.matchAmber]}>
               <Text style={styles.matchBannerText}>
                 {matching ? '✓ Fits your dietary preferences' : '⚠ Review your dietary preferences'}
               </Text>
-              <Text style={styles.matchCaret}>Details ›</Text>
-            </Pressable>
+            </View>
           )}
 
           <NutritionOverview
@@ -143,42 +135,6 @@ export default function ProductDetail() {
           <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.push('/cart')} />
         </View>
       </View>
-
-      <Modal
-        visible={dietModalOpen}
-        animationType="slide"
-        transparent
-        presentationStyle="overFullScreen"
-        onRequestClose={() => setDietModalOpen(false)}
-      >
-        <Pressable style={styles.modalOverlay} onPress={() => setDietModalOpen(false)}>
-          <Pressable style={[styles.modalSheet, { paddingBottom: Math.max(insets.bottom, 24) }]} onPress={() => {}}>
-            <View style={styles.modalHandle} />
-            <Text style={styles.modalTitle}>Dietary match</Text>
-            <View style={[styles.matchResult, matching ? styles.matchGreen : styles.matchAmber]}>
-              <Text style={styles.matchResultText}>
-                {matching ? '✓ Fits your dietary preferences' : '⚠ Does not fully match your preferences'}
-              </Text>
-            </View>
-            {reasons.length > 0
-              ? reasons.map((reason) => (
-                <View key={reason} style={styles.reasonRow}>
-                  <Text style={styles.reasonDot}>•</Text>
-                  <Text style={styles.reasonText}>{reason}</Text>
-                </View>
-              ))
-              : <Text style={styles.bodyText}>No specific criteria to check. Set preferences to see details.</Text>
-            }
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => { setDietModalOpen(false); router.push({ pathname: '/onboarding', params: { edit: 'true', returnProductId: product.id } }) }}
-            >
-              <Text style={styles.link}>Edit your preferences ›</Text>
-            </Pressable>
-            <Button title="Close" variant="secondary" onPress={() => setDietModalOpen(false)} />
-          </Pressable>
-        </Pressable>
-      </Modal>
     </SwipeToShop>
   )
 }
@@ -199,11 +155,10 @@ const styles = StyleSheet.create({
   vegChip: { backgroundColor: '#5a8a60' },
   unknownChip: { backgroundColor: colors.muted },
   dietChipText: { color: colors.surface, fontFamily: fonts.semibold, fontSize: 14 },
-  matchBanner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderRadius: 12, gap: 8 },
+  matchBanner: { padding: 14, borderRadius: 12 },
   matchGreen: { backgroundColor: colors.brandSoft },
   matchAmber: { backgroundColor: '#f9edda' },
-  matchBannerText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.brandDark, flex: 1 },
-  matchCaret: { fontFamily: fonts.semibold, fontSize: 15, color: colors.brand },
+  matchBannerText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.brandDark },
   accordion: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, borderTopWidth: 1, borderTopColor: colors.border },
   accordionLabel: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
   accordionCaret: { fontFamily: fonts.bold, fontSize: 20, color: colors.brand },
@@ -222,21 +177,4 @@ const styles = StyleSheet.create({
   qtyRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   qtyLabel: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
   addedNote: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted, textAlign: 'center' },
-  modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' },
-  modalSheet: {
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing.md,
-    gap: spacing.md,
-  },
-  modalHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: 'center', marginBottom: 4 },
-  modalTitle: { fontFamily: fonts.bold, fontSize: 20, color: colors.brandDark },
-  matchResult: { padding: 12, borderRadius: 12 },
-  matchResultText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.brandDark },
-  reasonRow: { flexDirection: 'row', gap: 8, paddingVertical: 2 },
-  reasonDot: { fontFamily: fonts.regular, fontSize: 15, color: colors.muted, marginTop: 2 },
-  reasonText: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22, color: colors.muted, flex: 1 },
-  link: { fontFamily: fonts.semibold, color: colors.brand, fontSize: 16, paddingVertical: 4 },
 })

@@ -6,7 +6,6 @@ import type { DietaryProfile, Nutrition } from '../types'
 
 export default function NutritionOverview({ nutrition, profile, onEdit }: { nutrition: Nutrition; profile: DietaryProfile; onEdit: () => void }) {
   const [servings, setServings] = useState(1)
-  const [portionOpen, setPortionOpen] = useState(false)
   const [fullOpen, setFullOpen] = useState(false)
   const watched = profile.watchedNutrients ?? defaultNutrients
   const selected = nutrients.filter(({ id }) => watched.includes(id))
@@ -78,45 +77,32 @@ export default function NutritionOverview({ nutrition, profile, onEdit }: { nutr
         )
       })}
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: portionOpen }}
-        style={styles.accordion}
-        onPress={() => setPortionOpen(!portionOpen)}
-      >
-        <Text style={styles.accordionLabel}>Adjust portion  ({servings} {servings === 1 ? 'serving' : 'servings'})</Text>
-        <Text style={styles.accordionCaret}>{portionOpen ? '−' : '+'}</Text>
-      </Pressable>
-      {portionOpen && (
-        <View style={styles.portionBody}>
-          <View style={styles.portionRow}>
-            <Text style={styles.portionDesc}>One serving: {nutrition.servingSize}</Text>
-            <View style={styles.controls}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Decrease planned servings"
-                hitSlop={8}
-                disabled={servings <= 0.5}
-                onPress={() => setServings((s) => s - 0.5)}
-                style={[styles.control, servings <= 0.5 && styles.disabled]}
-              >
-                <Text style={styles.controlText}>−</Text>
-              </Pressable>
-              <Text style={styles.servingsValue} accessibilityLiveRegion="polite">{servings}</Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Increase planned servings"
-                hitSlop={8}
-                disabled={servings >= 10}
-                onPress={() => setServings((s) => s + 0.5)}
-                style={[styles.control, servings >= 10 && styles.disabled]}
-              >
-                <Text style={styles.controlText}>+</Text>
-              </Pressable>
-            </View>
-          </View>
+      <View style={styles.portionRow}>
+        <Text style={styles.portionDesc}>Servings · {nutrition.servingSize} each</Text>
+        <View style={styles.controls}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Decrease planned servings"
+            hitSlop={8}
+            disabled={servings <= 0.5}
+            onPress={() => setServings((s) => s - 0.5)}
+            style={[styles.control, servings <= 0.5 && styles.disabled]}
+          >
+            <Text style={styles.controlText}>−</Text>
+          </Pressable>
+          <Text style={styles.servingsValue} accessibilityLiveRegion="polite">{servings}</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Increase planned servings"
+            hitSlop={8}
+            disabled={servings >= 10}
+            onPress={() => setServings((s) => s + 0.5)}
+            style={[styles.control, servings >= 10 && styles.disabled]}
+          >
+            <Text style={styles.controlText}>+</Text>
+          </Pressable>
         </View>
-      )}
+      </View>
 
       <Pressable
         accessibilityRole="button"
@@ -168,7 +154,6 @@ const styles = StyleSheet.create({
   accordion: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, borderTopWidth: 1, borderTopColor: colors.border },
   accordionLabel: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
   accordionCaret: { fontFamily: fonts.bold, fontSize: 20, color: colors.brand },
-  portionBody: { paddingBottom: 8 },
   portionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   portionDesc: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted, flexShrink: 1 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 8 },
