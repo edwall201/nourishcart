@@ -1,5 +1,4 @@
 import type { CartItem, DietaryProfile, Order, Product } from '../types'
-import type { ShoppingFilters } from './filters'
 
 type RecordValue = Record<string, unknown>
 const object = (value: unknown): value is RecordValue => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -15,10 +14,6 @@ export function validProfile(value: unknown): value is DietaryProfile {
     strings(value.avoidIngredients) && limit(value.minProteinG) && limit(value.maxCarbsG) &&
     (value.watchedNutrients === undefined || (strings(value.watchedNutrients) && value.watchedNutrients.every((id) => nutrientIds.has(id)))) &&
     (value.dailyTargets === undefined || (object(value.dailyTargets) && Object.entries(value.dailyTargets).every(([id, amount]) => nutrientIds.has(id) && nonnegative(amount) && amount > 0)))
-}
-
-export function validFilters(value: unknown): value is ShoppingFilters {
-  return object(value) && typeof value.sort === 'string' && ['recommended', 'price-ascending', 'price-descending', 'name'].includes(value.sort) && validProfile(value)
 }
 
 function validProduct(value: unknown): value is Product {
