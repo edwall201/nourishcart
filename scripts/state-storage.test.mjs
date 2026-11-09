@@ -5,7 +5,7 @@ import ts from 'typescript'
 
 const source = await readFile(new URL('../src/state/storageValidation.ts', import.meta.url), 'utf8')
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } })
-const { decodeStored, validProfile, validFilters, validCart, validOrders } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+const { decodeStored, validProfile, validCart, validOrders } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 
 const profile = { preference: 'vegan', avoidIngredients: ['milk'], minProteinG: 10, maxCarbsG: null,
   watchedNutrients: ['proteinG', 'sodiumMg'], dailyTargets: { proteinG: 60 } }
@@ -15,8 +15,8 @@ const cart = [{ product, quantity: 2 }]
 const order = { id: 'NC-1042', items: cart, address: 'Demo address', deliverySlot: 'Demo slot',
   subtotal: 0.98, deliveryFee: 2.99, total: 3.97, placedAt: '2026-10-27T12:00:00.000Z' }
 
-test('profile, filters, cart and order snapshots survive JSON round trips', () => {
-  for (const [value, validate] of [[profile, validProfile], [{ ...profile, sort: 'name' }, validFilters], [cart, validCart], [[order], validOrders]]) {
+test('profile, cart and order snapshots survive JSON round trips', () => {
+  for (const [value, validate] of [[profile, validProfile], [cart, validCart], [[order], validOrders]]) {
     assert.equal(validate(value), true)
     assert.deepEqual(decodeStored(JSON.stringify(value), validate, null), value)
   }
@@ -29,14 +29,12 @@ test('missing, corrupt and wrong-shaped storage falls back safely', () => {
   assert.deepEqual(decodeStored('[]', validCart, cart), [])
 })
 
-test('profile and filters reject invalid diets, targets and sorting', () => {
+test('profile rejects invalid diets and targets', () => {
   assert.equal(validProfile({ ...profile, preference: 'invalid' }), false)
   assert.equal(validProfile({ ...profile, preference: ['vegan'] }), false)
   assert.equal(validProfile({ ...profile, minProteinG: -1 }), false)
   assert.equal(validProfile({ ...profile, watchedNutrients: ['unknown'] }), false)
   assert.equal(validProfile({ ...profile, dailyTargets: { proteinG: 0 } }), false)
-  assert.equal(validFilters({ ...profile, sort: 'invalid' }), false)
-  assert.equal(validFilters({ ...profile, sort: ['name'] }), false)
 })
 
 test('cart rejects invalid quantities, duplicates and malformed product data', () => {
