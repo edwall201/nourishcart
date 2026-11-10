@@ -2,15 +2,17 @@ import { createContext, useCallback, useContext, useMemo, useRef, type ReactNode
 import type { CartItem, Order, OrderStatus } from '../types'
 import { usePersistentState } from './usePersistentState'
 import { validOrders } from './storageValidation'
+import { calculateOrderPricing } from '../lib/orderPricing'
+import { normalizeRecipientPhone } from '../lib/recipient'
 
 type PlaceOrderInput = {
   items: CartItem[]
   address: string
+  recipientName: string
+  recipientPhone: string
   deliveryLocation?: Order['deliveryLocation']
   deliverySlot: string
   instructions?: string
-  subtotal: number
-  deliveryFee: number
 }
 
 type OrdersContextValue = {
@@ -53,11 +55,17 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
 
   const placeOrder = useCallback(
     (input: PlaceOrderInput): Order => {
+      const recipientName = input.recipientName.trim()
+      const recipientPhone = normalizeRecipientPhone(input.recipientPhone)
+      if (!recipientName || !recipientPhone) throw new Error('Enter a recipient name and valid US phone number.')
+      if (input.items.length === 0 || !input.address.trim()) throw new Error('Add groceries and a delivery address before placing an order.')
       nextOrderNumber.current = orders.reduce((next, order) => Math.max(next, Number(order.id.slice(3)) + 1), nextOrderNumber.current)
       const order: Order = {
         ...input,
+        recipientName,
+        recipientPhone,
+        ...calculateOrderPricing(input.items),
         id: `NC-${nextOrderNumber.current++}`,
-        total: input.subtotal + input.deliveryFee,
         placedAt: new Date().toISOString(),
       }
       setOrders((prev) => [order, ...prev])

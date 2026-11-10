@@ -3,13 +3,14 @@ import { useMemo, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Button from '../components/Button'
+import { BackLinkLabel } from '../components/BackLink'
 import Chip from '../components/Chip'
 import DailyTargetsEditor from '../components/DailyTargetsEditor'
 import { dietaryStyles as ui } from '../components/DietaryUI'
 import { useProducts } from '../state/ProductsProvider'
 import { defaultNutrients, nutrients, nutritionPresets, validDailyTarget, type NutrientId } from '../data/nutrients'
 import { useProfile } from '../state/profile'
-import { colors, fonts, spacing } from '../theme'
+import { colors, spacing } from '../theme'
 import type { DietaryPreference } from '../types'
 
 const options: { value: DietaryPreference; label: string }[] = [
@@ -65,8 +66,8 @@ export default function Onboarding() {
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
-        <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={12} style={styles.backBtn}>
-          <Text style={styles.backLink}>‹ {backLabel}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Back to ${backLabel}`} onPress={() => router.back()} hitSlop={12} style={styles.backBtn}>
+          <BackLinkLabel label={backLabel} />
         </Pressable>
         <Text style={ui.title}>Your food, your way</Text>
         <Text style={ui.subtitle}>Choose what matters to you.</Text>
@@ -110,8 +111,7 @@ const styles = StyleSheet.create({
   status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { padding: spacing.xl, gap: spacing.md, paddingBottom: 20 },
-  backBtn: { alignSelf: 'flex-start' },
-  backLink: { color: colors.brand, fontFamily: fonts.bold, fontSize: 16 },
+  backBtn: { alignSelf: 'flex-start', minHeight: 48, justifyContent: 'center', paddingVertical: 4 },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingHorizontal: 17 },
   bottomBar: {

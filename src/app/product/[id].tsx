@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Button from '../../components/Button'
+import { BackLinkLabel } from '../../components/BackLink'
 import NutritionOverview from '../../components/NutritionOverview'
 import PackageArt, { packageLook } from '../../components/PackageArt'
 import QuantitySelector from '../../components/QuantitySelector'
@@ -30,8 +31,8 @@ export default function ProductDetail() {
   if (!product) return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.scrollContent}>
-        <Pressable accessibilityRole="button" onPress={returnToShop} hitSlop={12}>
-          <Text style={styles.backLink}>‹ Shop</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={12} style={styles.backBtn}>
+          <BackLinkLabel label="Shop" />
         </Pressable>
         <Text style={styles.title}>Product not found</Text>
         <Text style={styles.subtitle}>This product is not in our sample catalog.</Text>
@@ -53,7 +54,7 @@ export default function ProductDetail() {
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
 
           <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={12} style={styles.backBtn}>
-            <Text style={styles.backLink}>‹ Shop</Text>
+            <BackLinkLabel label="Shop" />
           </Pressable>
 
           <View style={[styles.art, { backgroundColor: look.background }]}>
@@ -143,8 +144,7 @@ const styles = StyleSheet.create({
   status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { padding: spacing.xl, gap: spacing.md, paddingBottom: 20 },
-  backBtn: { alignSelf: 'flex-start' },
-  backLink: { color: colors.brand, fontFamily: fonts.bold, fontSize: 16 },
+  backBtn: { alignSelf: 'flex-start', minHeight: 48, justifyContent: 'center', paddingVertical: 4 },
   art: { height: 170, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.bold, fontSize: 24, color: colors.brandDark },
   subtitle: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted, marginTop: -4 },

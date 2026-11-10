@@ -39,6 +39,10 @@ export function validOrders(value: unknown): value is Order[] {
   return Array.isArray(value) && value.every((order) => object(order) &&
     typeof order.id === 'string' && /^NC-\d+$/.test(order.id) && validCart(order.items) && order.items.length > 0 &&
     typeof order.address === 'string' && typeof order.deliverySlot === 'string' &&
+    (order.recipientName === undefined || (typeof order.recipientName === 'string' && order.recipientName.trim().length > 0)) &&
+    (order.recipientPhone === undefined || (typeof order.recipientPhone === 'string' && /^\+1[2-9]\d{2}[2-9]\d{6}$/.test(order.recipientPhone))) &&
+    ((order.tax === undefined && order.taxRate === undefined) ||
+      (nonnegative(order.tax) && nonnegative(order.taxRate) && order.taxRate <= 1)) &&
     (order.instructions === undefined || typeof order.instructions === 'string') &&
     (order.deliveryLocation === undefined || (object(order.deliveryLocation) &&
       coordinate(order.deliveryLocation.latitude, 90) && coordinate(order.deliveryLocation.longitude, 180))) &&

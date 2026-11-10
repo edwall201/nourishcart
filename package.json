@@ -10,6 +10,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test:delivery": "tsx --test tests/geoapify.test.ts tests/deliveryLocation.test.ts",
+    "test:checkout": "node --import tsx --test tests/checkout.test.ts",
     "catalog:import": "node scripts/import-catalog.mjs",
     "catalog:test": "node --test scripts/import-catalog.test.mjs",
     "barcodes:upload": "node --import tsx scripts/upload-barcodes.ts",

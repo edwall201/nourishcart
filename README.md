@@ -121,6 +121,20 @@ so catalog changes do not alter past receipts. **Track order** on the confirmati
 screen opens that specific order's receipt. Receipts remain available after an
 app reload; an unknown order ID shows a link back to Your orders.
 
+Cart and checkout estimate the North Carolina qualifying-food tax at 2% on the
+grocery subtotal plus the retailer's delivery fee, rounded once to cents. The
+current catalog is treated as qualifying groceries; this estimate is not a
+general tax engine for prepared meals, soft drinks, supplements, or other states.
+Checkout requires a recipient name and valid US phone number (10 digits or +1).
+The receipt saves the recipient and tax breakdown with the order. Older orders
+still load with their original totals and show when contact/tax details were not
+recorded. These demo details remain in device-local storage.
+
+Pricing references: [NCDOR qualifying food](https://www.ncdor.gov/taxes-forms/sales-and-use-tax/taxable-items/food-non-qualifying-food-and-prepaid-meal-plans)
+and [NCDOR Sales and Use Tax Bulletins, SUTB 22](https://www.ncdor.gov/sutb-2026pdf/open).
+Run `npm run test:checkout` and `npm run state:test` for pricing, contact validation,
+and saved-order compatibility checks.
+
 API references: [Expo Location](https://docs.expo.dev/versions/v58.0.0/sdk/location/),
 [Geoapify autocomplete](https://apidocs.geoapify.com/docs/geocoding/address-autocomplete/),
 [reverse geocoding](https://apidocs.geoapify.com/docs/geocoding/reverse-geocoding/).
