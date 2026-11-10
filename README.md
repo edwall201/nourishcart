@@ -49,6 +49,7 @@ src/
     cart.tsx            # 10 Cart
     checkout.tsx        # 11 Checkout
     order-confirmation.tsx  # 12 Order confirmation
+    order/[id].tsx      # Order receipt, purchased items, and delivery progress
   components/           # shared UI (Button, Placeholder, ...)
   data/products.ts      # sample catalog (tofu, seitan) until Spoonacular is wired up
   state/cart.tsx        # cart state: useCart() → addToCart, setQuantity, ...
@@ -111,6 +112,15 @@ selection, editing after selection, offline lookup, and manual checkout. Orders,
 including their coordinates, are saved on the device and survive app restarts.
 
 Run `npm run test:delivery`, `npm run typecheck`, and `npm run lint` for checks.
+
+In Your orders, tap an order's **View items & details** card to open its receipt.
+The receipt shows purchased items, quantities, per-unit prices, line totals,
+subtotal, delivery fee, total, address, delivery instructions, and simulated
+delivery progress. It uses the product snapshots saved when placing the order,
+so catalog changes do not alter past receipts. **Track order** on the confirmation
+screen opens that specific order's receipt. Receipts remain available after an
+app reload; an unknown order ID shows a link back to Your orders.
+
 API references: [Expo Location](https://docs.expo.dev/versions/v58.0.0/sdk/location/),
 [Geoapify autocomplete](https://apidocs.geoapify.com/docs/geocoding/address-autocomplete/),
 [reverse geocoding](https://apidocs.geoapify.com/docs/geocoding/reverse-geocoding/).
