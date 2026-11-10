@@ -12,8 +12,6 @@ export default function OrderConfirmation() {
   const { getOrder } = useOrders()
   const order = id ? getOrder(id) : undefined
 
-  // navigate() unwinds to the existing tab screen instead of stacking a new one.
-  const trackOrder = () => router.navigate('/orders')
   const continueShopping = () => router.navigate('/shop')
 
   if (!order) {
@@ -60,7 +58,7 @@ export default function OrderConfirmation() {
         <Text style={styles.note}>This is a simulated order for the course project.</Text>
 
         <View style={styles.primaryButton}>
-          <Button title="Track order" onPress={trackOrder} />
+          <Button title="Track order" onPress={() => router.replace({ pathname: '/order/[id]', params: { id: order.id } })} />
         </View>
         <View style={styles.secondaryButton}>
           <Button title="Continue shopping" variant="secondary" onPress={continueShopping} />
