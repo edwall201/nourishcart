@@ -1,12 +1,13 @@
 import { router } from 'expo-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import BackLink from '../components/BackLink'
 import Button from '../components/Button'
 import DeliveryAddressField from '../components/DeliveryAddressField'
 import type { Coordinates } from '../lib/geoapify'
-import { DELIVERY_FEE, useCart } from '../state/cart'
+import { normalizeRecipientPhone } from '../lib/recipient'
+import { useCart } from '../state/cart'
 import { useOrders } from '../state/orders'
 import { colors, fonts } from '../theme'
 
@@ -14,28 +15,43 @@ const deliverySlots = ['Today · 5:00–6:00 PM', 'Today · 6:00–7:00 PM'] as 
 
 // Figma 11 Checkout. Spacing follows the 390 × 844 frame (status bar = top 47 pt).
 export default function Checkout() {
-  const { items, subtotal, clearCart } = useCart()
+  const { items, subtotal, deliveryFee, tax, total, clearCart } = useCart()
   const { placeOrder } = useOrders()
   const [address, setAddress] = useState('')
+  const [recipientName, setRecipientName] = useState('')
+  const [recipientPhone, setRecipientPhone] = useState('')
+  const [nameTouched, setNameTouched] = useState(false)
+  const [phoneTouched, setPhoneTouched] = useState(false)
+  const [orderError, setOrderError] = useState<string | null>(null)
+  const placing = useRef(false)
   const [deliveryLocation, setDeliveryLocation] = useState<Coordinates | undefined>()
   const [slot, setSlot] = useState<string>(deliverySlots[0])
   const [instructions, setInstructions] = useState('')
 
-  const canPlaceOrder = items.length > 0 && address.trim() !== ''
+  const validName = recipientName.trim().length > 0
+  const normalizedPhone = normalizeRecipientPhone(recipientPhone)
+  const canPlaceOrder = items.length > 0 && address.trim() !== '' && validName && normalizedPhone !== null
 
   function handlePlaceOrder() {
-    if (!canPlaceOrder) return
-    const order = placeOrder({
-      items,
-      address: address.trim(),
-      deliveryLocation,
-      deliverySlot: slot,
-      instructions: instructions.trim() || undefined,
-      subtotal,
-      deliveryFee: DELIVERY_FEE,
-    })
-    clearCart()
-    router.replace({ pathname: '/order-confirmation', params: { id: order.id } })
+    if (!canPlaceOrder || !normalizedPhone || placing.current) return
+    placing.current = true
+    setOrderError(null)
+    try {
+      const order = placeOrder({
+        items,
+        recipientName: recipientName.trim(),
+        recipientPhone: normalizedPhone,
+        address: address.trim(),
+        deliveryLocation,
+        deliverySlot: slot,
+        instructions: instructions.trim() || undefined,
+      })
+      clearCart()
+      router.replace({ pathname: '/order-confirmation', params: { id: order.id } })
+    } catch {
+      placing.current = false
+      setOrderError('Couldn’t place your demo order. Check your delivery details and try again.')
+    }
   }
 
   return (
@@ -47,9 +63,24 @@ export default function Checkout() {
       >
         <BackLink label="Cart" href="/cart" />
         <Text style={styles.title}>Delivery details</Text>
-        <Text style={styles.subtitle}>Confirm your address and delivery slot.</Text>
+        <Text style={styles.subtitle}>Confirm the recipient, address, and delivery slot.</Text>
 
-        <Text style={styles.fieldLabel}>Delivery address</Text>
+        <Text style={styles.fieldLabel}>Recipient name</Text>
+        <TextInput accessibilityLabel="Recipient name" style={styles.input}
+          placeholder="Full name" placeholderTextColor={colors.muted}
+          value={recipientName} onChangeText={setRecipientName} onBlur={() => setNameTouched(true)}
+          autoComplete="name" textContentType="name" autoCapitalize="words" maxLength={100} returnKeyType="next" />
+        {nameTouched && !validName && <Text accessibilityRole="alert" style={styles.error}>Enter the recipient’s name.</Text>}
+
+        <Text style={[styles.fieldLabel, styles.contactLabel]}>Recipient phone</Text>
+        <TextInput accessibilityLabel="Recipient US phone number" style={styles.input}
+          placeholder="(919) 555-0123" placeholderTextColor={colors.muted}
+          value={recipientPhone} onChangeText={setRecipientPhone} onBlur={() => setPhoneTouched(true)}
+          keyboardType="phone-pad" autoComplete="tel" textContentType="telephoneNumber" maxLength={25} />
+        <Text style={styles.note}>10-digit US number; +1 is also accepted.</Text>
+        {phoneTouched && !normalizedPhone && <Text accessibilityRole="alert" style={styles.error}>Enter a valid US phone number.</Text>}
+
+        <Text style={[styles.fieldLabel, styles.contactLabel]}>Delivery address</Text>
         <DeliveryAddressField
           value={address}
           onChange={(text, coordinates) => {
@@ -85,23 +116,40 @@ export default function Checkout() {
           returnKeyType="done"
         />
 
+        <View style={styles.summary}>
+          <PriceRow label="Subtotal" amount={subtotal} />
+          <PriceRow label="Delivery" amount={deliveryFee} />
+          <PriceRow label="NC food tax (2%)" amount={tax} />
+        </View>
         <View style={styles.totalRow}>
           <Text style={styles.totalLabel}>Order total</Text>
-          <Text style={styles.totalValue}>${(subtotal + DELIVERY_FEE).toFixed(2)}</Text>
+          <Text style={styles.totalValue}>${total.toFixed(2)}</Text>
         </View>
+        <Text style={styles.note}>Estimate for NC qualifying groceries, including delivery.</Text>
         <Text style={styles.demoNote}>Demo checkout · No payment will be collected.</Text>
 
         <View style={styles.placeOrder}>
           <Button title="Place demo order" onPress={handlePlaceOrder} disabled={!canPlaceOrder} />
           {!canPlaceOrder && (
             <Text style={[styles.note, styles.centered]}>
-              {items.length === 0 ? 'Your basket is empty.' : 'Enter a delivery address to continue.'}
+              {items.length === 0 ? 'Your basket is empty.'
+                : !validName ? 'Enter the recipient’s name to continue.'
+                : !normalizedPhone ? 'Enter a valid US phone number to continue.'
+                : 'Enter a delivery address to continue.'}
             </Text>
           )}
+          {orderError && <Text accessibilityRole="alert" style={styles.error}>{orderError}</Text>}
         </View>
       </ScrollView>
     </SafeAreaView>
   )
+}
+
+function PriceRow({ label, amount }: { label: string; amount: number }) {
+  return <View style={styles.summaryRow}>
+    <Text style={styles.totalLabel}>{label}</Text>
+    <Text style={styles.totalValue}>${amount.toFixed(2)}</Text>
+  </View>
 }
 
 const styles = StyleSheet.create({
@@ -153,6 +201,10 @@ const styles = StyleSheet.create({
   centered: {
     textAlign: 'center',
   },
+  contactLabel: { marginTop: 20 },
+  error: { marginTop: 8, fontFamily: fonts.regular, fontSize: 12, color: '#a52a2a' },
+  summary: { marginTop: 32, gap: 14 },
+  summaryRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   sectionTitle: {
     marginTop: 28,
     marginBottom: 15,
@@ -196,7 +248,10 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   totalRow: {
-    marginTop: 32,
+    marginTop: 16,
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

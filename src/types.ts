@@ -55,11 +55,16 @@ export type Order = {
   id: string // e.g. "NC-1042"
   items: CartItem[]
   address: string
+  // Optional so receipts saved before recipient/tax support still load.
+  recipientName?: string
+  recipientPhone?: string
   deliveryLocation?: { latitude: number; longitude: number }
   deliverySlot: string
   instructions?: string
   subtotal: number
   deliveryFee: number
+  tax?: number
+  taxRate?: number
   total: number
   placedAt: string // ISO date; status is derived from it (see getOrderStatus)
 }

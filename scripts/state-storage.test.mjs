@@ -55,3 +55,15 @@ test('order validation preserves historical products and rejects invalid records
     assert.equal(validOrders([{ ...order, deliveryLocation }]), false)
   }
 })
+
+test('new order tax and recipient details survive reload alongside legacy receipts', () => {
+  const current = { ...order, id: 'NC-1043', recipientName: 'Demo Recipient', recipientPhone: '+19195550123',
+    tax: 0.08, taxRate: 0.02, total: 4.05 }
+  const mixed = [current, order]
+  assert.equal(validOrders(mixed), true)
+  assert.deepEqual(decodeStored(JSON.stringify(mixed), validOrders, []), mixed)
+  for (const changes of [{ recipientName: ' ' }, { recipientPhone: 'invalid' }, { recipientPhone: 9195550123 },
+    { tax: -0.01 }, { tax: null }, { taxRate: 2 }, { taxRate: undefined }]) {
+    assert.equal(validOrders([{ ...current, ...changes }]), false)
+  }
+})

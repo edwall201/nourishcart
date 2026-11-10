@@ -55,6 +55,13 @@ export default function OrderConfirmation() {
           <Text style={styles.cardBody}>{order.deliverySlot}</Text>
         </View>
 
+        {order.recipientName && (
+          <View style={[styles.card, styles.secondCard]}>
+            <Text style={styles.cardTitle}>Deliver to {order.recipientName}</Text>
+            <Text style={styles.cardBody}>{order.recipientPhone}</Text>
+          </View>
+        )}
+
         <Text style={styles.note}>This is a simulated order for the course project.</Text>
 
         <View style={styles.primaryButton}>
@@ -107,9 +114,10 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   card: {
-    height: 76,
+    minHeight: 76,
     paddingHorizontal: 16,
     paddingTop: 14,
+    paddingBottom: 14,
     borderRadius: 14,
     backgroundColor: colors.brandTint,
   },

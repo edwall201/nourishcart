@@ -2,8 +2,9 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import type { CartItem, Product } from '../types'
 import { usePersistentState } from './usePersistentState'
 import { validCart } from './storageValidation'
+import { calculateOrderPricing } from '../lib/orderPricing'
 
-export const DELIVERY_FEE = 2.99
+export { DELIVERY_FEE } from '../lib/orderPricing'
 
 type Action =
   | { type: 'add'; product: Product; quantity: number }
@@ -38,6 +39,10 @@ type CartContextValue = {
   items: CartItem[]
   itemCount: number
   subtotal: number
+  deliveryFee: number
+  tax: number
+  taxRate: number
+  total: number
   addToCart: (product: Product, quantity?: number) => void
   setQuantity: (productId: string, quantity: number) => void
   removeFromCart: (productId: string) => void
@@ -53,7 +58,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     () => ({
       items,
       itemCount: items.reduce((n, i) => n + i.quantity, 0),
-      subtotal: items.reduce((sum, i) => sum + i.product.price * i.quantity, 0),
+      ...calculateOrderPricing(items),
       addToCart: (product, quantity = 1) => {
         if (Number.isSafeInteger(quantity) && quantity > 0) setItems((current) => reducer(current, { type: 'add', product, quantity }))
       },

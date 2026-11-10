@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Button from '../../components/Button'
+import { BackLinkLabel } from '../../components/BackLink'
 import OrderProgress from '../../components/OrderProgress'
 import PackageArt, { packageLook } from '../../components/PackageArt'
 import Screen from '../../components/Screen'
@@ -32,7 +33,7 @@ export default function OrderDetails() {
     <Screen>
       <Pressable accessibilityRole="button" accessibilityLabel="Back to Your orders"
         onPress={backToOrders} hitSlop={12} style={styles.back}>
-        <Text style={styles.backLabel}>‹ Your orders</Text>
+        <BackLinkLabel label="Your orders" />
       </Pressable>
       {!order ? (
         <>
@@ -61,12 +62,19 @@ export default function OrderDetails() {
           <View style={styles.card}>
             <AmountRow label="Subtotal" amount={order.subtotal} />
             <AmountRow label="Delivery" amount={order.deliveryFee} />
+            {order.tax !== undefined ? (
+              <AmountRow label={`NC food tax (${((order.taxRate ?? 0.02) * 100).toFixed(0)}%)`} amount={order.tax} />
+            ) : <Text style={styles.body}>Tax was not recorded for this older order.</Text>}
             <View style={styles.divider} />
             <AmountRow label="Total" amount={order.total} total />
           </View>
 
           <Text accessibilityRole="header" style={styles.sectionTitle}>Delivery details</Text>
           <View style={styles.card}>
+            <Text style={styles.label}>Recipient</Text>
+            <Text style={styles.address}>{order.recipientName || 'Not recorded for this older order.'}</Text>
+            <Text style={styles.label}>Phone</Text>
+            <Text style={styles.body}>{order.recipientPhone || 'Not recorded for this older order.'}</Text>
             <Text style={styles.label}>Delivery address</Text>
             <Text style={styles.address}>{order.address}</Text>
             <Text style={styles.label}>Selected delivery window</Text>
@@ -114,8 +122,7 @@ function AmountRow({ label, amount, total = false }: { label: string; amount: nu
 }
 
 const styles = StyleSheet.create({
-  back: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
-  backLabel: { fontFamily: fonts.bold, fontSize: 16, color: colors.brand },
+  back: { alignSelf: 'flex-start', minHeight: 48, justifyContent: 'center', paddingVertical: 4 },
   header: { gap: 10 },
   title: { fontFamily: fonts.bold, fontSize: 26, color: colors.brandDark },
   sectionTitle: { marginTop: 12, fontFamily: fonts.bold, fontSize: 18, color: colors.brandDark },
