@@ -1,0 +1,151 @@
+ingredient,status,product_id,packaged_product,upc,barcode_valid
+apple,needs-review,23883,"Chiquita Juicy Red Apple Bites, 2 oz, 5 count",074904201719,true
+apple,needs-review,39140,"Grandma Hoerners Big Slice Fit Apples, 4.5 oz",018522031556,true
+apple,needs-review,14636,Dole Fruit Bowls Apples - Diced in 100% Juice,038900020705,true
+apple,needs-review,10356,"Grandma Hoerners Big Slice Pure Apples, 4.5 oz",018522031440,true
+apple,needs-review,35370,"Chiquita Chiquita Bites Apple, 4 ea",074904201726,true
+carrot,needs-review,72679,Bolthouse Farms Carrots - Chips,071464172091,true
+carrot,needs-review,21469,Green Giant Julienne Cut Carrots,605806124013,true
+carrot,needs-review,78147,Pictsweet Farms® Simple Harvest Sliced Carrots 12 oz. Bag,070560933322,true
+carrot,needs-review,15012,Grimmway Farms Shredded Carrots,078783506101,true
+carrot,needs-review,81765,"Goya Goya  Sliced Carrots, 14.5 oz",041331125734,true
+chicken breast,needs-review,178233,Bell & Evans Chicken Breasts Boneless Skinless,159092001348,true
+chicken breast,needs-review,178553,Empire Kosher Chicken Breasts Boneless Skinless,212570400009,true
+chicken breast,needs-review,14417,Just Bare Chicken Breast Fillets,024105590051,true
+chicken breast,needs-review,34041,"Tyson Boneless Skineless Chicken Breast, 5 lb (Frozen)",023700543929,true
+chicken breast,needs-review,178259,Perdue Chicken Breasts Boneless Skinless - 5 CT,072745068676,true
+salmon,needs-review,19609,"Raincoast Trading Raincoast Trading  Salmon, 5.65 oz",810757005629,true
+salmon,needs-review,78184,Deming's Salmon - Pink Skinless & Boneless Wild Alaskan,021100012212,true
+salmon,needs-review,78200,"Wild Planet Wild Pink Salmon, 6 Oz.",829696000473,true
+salmon,needs-review,51145,Rushing Waters Atlantic Salmon,653298200111,true
+salmon,needs-review,19608,"Natural Sea No Salt Added Pink Salmon, 7.5 Oz.",042563003050,true
+banana,needs-review,187428,Beech-Nut Stage 1 Bananas,052200071014,true
+banana,needs-review,22473,"Buddy Fruits Blended Apple & Banana, 3.2 Oz.",718122530441,true
+banana,needs-review,187399,Beech-Nut Classics Stage 2 Apple & Banana,052200005491,true
+banana,needs-review,202526,"Crunchies Strawberry Bananas, Freeze Dri",030684984778,true
+banana,needs-review,72759,"Dole Frozen Sliced Strawberries and Bananas, All Natural, 14oz Resealable Bag",071202171218,true
+broccoli,needs-review,97321,Mann's Broccoli Wokly Steam in Bag,716519013010,true
+broccoli,needs-review,97585,Green Giant® Steamers® Chopped Broccoli 12 oz. Bag,020000273334,true
+broccoli,needs-review,178522,Ahold Broccoli Cuts,688267009327,true
+broccoli,needs-review,103495,Pictsweet Broccoli Florets,070560978064,true
+broccoli,needs-review,55099,Cascadian Farm Broccoli,021908501352,true
+orange,needs-review,51246,Sunkist Fruit Fun Ready-To-Eat Sliced Orange Packs - 5 CT,605049334897,true
+orange,needs-review,135677,Reese Clementine Oranges in Light Syrup,070670009801,true
+orange,needs-review,157259,"Tropicana Pure Premium 100% Orange, 12 Fl. Oz.",048500017760,true
+orange,needs-review,42528,Del Monte SunFresh Mandarin Oranges,024000507710,true
+orange,needs-review,174733,Gerber Smart Nourish 2nd Foods Banana Pineapple Orange Medley - 2CT,015000073893,true
+cauliflower,needs-review,182820,"Marketside Cauliflower Florets, 10 oz",605806122316,true
+cauliflower,needs-review,177632,Ahold Cauliflower,688267009242,true
+cauliflower,needs-review,408006,Ocean Mist Farms Cauliflower,000651111117,true
+cauliflower,needs-review,178520,Steam Ready Cauliflower,688267068850,true
+cauliflower,needs-review,88792,"Birds Eye Cauliflower Florets, Frozen Vegetable, 14.4 OZ",014500004307,true
+chicken wings,needs-review,74656,Tyson Wings Iqf,023700162236,true
+chicken wings,needs-review,51981,Perdue Buffalo Style Glazed Chicken Wings (28 oz.),072745825552,true
+chicken wings,needs-review,16681,Tyson Any'tizers Chicken Hot Wings Buffalo Style,023700053022,true
+chicken wings,needs-review,47767,Tyson Wings,023700011176,true
+chicken wings,needs-review,34035,Pilgrims Chicken Wings,077013160335,true
+tilapia,needs-review,180927,Whole Tilapia Gutted Scaled,894659002672,true
+tilapia,needs-review,26610,Ocean Eclipse Tilapia,897848001074,true
+tilapia,needs-review,196355,"Sea Best Gutted And Scaled Tilapia, 3 lb",075391975275,true
+tilapia,needs-review,85316,Bumble Bee Tilapia,086600777009,true
+tilapia,needs-review,103173,Bumble Bee Tilapia,086600777016,true
+lemon,needs-review,171804,"Lakewood Organic Pure Lemon Lemon, 12.5 Fl Oz",042608125754,true
+lemon,needs-review,98657,Del's Fresh Fruit Lemon Dry Mix - 8 PK,095445100163,true
+lemon,needs-review,161803,"Dr. Oetker Pie Filling & Dessert Mix, Lemon, 7.5 oz",058336121012,true
+lemon,needs-review,12285,"Lucky Leaf Premium Lemon Filling & Topping, 22 oz Can",028500100303,true
+lemon,needs-review,26802,Mrs Smiths Food Mrs Smith Lemon,027700040068,true
+spinach,needs-review,22292,"Woodstock Woodstock  Spinach, 10 oz",042563001643,true
+spinach,needs-review,72361,Birds Eye Spinach - Cut Leaf,014500004062,true
+spinach,needs-review,72442,"Hanover Steam in Bag Premium Leaf Spinach, 12 oz",028800279013,true
+spinach,needs-review,78126,Pictsweet Leaf Spinach,070560871761,true
+spinach,needs-review,19739,Earthbound Farm Organic Cut Organic Spinach,032601025106,true
+whole chicken,needs-review,6699,Roots Cubed Chicken 16 oz,094572400160,true
+whole chicken,needs-review,58845,PERDUE Bourbon Style Boneless Chicken Wyngz (26 oz.),072745804519,true
+whole chicken,needs-review,27673,LEAN CUISINE COMFORT Glazed Chicken 8.5 oz. Box,013800166104,true
+whole chicken,needs-review,35951,Michelina's® Lean Gourmet® Buffalo-Style Chicken Snackers 4.5 oz. Tray,717854106559,true
+whole chicken,needs-review,51207,STOUFFER'S CLASSICS Honey Chipotle Chicken,013800100283,true
+lime,needs-review,135024,Helados Mexico 8/6 Lime Fruit,682082060013,true
+lime,needs-review,406711,Gunther's Gourmet Mango Salsa Lime,813090006612,true
+lime,needs-review,213672,"Kikkoman® Lime Ponzu, 15 oz",041390023026,true
+lime,needs-review,156183,"Sage Valley Salsa, Chipotle Lime Medium, 16 Oz",030684016998,true
+lime,needs-review,222087,Ahold Finishing Butter Chipotle Lime,688267160028,true
+kale,needs-review,98623,Earthbound Farm Kale,032601026059,true
+kale,needs-review,187404,Dole Power Up Greens Baby Kale,071430900147,true
+kale,needs-review,181680,Nature's Promise Organic Baby Kale,688267137358,true
+kale,needs-review,201821,"Nature's Greens Organic Baby Kale, 5 oz",688962017153,true
+kale,needs-review,100409,Earthbound Farm® Organic Baby Kale 5oz Tray,032601900281,true
+grapefruit,needs-review,1600985,"Organic Grapefruit, 4lb bag",095829310744,true
+grapefruit,needs-review,51393,"Roland Grapefruit Mix, Segments In Light Syrup, 14.5 Oz",041224638228,true
+grapefruit,needs-review,606631,Grapefruit Powder,842432102866,true
+grapefruit,needs-review,211693,Fruit Naturals Grapefruit - Red,024000510024,true
+grapefruit,needs-review,666957,Grapefruit Powder,842432102880,true
+lettuce,needs-review,75425,"Dole Shredded Lettuce",071430010655,true
+lettuce,needs-review,182814,"Dole Shredded Lettuce Family Sized, 16 Oz.",071430846162,true
+lettuce,needs-review,539123,"Romaine Lettuce Hearts, 3 Pack",014500855510,true
+lettuce,needs-review,834313,"Organic Romaine Lettuce Hearts, 3 Pack",885761000175,true
+lettuce,needs-review,78750,Nature's Promise Organics Organic Sweet Baby Lettuce,688267086403,true
+ground turkey,needs-review,189692,Shelton's Ground Turkey,048481005411,true
+ground turkey,needs-review,200418,Perdue Fresh Ground Turkey,072745102769,true
+ground turkey,needs-review,195870,"Butterball All Natural Fresh 93%/7% Lean Ground Turkey, 1.25 lbs.",022655715849,true
+ground turkey,needs-review,14418,Empire Kosher Ground Turkey,071627077812,true
+ground turkey,needs-review,12436,Shady Brook Farms Ground Turkey,072322546047,true
+tuna,needs-review,53506,Wild Selections Tropical Solid Light Skipjack Tuna in Water 5 oz,086600270005,true
+tuna,needs-review,53479,"StarKist Selects Low Sodium Chunk Light Tuna in Water, 4.5 Ounce Can",080000006790,true
+tuna,needs-review,56523,Bumble Bee Solid White Albacore Tuna in Water 5 oz,086600000053,true
+tuna,needs-review,78182,Chicken Of The Sea Tuna - Albacore Premium White In Water,048000007971,true
+tuna,needs-review,53497,StarKist® Albacore White Tuna in Water - 2.6 oz Pouch,080000495228,true
+pear,needs-review,117022,Del Monte Pear Halves in 100% Juice,024000167242,true
+pear,needs-review,116708,Del Monte Pear Chunks 15.25oz,024000058175,true
+pear,needs-review,114256,Libby's Pear Halves - Bartlett In Pear Juice,021300161390,true
+pear,needs-review,16165,"Del Monte Fruit Cup Snacks Diced Pears in 100% Juice fruit, 4 Oz, 4 Count",024000393443,true
+pear,needs-review,33524,"(4 Cups) Dole Diced Pears in 100% Fruit Juice, 4.3oz Fruit Bowls",038900029005,true
+ground chicken,needs-review,185034,"Nature's Promise Ground Chicken Breast",688267142598,true
+ground chicken,needs-review,101992,Perdue Ground Chicken (1 lb.),072745063695,true
+ground chicken,needs-review,5090900,"All Natural* Ground Chicken Tray, 2 lb",075620679097,true
+ground chicken,needs-review,5870006,"Syracuse Ground Chicken Breast , 15 Pound -- 1 each",092379003188,true
+ground chicken,needs-review,192191,"Tyson All Natural Ground Chicken, 16 oz",075620510260,true
+shrimp,needs-review,61753,"National Fish & Seafood National Fish & Seafood  Shrimp, 32 oz",041625990451,true
+shrimp,needs-review,67966,"World Finer Foods Reese  Shrimp, 7 oz",070670006152,true
+shrimp,needs-review,67889,"Chicken of the Sea Tiny Shrimp, 4 oz",048000000620,true
+shrimp,needs-review,67850,"Pacific Pearl Tiny Shrimp, 4 oz",071759001136,true
+shrimp,needs-review,85266,Gortons Shrimp,044400151702,true
+peach,needs-review,28591,"Del Monte Sliced Peaches, 20 oz",024000010623,true
+peach,needs-review,56917,"Del Monte Sliced Peaches in 100% Juice, 15 Oz",024000167136,true
+peach,needs-review,27530,S&w Peaches - Natural Style Yellow Cling Slices in Lightly Sweetened Juice 15 oz,011194117085,true
+peach,needs-review,30331,Del Monte Orchard Select Sliced Cling Peaches,024000577423,true
+peach,needs-review,43286,"Dole Yellow Cling Sliced Peaches in 100% Fruit Juice, 23.5oz Jar",038900030988,true
+cabbage,needs-review,3602690,"Dobrova Brand Sour Cabbage Leaves, 51.8 Ounce Jar",165690406447,true
+cabbage,needs-review,8153264,Pepper Cabbage,0041497193585,true
+cabbage,needs-review,8149982,Seasoned cabbage,0041443118433,true
+cabbage,needs-review,64628,"Glory Foods Seasoned Southern Style Country Cabbage, Canned Vegetables, 15.5 oz",736393502165,true
+cabbage,needs-review,94841,The Allens Cabbage - Seasoned,034700836119,true
+scallops,needs-review,4893290,"North Atlantic Wild Caught Sea Scallops, 12 oz",826504436004,true
+scallops,needs-review,176029,Scallops Sea - 10-15 ct,212665800004,true
+scallops,needs-review,4280456,FZ RTG Sea Scallops,731149440319,true
+scallops,needs-review,1085025,"Sam's Choice Wild Caught All Natural Sea Scallops, 16 oz",078742329963,true
+scallops,needs-review,4954444,"Panamei Premium Panamei Scallops 80/110",665072640686,true
+nectarine,needs-review,8453486,Nectarines chair jaune pretes a deguster,3000050033932,true
+nectarine,needs-review,8364090,Nectarines,0799424003109,true
+nectarine,needs-review,8386776,California Nectarines,0851362002221,true
+nectarine,needs-review,8402724,Sliced Nectarines,0859002004062,true
+nectarine,needs-review,8302370,Nectarines,0609207617648,true
+red cabbage,needs-review,125307,"Dole Shredded Red Cabbage, 10 Oz.",071430002018,true
+red cabbage,needs-review,4451066,Taylor Farms® Shredded Red Cabbage 8oz Bag,030223021162,true
+red cabbage,needs-review,72479,"Agrosik Agrosik  Red Cabbage, 16 oz",666254001141,true
+red cabbage,needs-review,19701,Steinfeld's Red Cabbage,041820201109,true
+red cabbage,needs-review,150500,Reese Red Cabbage,070670005865,true
+beef tenderloin,needs-review,175962,Beef Tenderloin Tips,208115300002,true
+beef tenderloin,needs-review,177627,Petite Beef Tenderloin Roast,212940400004,true
+beef tenderloin,needs-review,183763,Certified Angus Beef Tenderloin Boneless Fresh,281143200001,true
+beef tenderloin,needs-review,175916,Beef Tenderloin Medallions - 3 ct,826102000140,true
+beef tenderloin,needs-review,8066790,Filet Of Beef Tenderloin,0011161471110,true
+mussels,needs-review,176572,Mussels - 32-36 ct,201225840000,true
+mussels,needs-review,222903,PanaPesca Cooked Mussel Meats,614583624029,true
+mussels,needs-review,78183,"Roland Mussels Smoked in Oil, 7 oz",041224243286,true
+mussels,needs-review,131446,"Roland Premium Hand Packed Fancy Smoked Mussels, 3 oz Can",041224240025,true
+mussels,needs-review,67783,Roland Mussels,041224243248,true
+brussels sprouts,needs-review,208382,Birds Eye Steamfresh Brussel Sprouts - Premium Selects,014500015686,true
+brussels sprouts,needs-review,177540,Ahold Brussels Sprouts,688267006777,true
+brussels sprouts,needs-review,182178,Eat Smart Brussels Sprouts,709351322228,true
+brussels sprouts,needs-review,72353,Birds Eye Brussels Sprouts,014500011589,true
+brussels sprouts,needs-review,177475,Ahold SteamReady Brussel Sprouts,688267068843,true
