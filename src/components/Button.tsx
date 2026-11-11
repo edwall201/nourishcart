@@ -6,10 +6,11 @@ type Props = {
   onPress: () => void
   variant?: 'primary' | 'secondary'
   disabled?: boolean
+  large?: boolean
 }
 
-// Full-width button from Figma: 52 pt tall, 16 pt corners, Inter Bold 15.
-export default function Button({ title, onPress, variant = 'primary', disabled }: Props) {
+// Full-width actions can grow with wrapped labels and larger system text.
+export default function Button({ title, onPress, variant = 'primary', disabled, large = false }: Props) {
   const primary = variant === 'primary'
   return (
     <Pressable
@@ -18,23 +19,28 @@ export default function Button({ title, onPress, variant = 'primary', disabled }
       disabled={disabled}
       style={({ pressed }) => [
         styles.base,
+        large && styles.large,
         primary ? styles.primary : styles.secondary,
         pressed && { opacity: 0.85 },
         disabled && { opacity: 0.5 },
       ]}
     >
-      <Text style={[styles.label, { color: primary ? colors.surface : colors.brandDark }]}>{title}</Text>
+      <Text style={[styles.label, large && styles.largeLabel, { color: primary ? colors.surface : colors.brandDark }]}>{title}</Text>
     </Pressable>
   )
 }
 
 const styles = StyleSheet.create({
   base: {
-    height: 52,
+    minHeight: 52,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
     borderRadius: radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  large: { minHeight: 60, paddingVertical: 18 },
+  largeLabel: { fontSize: 18, lineHeight: 24 },
   primary: {
     backgroundColor: colors.brand,
   },
@@ -46,5 +52,6 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: fonts.bold,
     fontSize: fontSize.button,
+    textAlign: 'center',
   },
 })

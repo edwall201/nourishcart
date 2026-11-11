@@ -2,6 +2,7 @@ import { router } from 'expo-router'
 import { useMemo, useState } from 'react'
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import Button from '../../components/Button'
 import CartButton from '../../components/CartButton'
 import Chip from '../../components/Chip'
 import ProductCard from '../../components/ProductCard'
@@ -10,14 +11,14 @@ import { describeProfile, matchesProfile } from '../../lib/match'
 import { defaultFilters, useFilters } from '../../state/filters'
 import { colors, fonts } from '../../theme'
 
-const categories = ['All foods', 'Fruits', 'Vegetables', 'Meat & poultry', 'Seafood'] as const
-type Category = (typeof categories)[number]
+
 
 export default function Shop() {
-  const { products, loading, error } = useProducts()
+  const { products, loading, error, reload } = useProducts()
   const { filters, setFilters } = useFilters()
+  const categories = ['All foods', ...new Set(products.map((item) => item.category))]
   const [query, setQuery] = useState('')
-  const [category, setCategory] = useState<Category>('All foods')
+  const [category, setCategory] = useState<string>('All foods')
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -61,6 +62,7 @@ export default function Shop() {
   </SafeAreaView>
   if (error) return <SafeAreaView style={[styles.safeArea, styles.status]} edges={['top']}>
     <Text style={styles.empty}>Unable to load products: {error}</Text>
+    <Button title="Try again" onPress={() => { void reload() }} />
   </SafeAreaView>
 
   return (

@@ -16,7 +16,7 @@ export default function NutritionOverview({ nutrition, profile, onEdit }: { nutr
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Nutrition</Text>
-        <Pressable accessibilityRole="button" onPress={onEdit}>
+        <Pressable accessibilityRole="button" onPress={onEdit} style={styles.editButton}>
           <Text style={styles.editLink}>Edit targets ›</Text>
         </Pressable>
       </View>
@@ -34,7 +34,7 @@ export default function NutritionOverview({ nutrition, profile, onEdit }: { nutr
       )}
 
       {selected.length === 0 && (
-        <Text style={styles.empty}>No nutrients selected. Tap "Edit targets" to choose highlights.</Text>
+        <Text style={styles.empty}>No nutrients selected. Tap &quot;Edit targets&quot; to choose highlights.</Text>
       )}
 
       {selected.map((nutrient) => {
@@ -83,7 +83,7 @@ export default function NutritionOverview({ nutrition, profile, onEdit }: { nutr
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Decrease planned servings"
-            hitSlop={8}
+            hitSlop={0}
             disabled={servings <= 0.5}
             onPress={() => setServings((s) => s - 0.5)}
             style={[styles.control, servings <= 0.5 && styles.disabled]}
@@ -94,7 +94,7 @@ export default function NutritionOverview({ nutrition, profile, onEdit }: { nutr
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Increase planned servings"
-            hitSlop={8}
+            hitSlop={0}
             disabled={servings >= 10}
             onPress={() => setServings((s) => s + 0.5)}
             style={[styles.control, servings >= 10 && styles.disabled]}
@@ -132,38 +132,39 @@ export default function NutritionOverview({ nutrition, profile, onEdit }: { nutr
 
 const styles = StyleSheet.create({
   container: { gap: spacing.sm },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  header: { flexWrap: 'wrap', gap: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontFamily: fonts.bold, fontSize: 18, color: colors.brandDark },
-  editLink: { fontFamily: fonts.semibold, fontSize: 14, color: colors.brand },
-  empty: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted, lineHeight: 20 },
+  editButton: { minHeight: 52, justifyContent: 'center', paddingHorizontal: 12 },
+  editLink: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brand },
+  empty: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, lineHeight: 24 },
   legend: { flexDirection: 'row', gap: 12, flexWrap: 'wrap' },
-  legendItem: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
+  legendItem: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted },
   noTargetBanner: { backgroundColor: colors.brandTint, borderRadius: 10, padding: 12 },
-  noTargetText: { fontFamily: fonts.medium, fontSize: 13, color: colors.brand, lineHeight: 18 },
+  noTargetText: { fontFamily: fonts.medium, fontSize: 16, color: colors.brand, lineHeight: 24 },
   card: { gap: 6 },
   cardRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   labelRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
-  dot: { fontSize: 10, lineHeight: 16 },
-  nutrientLabel: { fontFamily: fonts.semibold, fontSize: 15, color: colors.brandDark, flexShrink: 1 },
+  dot: { fontSize: 16, lineHeight: 16 },
+  nutrientLabel: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark, flexShrink: 1 },
   amountBlock: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  amount: { fontFamily: fonts.bold, fontSize: 15, color: colors.brandDark },
+  amount: { fontFamily: fonts.bold, fontSize: 16, color: colors.brandDark },
   pctBadge: { borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
-  pctText: { fontFamily: fonts.semibold, fontSize: 12 },
+  pctText: { fontFamily: fonts.semibold, fontSize: 16 },
   track: { height: 6, overflow: 'hidden', borderRadius: 4, backgroundColor: colors.brandTint },
   fill: { height: 6, borderRadius: 4 },
-  accordion: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, borderTopWidth: 1, borderTopColor: colors.border },
-  accordionLabel: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
+  accordion: { minHeight: 56, gap: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, borderTopWidth: 1, borderTopColor: colors.border },
+  accordionLabel: { flex: 1, fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
   accordionCaret: { fontFamily: fonts.bold, fontSize: 20, color: colors.brand },
-  portionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  portionDesc: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted, flexShrink: 1 },
+  portionRow: { flexWrap: 'wrap', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  portionDesc: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, flexShrink: 1 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  control: { width: 36, height: 36, borderRadius: 10, backgroundColor: colors.brandTint, alignItems: 'center', justifyContent: 'center' },
+  control: { width: 52, height: 52, borderRadius: 10, backgroundColor: colors.brandTint, alignItems: 'center', justifyContent: 'center' },
   controlText: { fontSize: 20, color: colors.brand, fontFamily: fonts.medium },
   servingsValue: { minWidth: 28, textAlign: 'center', color: colors.brandDark, fontFamily: fonts.semibold, fontSize: 16 },
   disabled: { opacity: 0.35 },
   fullTable: { gap: 8, paddingBottom: 8 },
   tableRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  tableLabel: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted },
-  tableValue: { fontFamily: fonts.semibold, fontSize: 14, color: colors.brandDark },
-  tableNote: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted, marginTop: 4 },
+  tableLabel: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted },
+  tableValue: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
+  tableNote: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, marginTop: 4 },
 })

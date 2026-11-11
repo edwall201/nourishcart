@@ -50,10 +50,10 @@ export default function ProductCard({ product }: { product: Product }) {
 
         <View style={styles.footer}>
           <View>
-            <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+            <Text style={styles.price}>{product.priceAvailable === false ? 'Price unknown' : `$${product.price.toFixed(2)}`}</Text>
             {product.priceSource === 'demo' && <Text style={styles.demoPrice}>Demo / 100 g</Text>}
           </View>
-          <AddButton product={product} />
+          {product.priceAvailable !== false && <AddButton product={product} />}
         </View>
       </View>
     </Pressable>

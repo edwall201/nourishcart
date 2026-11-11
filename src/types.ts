@@ -27,6 +27,8 @@ export type Product = {
   name: string
   category: string
   price: number // demonstration price in USD
+  priceAvailable?: boolean
+  catalogId?: string
   upc?: string
   diet: DietaryPreference[] // diets this product is known to fit
   nutrition: Nutrition

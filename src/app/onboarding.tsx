@@ -96,7 +96,7 @@ export default function Onboarding() {
           <TextInput accessibilityLabel="Ingredients to avoid" style={ui.input} placeholder="Add ingredients…" placeholderTextColor={colors.muted} value={avoid} onChangeText={setAvoid} autoCapitalize="none" />
           <Text style={ui.small}>Separate ingredients with commas, e.g. soy, wheat.</Text>
         </View>
-        <DailyTargetsEditor targets={targets} watchedNutrients={watched} onChange={setTargets} />
+        <DailyTargetsEditor targets={targets} onChange={setTargets} />
         {hasError && <Text accessibilityRole="alert" style={ui.small}>Daily targets must be positive numbers, or left blank.</Text>}
       </ScrollView>
 

@@ -1,19 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Product } from '../types'
-import importedCatalog from '../../catalog/imported-products.json'
+import { toProduct } from '../lib/catalog'
 import { supabase } from '../lib/supabase'
 
 // Supabase holds the app-owned fields (name, category, price, diet, image).
 // Nutrition still comes from the reviewed import file, same as the old src/data/products.ts.
-
-type ProductRow = {
-  id: string
-  name: string
-  category: string
-  price: number | string
-  image_url: string | null
-  diet: string[] | null
-}
 
 type ProductsState = {
   products: Product[]
@@ -24,29 +15,6 @@ type ProductsState = {
 }
 
 const ProductsContext = createContext<ProductsState | null>(null)
-
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
-
-function toProduct(row: ProductRow): Product | null {
-  const record = importedCatalog.items.find((item) => item.product?.id === row.id)
-  if (!record || record.status !== 'needs-review' || record.product.nutrition?.servingSize !== '100 g') {
-    console.warn(`No reviewed nutrition record for ${row.id}; skipping it.`)
-    return null
-  }
-  return {
-    ...record.product,
-    id: row.id,
-    name: capitalize(row.name),
-    category: row.category,
-    price: Number(row.price),
-    imageUrl: row.image_url ?? record.product.imageUrl,
-    diet: row.diet ?? [],
-    ingredients: [row.name],
-    allergenNote: 'Generic single-ingredient food, not a verified package label. Check preparation and allergens before use.',
-    source: 'spoonacular',
-    priceSource: 'demo',
-  } as Product
-}
 
 export function ProductsProvider({ children }: { children: ReactNode }) {
   const [products, setProducts] = useState<Product[]>([])
