@@ -66,7 +66,7 @@ Keep non-screen code (components, hooks, utils) outside `src/app/`.
 | Keying | Shop, search, filter modal | Product search, filtering, sorting |
 | Christine | Onboarding, dietary profile, product details, compare | Saved preferences, match explanations, alternatives |
 | Ryan | Scanner, photo selection, lookup results | Camera scanning, image decoding, manual barcode entry |
-| Edward | Cart, checkout, order confirmation, orders | Geoapify, location, simulated orders |
+| Edward (`yh475`) | Cart, checkout, order confirmation, orders | Geoapify, location, simulated orders |
 
 Some routes still render a `Placeholder` showing their Figma frame and owner. Welcome, dietary onboarding, product details, and profile/preferences now have frontend UI.
 
@@ -76,7 +76,7 @@ Run `npm run web` or `npm start`. Follow Welcome → Build my dietary profile �
 
 This is a frontend prototype using the existing sample catalog. Preferences are held in memory and reset when the app restarts; no backend or device persistence is connected. Product details supports tofu and seitan, marks missing information as Unknown, and uses the existing in-memory cart. Planned portions (0.5–10 servings) scale nutrient values and, when a personal target exists, show a contribution progress bar. Planned portions do not change cart quantities or record food intake. The bottom Compare alternatives button opens a modal with sample-catalog price and per-serving nutrient comparisons. Close it to return to the original product. Editing nutrients from a product returns to that product after saving; editing from Profile still returns to Profile. Swipe right on a product to return directly to Shop. Downstream cart/checkout routes remain at their existing implementation stage.
 
-## Delivery address and location (Edward)
+## Delivery address and location (Edward — `yh475`)
 
 Checkout supports manual addresses, Geoapify address autocomplete, and foreground
 device location with Geoapify reverse geocoding. To enable lookup:
@@ -139,11 +139,39 @@ API references: [Expo Location](https://docs.expo.dev/versions/v58.0.0/sdk/locat
 [Geoapify autocomplete](https://apidocs.geoapify.com/docs/geocoding/address-autocomplete/),
 [reverse geocoding](https://apidocs.geoapify.com/docs/geocoding/reverse-geocoding/).
 
+## Android verification
+
+Tested on 2026-11-10 using the Pixel 10 emulator, Android 17 (API 37.2),
+and Expo Go 58.0.5. Start an Android emulator in Android Studio, then run
+`npm run android` with the project's environment variables configured.
+
+Verified on Android:
+
+- Supabase catalog loading, adding products, and changing cart quantities.
+- Checkout recipient fields and invalid-phone validation.
+- Live Geoapify address suggestions and selecting a delivery address.
+- Denying location permission preserves the address and allows checkout.
+- Placing a simulated order, opening its purchased items, and Android Back navigation.
+- Simulated delivery progress and saved orders surviving a process restart.
+- Receipt arithmetic: two apples ($0.98) and one banana ($0.39), plus $2.99
+  delivery and $0.09 tax, total $4.45.
+
+[Android order receipt](docs/android-test-evidence/order-receipt.png)
+records the tested order. Android bundle export also passed with
+`npx expo export --platform android`.
+
+Camera testing is excluded from this verification. Successful GPS lookup,
+software-keyboard layout, physical-device testing, and a standalone Android
+build remain unverified. The emulator run uses Expo Go.
+
 ## Workflow
 
 1. `git pull` on `main`, then create a branch: `git checkout -b <netid>/<feature>`
 2. Commit, then `git push -u origin <netid>/<feature>`
 3. Open a merge request into `main`
+
+Use your own NetID as the branch prefix. Edward's NetID is `yh475`; for example,
+`git checkout -b yh475/checkout-update` and `git push -u origin yh475/checkout-update`.
 
 ## Nutrition fields and Spoonacular integration
 
