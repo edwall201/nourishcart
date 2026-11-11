@@ -58,7 +58,7 @@ export default function Scan() {
         if (!result.granted) {
           setError(result.canAskAgain
             ? 'Camera access was not allowed. Tap Allow camera to try again.'
-            : 'Camera access is off. In iPhone Settings, enable Camera for Expo Go, then return here.')
+            : 'Camera access is off. Open device Settings and enable Camera for this app, then return here.')
         }
       }
     } catch {
@@ -88,7 +88,7 @@ export default function Scan() {
     if (!cameraMounted || appState !== 'active' || ready) return
     const timeout = setTimeout(() => {
       setCameraError(true)
-      setError('The camera did not finish starting. Try camera again. If this continues, close and reopen Expo Go and check its Camera permission in iPhone Settings.')
+      setError('The camera did not finish starting. Try camera again. If this continues, close and reopen the app and check its Camera permission in device Settings.')
     }, 12_000)
     return () => clearTimeout(timeout)
   }, [cameraMounted, appState, ready, attempt])
@@ -120,7 +120,7 @@ export default function Scan() {
           <LookupMessage title={permission.canAskAgain ? 'Allow camera access' : 'Camera access is off'}>
             {permission.canAskAgain
               ? 'NourishCart uses your back camera to read product barcodes. Allow camera access to start scanning.'
-              : 'Enable Camera for Expo Go in iPhone Settings (or NourishCart if using an installed build), then return here to scan.'}
+              : 'Open device Settings and enable Camera for this app, then return here to scan.'}
           </LookupMessage>
           <Button title={busy ? 'Opening…' : permission.canAskAgain ? 'Allow camera' : 'Open settings'} onPress={enableCamera} disabled={busy} />
         </>
@@ -146,7 +146,7 @@ export default function Scan() {
                 setCameraError(true)
                 setReady(false)
                 setTorch(false)
-                setError(message || 'The camera could not start. Check Camera access for Expo Go in iPhone Settings.')
+                setError(message || 'The camera could not start. Check Camera access for this app in device Settings.')
               }}
             />}
             <View pointerEvents="none" style={styles.overlay}>

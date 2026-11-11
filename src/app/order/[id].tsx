@@ -63,7 +63,7 @@ export default function OrderDetails() {
             <AmountRow label="Subtotal" amount={order.subtotal} />
             <AmountRow label="Delivery" amount={order.deliveryFee} />
             {order.tax !== undefined ? (
-              <AmountRow label={`NC food tax (${((order.taxRate ?? 0.02) * 100).toFixed(0)}%)`} amount={order.tax} />
+              <AmountRow label={`Tax (${((order.taxRate ?? 0.02) * 100).toFixed(0)}%)`} amount={order.tax} />
             ) : <Text style={styles.body}>Tax was not recorded for this older order.</Text>}
             <View style={styles.divider} />
             <AmountRow label="Total" amount={order.total} total />

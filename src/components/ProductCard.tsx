@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons'
 import * as Haptics from 'expo-haptics'
 import { router } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
@@ -7,7 +8,7 @@ import { colors, fonts } from '../theme'
 import type { Product } from '../types'
 import PackageArt, { packageLook } from './PackageArt'
 
-// Product grid card from Figma 03 Shop (164 × 268 on a 390 pt frame).
+// Keep the Figma grid width while letting text determine the card's height.
 export default function ProductCard({ product }: { product: Product }) {
   const look = packageLook(product)
   const { nutrition } = product
@@ -35,7 +36,7 @@ export default function ProductCard({ product }: { product: Product }) {
       </View>
 
       <View style={styles.info}>
-        <Text style={styles.name} numberOfLines={1}>
+        <Text style={styles.name} numberOfLines={2}>
           {product.name}
         </Text>
         <Text style={styles.meta}>
@@ -49,7 +50,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </Text>
 
         <View style={styles.footer}>
-          <View>
+          <View style={styles.pricing}>
             <Text style={styles.price}>{product.priceAvailable === false ? 'Price unknown' : `$${product.price.toFixed(2)}`}</Text>
             {product.priceSource === 'demo' && <Text style={styles.demoPrice}>Demo / 100 g</Text>}
           </View>
@@ -84,15 +85,14 @@ function AddButton({ product }: { product: Product }) {
   }
 
   return (
-    <Animated.View style={{ transform: [{ scale }] }}>
+    <Animated.View style={[styles.addContainer, { transform: [{ scale }] }]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={added ? `${product.name} added to cart` : `Add ${product.name} to cart`}
         onPress={handlePress}
-        hitSlop={8}
         style={({ pressed }) => [styles.add, pressed && { opacity: 0.8 }]}
       >
-        <Text style={[styles.addLabel, added && styles.addedLabel]}>{added ? '✓' : '+'}</Text>
+        <Ionicons name={added ? 'checkmark' : 'add'} size={24} color={colors.surface} />
       </Pressable>
     </Animated.View>
   )
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   demoPrice: { fontFamily: fonts.regular, fontSize: 10, color: colors.muted },
   card: {
     flex: 1,
-    height: 268,
+    minHeight: 268,
     padding: 10,
     borderRadius: 18,
     borderWidth: 1,
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     paddingTop: 17.6,
   },
   info: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: 4,
   },
   name: {
@@ -145,32 +145,31 @@ const styles = StyleSheet.create({
   },
   footer: {
     marginTop: 'auto',
+    paddingTop: 12,
     marginBottom: 2,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
+  },
+  pricing: {
+    flex: 1,
+    minWidth: 0,
   },
   price: {
     fontFamily: fonts.bold,
     fontSize: 17,
     color: colors.brandDark,
   },
+  addContainer: {
+    flexShrink: 0,
+  },
   add: {
-    width: 34,
-    height: 30,
+    width: 44,
+    height: 44,
     borderRadius: 10,
     backgroundColor: colors.brand,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  addLabel: {
-    fontFamily: fonts.regular,
-    fontSize: 20,
-    lineHeight: 24,
-    color: colors.surface,
-  },
-  addedLabel: {
-    fontFamily: fonts.bold,
-    fontSize: 16,
   },
 })

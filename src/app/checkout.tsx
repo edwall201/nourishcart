@@ -119,13 +119,13 @@ export default function Checkout() {
         <View style={styles.summary}>
           <PriceRow label="Subtotal" amount={subtotal} />
           <PriceRow label="Delivery" amount={deliveryFee} />
-          <PriceRow label="NC food tax (2%)" amount={tax} />
+          <PriceRow label="Tax (2%)" amount={tax} />
         </View>
         <View style={styles.totalRow}>
           <Text style={styles.totalLabel}>Order total</Text>
           <Text style={styles.totalValue}>${total.toFixed(2)}</Text>
         </View>
-        <Text style={styles.note}>Estimate for NC qualifying groceries, including delivery.</Text>
+        <Text style={styles.note}>Estimated grocery tax, including delivery.</Text>
         <Text style={styles.demoNote}>Demo checkout · No payment will be collected.</Text>
 
         <View style={styles.placeOrder}>
