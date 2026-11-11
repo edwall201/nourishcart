@@ -20,12 +20,12 @@ export default function QuantitySelector({ value, onChange, productName, compact
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  button: { width: 44, height: 44, borderRadius: 10, backgroundColor: colors.brandTint, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  button: { width: 52, height: 52, borderRadius: 10, backgroundColor: colors.brandTint, alignItems: 'center', justifyContent: 'center' },
   compactButton: { width: 24, height: 28, borderRadius: 6 },
   compactRow: { gap: 2 },
   compactValue: { minWidth: 18, fontSize: 12 },
-  symbol: { fontFamily: fonts.semibold, fontSize: 18, color: colors.brandDark },
-  value: { minWidth: 22, textAlign: 'center', fontFamily: fonts.semibold, fontSize: 13, color: colors.brandDark },
+  symbol: { fontFamily: fonts.semibold, fontSize: 24, color: colors.brandDark },
+  value: { minWidth: 22, textAlign: 'center', fontFamily: fonts.semibold, fontSize: 18, color: colors.brandDark },
   disabled: { opacity: 0.35 },
 })

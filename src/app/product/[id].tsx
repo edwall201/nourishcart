@@ -29,12 +29,12 @@ export default function ProductDetail() {
   if (!product) return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.scrollContent}>
-        <Pressable accessibilityRole="button" onPress={returnToShop} hitSlop={12}>
+        <Pressable accessibilityRole="button" onPress={returnToShop} hitSlop={12} style={styles.backBtn}>
           <Text style={styles.backLink}>‹ Shop</Text>
         </Pressable>
         <Text style={styles.title}>Product not found</Text>
         <Text style={styles.subtitle}>This product is not in our sample catalog.</Text>
-        <Button title="Browse groceries" onPress={() => router.replace('/shop')} />
+        <Button large title="Browse groceries" onPress={() => router.replace('/shop')} />
       </View>
     </View>
   )
@@ -90,7 +90,7 @@ export default function ProductDetail() {
             onEdit={() => router.push({ pathname: '/onboarding', params: { edit: 'true', returnProductId: product.id } })}
           />
 
-          <Button title="Compare alternatives" variant="secondary" onPress={() => router.push(`/compare/${product.id}`)} />
+          <Button large title="Compare alternatives" variant="secondary" onPress={() => router.push(`/compare/${product.id}`)} />
 
           <Pressable
             accessibilityRole="button"
@@ -125,6 +125,7 @@ export default function ProductDetail() {
             />
           </View>
           <Button
+            large
             title={`Add ${quantity} to cart · $${(product.price * quantity).toFixed(2)}`}
             onPress={() => { addToCart(product, quantity); setAddedId(product.id); setAddedQuantity(quantity) }}
           />
@@ -133,7 +134,7 @@ export default function ProductDetail() {
               {addedQuantity} {addedQuantity === 1 ? 'item' : 'items'} added to your cart.
             </Text>
           )}
-          <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.push('/cart')} />
+          <Button large title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.push('/cart')} />
         </View>
       </View>
 
@@ -164,11 +165,12 @@ export default function ProductDetail() {
             }
             <Pressable
               accessibilityRole="button"
+              style={styles.preferenceButton}
               onPress={() => { setDietModalOpen(false); router.push({ pathname: '/onboarding', params: { edit: 'true', returnProductId: product.id } }) }}
             >
               <Text style={styles.link}>Edit your preferences ›</Text>
             </Pressable>
-            <Button title="Close" variant="secondary" onPress={() => setDietModalOpen(false)} />
+            <Button large title="Close" variant="secondary" onPress={() => setDietModalOpen(false)} />
           </Pressable>
         </Pressable>
       </Modal>
@@ -179,41 +181,41 @@ export default function ProductDetail() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { padding: spacing.xl, gap: spacing.md, paddingBottom: 20 },
-  backBtn: { alignSelf: 'flex-start' },
+  backBtn: { alignSelf: 'flex-start', minHeight: 52, minWidth: 88, paddingHorizontal: 12, justifyContent: 'center', borderRadius: 12, backgroundColor: colors.brandTint },
   backLink: { color: colors.brand, fontFamily: fonts.bold, fontSize: 16 },
   art: { height: 170, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.bold, fontSize: 24, color: colors.brandDark },
-  subtitle: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted, marginTop: -4 },
+  subtitle: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, marginTop: -4 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   price: { fontFamily: fonts.bold, fontSize: 28, color: colors.brandDark },
   dietChip: { borderRadius: 18, paddingHorizontal: 14, paddingVertical: 7 },
   veganChip: { backgroundColor: colors.brand },
   vegChip: { backgroundColor: '#5a8a60' },
   unknownChip: { backgroundColor: colors.muted },
-  dietChipText: { color: colors.surface, fontFamily: fonts.semibold, fontSize: 14 },
-  matchBanner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderRadius: 12, gap: 8 },
+  dietChipText: { color: colors.surface, fontFamily: fonts.semibold, fontSize: 16 },
+  matchBanner: { minHeight: 60, flexWrap: 'wrap', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderRadius: 12, gap: 8 },
   matchGreen: { backgroundColor: colors.brandSoft },
   matchAmber: { backgroundColor: '#f9edda' },
-  matchBannerText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.brandDark, flex: 1 },
-  matchCaret: { fontFamily: fonts.semibold, fontSize: 15, color: colors.brand },
-  accordion: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, borderTopWidth: 1, borderTopColor: colors.border },
+  matchBannerText: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark, flex: 1 },
+  matchCaret: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brand },
+  accordion: { minHeight: 56, gap: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, borderTopWidth: 1, borderTopColor: colors.border },
   accordionLabel: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
   accordionCaret: { fontFamily: fonts.bold, fontSize: 20, color: colors.brand },
   accordionBody: { gap: 8, paddingBottom: 8 },
-  bodyText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21, color: colors.muted },
-  allergenText: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: '#805827' },
-  disclaimer: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted, textAlign: 'center' },
+  bodyText: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.muted },
+  allergenText: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 24, color: '#805827' },
+  disclaimer: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, textAlign: 'center' },
   bottomBar: {
     backgroundColor: colors.surface,
     borderTopWidth: 1,
     borderTopColor: colors.border,
     paddingHorizontal: spacing.xl,
-    paddingTop: 12,
-    gap: 8,
+    paddingTop: 16,
+    gap: 12,
   },
   qtyRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   qtyLabel: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
-  addedNote: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted, textAlign: 'center' },
+  addedNote: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, textAlign: 'center' },
   modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' },
   modalSheet: {
     backgroundColor: colors.surface,
@@ -226,9 +228,10 @@ const styles = StyleSheet.create({
   modalHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: 'center', marginBottom: 4 },
   modalTitle: { fontFamily: fonts.bold, fontSize: 20, color: colors.brandDark },
   matchResult: { padding: 12, borderRadius: 12 },
-  matchResultText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.brandDark },
+  matchResultText: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
   reasonRow: { flexDirection: 'row', gap: 8, paddingVertical: 2 },
-  reasonDot: { fontFamily: fonts.regular, fontSize: 15, color: colors.muted, marginTop: 2 },
-  reasonText: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22, color: colors.muted, flex: 1 },
+  reasonDot: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, marginTop: 2 },
+  reasonText: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.muted, flex: 1 },
+  preferenceButton: { minHeight: 52, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 12, backgroundColor: colors.brandTint },
   link: { fontFamily: fonts.semibold, color: colors.brand, fontSize: 16, paddingVertical: 4 },
 })
