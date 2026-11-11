@@ -60,10 +60,10 @@ export default function Cart() {
             <View style={styles.summary}>
               <SummaryRow label="Subtotal" value={money(subtotal)} />
               <SummaryRow label="Delivery" value={money(deliveryFee)} style={styles.deliveryRow} />
-              <SummaryRow label="NC food tax (2%)" value={money(tax)} style={styles.deliveryRow} />
+              <SummaryRow label="Tax (2%)" value={money(tax)} style={styles.deliveryRow} />
               <View style={styles.totalDivider} />
               <SummaryRow label="Total" value={money(total)} style={styles.totalRow} />
-              <Text style={styles.taxNote}>Estimate for NC qualifying groceries, including delivery.</Text>
+              <Text style={styles.taxNote}>Estimated grocery tax, including delivery.</Text>
             </View>
 
             <View style={styles.checkout}>
