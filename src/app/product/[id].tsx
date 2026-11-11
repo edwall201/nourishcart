@@ -45,8 +45,8 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
   if (loading) return <View style={styles.status}><ActivityIndicator color={colors.brand} /></View>
   if (error) return <View style={styles.status}>
     <Text style={styles.subtitle}>Unable to load products: {error}</Text>
-    <Button title="Try again" onPress={() => { setError(null); setLoading(true); setAttempt((value) => value + 1) }} />
-    <Button title="Back to shop" variant="secondary" onPress={returnToShop} />
+    <Button large title="Try again" onPress={() => { setError(null); setLoading(true); setAttempt((value) => value + 1) }} />
+    <Button large title="Back to shop" variant="secondary" onPress={returnToShop} />
   </View>
   if (!product) return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -56,7 +56,7 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
         </Pressable>
         <Text style={styles.title}>Product not found</Text>
         <Text style={styles.subtitle}>This product was not found in the catalog.</Text>
-        <Button title="Browse groceries" onPress={() => router.replace('/shop')} />
+        <Button large title="Browse groceries" onPress={() => router.replace('/shop')} />
       </View>
     </View>
   )
@@ -139,6 +139,7 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
           <View style={styles.qtyRow}>
             <Text style={styles.qtyLabel}>Quantity</Text>
             <QuantitySelector
+              large
               value={quantity}
               productName={product.name}
               onChange={(value) => setQuantities((current) => ({ ...current, [product.id]: value }))}
@@ -154,7 +155,7 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
               {addedQuantity} {addedQuantity === 1 ? 'item' : 'items'} added to your cart.
             </Text>
           )}
-          <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.push('/cart')} />
+          <Button large title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.push('/cart')} />
         </View>
       </View>
     </SwipeToShop>
@@ -165,28 +166,28 @@ const styles = StyleSheet.create({
   status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { padding: spacing.xl, gap: spacing.md, paddingBottom: 20 },
-  backBtn: { alignSelf: 'flex-start', minHeight: 52, justifyContent: 'center', paddingVertical: 4 },
+  backBtn: { alignSelf: 'flex-start', minHeight: 60, justifyContent: 'center', paddingVertical: 10 },
   art: { height: 170, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.bold, fontSize: 24, color: colors.brandDark },
-  subtitle: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, marginTop: -4 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  subtitle: { fontFamily: fonts.regular, fontSize: 18, color: colors.muted, marginTop: -4 },
+  row: { flexWrap: 'wrap', flexDirection: 'row', alignItems: 'center', gap: 12 },
   price: { fontFamily: fonts.bold, fontSize: 28, color: colors.brandDark },
   dietChip: { borderRadius: 18, paddingHorizontal: 14, paddingVertical: 7 },
   veganChip: { backgroundColor: colors.brand },
   vegChip: { backgroundColor: '#5a8a60' },
   unknownChip: { backgroundColor: colors.muted },
-  dietChipText: { color: colors.surface, fontFamily: fonts.semibold, fontSize: 16 },
+  dietChipText: { color: colors.surface, fontFamily: fonts.semibold, fontSize: 18 },
   matchBanner: { padding: 14, borderRadius: 12 },
   matchGreen: { backgroundColor: colors.brandSoft },
   matchAmber: { backgroundColor: '#f9edda' },
-  matchBannerText: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
-  accordion: { minHeight: 56, gap: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, borderTopWidth: 1, borderTopColor: colors.border },
-  accordionLabel: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
+  matchBannerText: { fontFamily: fonts.semibold, fontSize: 18, color: colors.brandDark },
+  accordion: { minHeight: 64, gap: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, borderTopWidth: 1, borderTopColor: colors.border },
+  accordionLabel: { flex: 1, fontFamily: fonts.semibold, fontSize: 18, color: colors.brandDark },
   accordionCaret: { fontFamily: fonts.bold, fontSize: 20, color: colors.brand },
   accordionBody: { gap: 8, paddingBottom: 8 },
-  bodyText: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.muted },
-  allergenText: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 24, color: '#805827' },
-  disclaimer: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, textAlign: 'center' },
+  bodyText: { fontFamily: fonts.regular, fontSize: 18, lineHeight: 24, color: colors.muted },
+  allergenText: { fontFamily: fonts.medium, fontSize: 18, lineHeight: 24, color: '#805827' },
+  disclaimer: { fontFamily: fonts.regular, fontSize: 18, color: colors.muted, textAlign: 'center' },
   bottomBar: {
     backgroundColor: colors.surface,
     borderTopWidth: 1,
@@ -195,7 +196,7 @@ const styles = StyleSheet.create({
     paddingTop: 12,
     gap: 8,
   },
-  qtyRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  qtyLabel: { fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
-  addedNote: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, textAlign: 'center' },
+  qtyRow: { flexWrap: 'wrap', gap: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  qtyLabel: { fontFamily: fonts.semibold, fontSize: 18, color: colors.brandDark },
+  addedNote: { fontFamily: fonts.regular, fontSize: 18, color: colors.muted, textAlign: 'center' },
 })
