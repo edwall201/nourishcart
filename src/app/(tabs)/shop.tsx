@@ -1,21 +1,32 @@
 import { router } from 'expo-router'
-import { useMemo, useState } from 'react'
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { useEffect, useMemo, useState } from 'react'
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import CartButton from '../../components/CartButton'
 import Chip from '../../components/Chip'
 import ProductCard from '../../components/ProductCard'
-import { products } from '../../data/products'
+import Button from '../../components/Button'
+import { loadCatalog } from '../../lib/catalog'
+import type { Product } from '../../types'
 import { colors, fonts } from '../../theme'
 
-const categories = ['All foods', 'Plant proteins', 'Pantry'] as const
-type Category = (typeof categories)[number]
 
-// Figma 03 Shop. Owner: Keying — search/filter/sort logic still to be built out
-// (05 Filtered results, 15 Empty filter results).
+// Load the same catalog used by product details and barcode comparison.
 export default function Shop() {
+  const [products, setProducts] = useState<Product[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    const controller = new AbortController()
+    loadCatalog(controller.signal).then((items) => { if (!controller.signal.aborted) setProducts(items) }).catch(() => {
+      if (!controller.signal.aborted) setError('Could not load products. Please try again.')
+    }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [attempt])
+  const categories = ['All foods', ...new Set(products.map((item) => item.category))]
   const [query, setQuery] = useState('')
-  const [category, setCategory] = useState<Category>('All foods')
+  const [category, setCategory] = useState<string>('All foods')
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -24,7 +35,7 @@ export default function Shop() {
         (category === 'All foods' || p.category === category) &&
         (q === '' || p.name.toLowerCase().includes(q)),
     )
-  }, [query, category])
+  }, [query, category, products])
 
   const rows: (typeof products)[] = []
   for (let i = 0; i < visible.length; i += 2) rows.push(visible.slice(i, i + 2))
@@ -58,19 +69,22 @@ export default function Shop() {
           <Text style={styles.bannerTags}>Vegan choices · Clear nutrition</Text>
         </View>
 
-        <View style={styles.categories}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categories}>
           {categories.map((c) => (
             <Chip key={c} label={c} selected={c === category} onPress={() => setCategory(c)} />
           ))}
-        </View>
+        </ScrollView>
 
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Explore your groceries</Text>
           <Chip label="Filters" onPress={() => router.push('/filters')} />
         </View>
-        <Text style={styles.applied}>Vegan preference applied</Text>
+        <Text style={styles.applied}>Browse the product catalog</Text>
 
-        {rows.length === 0 ? (
+        {loading ? <ActivityIndicator accessibilityLabel="Loading products" color={colors.brand} /> : error ? <View>
+          <Text style={styles.empty}>{error}</Text>
+          <Button title="Try again" onPress={() => { setError(null); setLoading(true); setAttempt((value) => value + 1) }} />
+        </View> : rows.length === 0 ? (
           <Text style={styles.empty}>No products match your search.</Text>
         ) : (
           rows.map((row) => (
@@ -155,7 +169,7 @@ const styles = StyleSheet.create({
   categories: {
     marginTop: 20,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    gap: 12,
   },
   sectionHeader: {
     marginTop: 13,

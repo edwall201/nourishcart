@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics'
 import { router } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
+import { Animated, Image, Pressable, StyleSheet, Text, View } from 'react-native'
 import { useCart } from '../state/cart'
 import { colors, fonts } from '../theme'
 import type { Product } from '../types'
@@ -20,7 +20,7 @@ export default function ProductCard({ product }: { product: Product }) {
       style={({ pressed }) => [styles.card, pressed && { opacity: 0.9 }]}
     >
       <View style={[styles.art, { backgroundColor: look.background }]}>
-        <PackageArt
+        {product.imageUrl ? <Image source={{ uri: product.imageUrl }} style={{ width: '100%', height: 85 }} resizeMode="contain" /> : <PackageArt
           label={look.label}
           bodyColor={look.bodyColor}
           width={72}
@@ -30,7 +30,7 @@ export default function ProductCard({ product }: { product: Product }) {
           labelTop={25.6}
           subSize={6.6}
           subTop={52.8}
-        />
+        />}
       </View>
 
       <View style={styles.info}>
@@ -48,8 +48,8 @@ export default function ProductCard({ product }: { product: Product }) {
         </Text>
 
         <View style={styles.footer}>
-          <Text style={styles.price}>${product.price.toFixed(2)}</Text>
-          <AddButton product={product} />
+          <Text style={styles.price}>{product.priceAvailable === false ? 'Price unknown' : `$${product.price.toFixed(2)}`}</Text>
+          {product.priceAvailable !== false && <AddButton product={product} />}
         </View>
       </View>
     </Pressable>

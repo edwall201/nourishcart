@@ -1,13 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router'
-import { useState } from 'react'
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { useEffect, useState } from 'react'
+import { ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Button from '../../components/Button'
 import NutritionOverview from '../../components/NutritionOverview'
 import PackageArt, { packageLook } from '../../components/PackageArt'
 import QuantitySelector from '../../components/QuantitySelector'
 import SwipeToShop, { returnToShop } from '../../components/SwipeToShop'
-import { getProduct } from '../../data/products'
+import { loadProduct } from '../../lib/catalog'
+import type { Product } from '../../types'
 import { matchesProfile } from '../../lib/match'
 import { profileExplanation } from '../../lib/profileExplanation'
 import { useCart } from '../../state/cart'
@@ -15,8 +16,24 @@ import { useProfile } from '../../state/profile'
 import { colors, fonts, spacing } from '../../theme'
 
 export default function ProductDetail() {
-  const { id } = useLocalSearchParams<{ id: string }>()
-  const product = getProduct(id)
+  const { id, barcode } = useLocalSearchParams<{ id: string; barcode?: string }>()
+  return <ProductContent key={`${id}:${barcode ?? ''}`} id={id} barcode={barcode} />
+}
+
+function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
+  const [product, setProduct] = useState<Product | undefined>()
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    const controller = new AbortController()
+    loadProduct(id, barcode, controller.signal).then((item) => {
+      if (!controller.signal.aborted) setProduct(item)
+    }).catch(() => {
+      if (!controller.signal.aborted) setError('Could not load this product. Please try again.')
+    }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [id, barcode, attempt])
   const { profile } = useProfile()
   const { addToCart, itemCount } = useCart()
   const [quantities, setQuantities] = useState<Record<string, number>>({})
@@ -26,6 +43,16 @@ export default function ProductDetail() {
   const [dietModalOpen, setDietModalOpen] = useState(false)
   const insets = useSafeAreaInsets()
 
+  if (loading || error) return <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={styles.scrollContent}>
+      <Pressable accessibilityRole="button" onPress={returnToShop} style={styles.backBtn}><Text style={styles.backLink}>‹ Shop</Text></Pressable>
+      {loading ? <ActivityIndicator accessibilityLabel="Loading product" color={colors.brand} /> : <>
+        <Text style={styles.bodyText}>{error}</Text>
+        <Button title="Try again" onPress={() => { setError(null); setLoading(true); setAttempt((value) => value + 1) }} />
+      </>}
+    </View>
+  </View>
+
   if (!product) return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.scrollContent}>
@@ -33,7 +60,7 @@ export default function ProductDetail() {
           <Text style={styles.backLink}>‹ Shop</Text>
         </Pressable>
         <Text style={styles.title}>Product not found</Text>
-        <Text style={styles.subtitle}>This product is not in our sample catalog.</Text>
+        <Text style={styles.subtitle}>This product was not found in the catalog.</Text>
         <Button large title="Browse groceries" onPress={() => router.replace('/shop')} />
       </View>
     </View>
@@ -57,14 +84,14 @@ export default function ProductDetail() {
           </Pressable>
 
           <View style={[styles.art, { backgroundColor: look.background }]}>
-            <PackageArt label={look.label} bodyColor={look.bodyColor} width={171} height={130} lidHeight={30} labelSize={35} labelTop={32} subSize={16} subTop={84} />
+            {product.imageUrl ? <Image source={{ uri: product.imageUrl }} style={{ width: '100%', height: 150 }} resizeMode="contain" /> : id === 'tofu' || id === 'seitan' ? <PackageArt label={look.label} bodyColor={look.bodyColor} width={171} height={130} lidHeight={30} labelSize={35} labelTop={32} subSize={16} subTop={84} /> : <Text style={styles.subtitle}>Product image unavailable</Text>}
           </View>
 
           <Text style={styles.title}>{product.name}</Text>
           <Text style={styles.subtitle}>{product.category} · {product.nutrition.servingSize} per serving</Text>
 
           <View style={styles.row}>
-            <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+            <Text style={styles.price}>{product.priceAvailable === false ? 'Price unknown' : `$${product.price.toFixed(2)}`}</Text>
             <View style={[styles.dietChip, product.diet.includes('vegan') ? styles.veganChip : product.diet.includes('vegetarian') ? styles.vegChip : styles.unknownChip]}>
               <Text style={styles.dietChipText}>{dietLabel}</Text>
             </View>
@@ -90,7 +117,7 @@ export default function ProductDetail() {
             onEdit={() => router.push({ pathname: '/onboarding', params: { edit: 'true', returnProductId: product.id } })}
           />
 
-          <Button large title="Compare alternatives" variant="secondary" onPress={() => router.push(`/compare/${product.id}`)} />
+          <Button large title="Compare alternatives" variant="secondary" onPress={() => router.push({ pathname: '/compare/[id]', params: { id: product.catalogId ?? product.id, ...(barcode ? { barcode } : {}) } })} />
 
           <Pressable
             accessibilityRole="button"
@@ -112,7 +139,7 @@ export default function ProductDetail() {
             </View>
           )}
 
-          <Text style={styles.disclaimer}>Sample catalog · Live data not connected.</Text>
+          <Text style={styles.disclaimer}>Missing nutrition and ingredients are unknown. Check the package label.</Text>
         </ScrollView>
 
         <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 16) }]}>
@@ -125,8 +152,8 @@ export default function ProductDetail() {
             />
           </View>
           <Button
-            large
-            title={`Add ${quantity} to cart · $${(product.price * quantity).toFixed(2)}`}
+            disabled={product.priceAvailable === false}
+            title={product.priceAvailable === false ? 'Price unavailable' : `Add ${quantity} to cart · $${(product.price * quantity).toFixed(2)}`}
             onPress={() => { addToCart(product, quantity); setAddedId(product.id); setAddedQuantity(quantity) }}
           />
           {added && (
@@ -134,7 +161,7 @@ export default function ProductDetail() {
               {addedQuantity} {addedQuantity === 1 ? 'item' : 'items'} added to your cart.
             </Text>
           )}
-          <Button large title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.push('/cart')} />
+          <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.push('/cart')} />
         </View>
       </View>
 
