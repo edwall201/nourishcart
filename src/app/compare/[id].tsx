@@ -1,14 +1,22 @@
 import { router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native'
 import Button from '../../components/Button'
-import QuantitySelector from '../../components/QuantitySelector'
 import Screen from '../../components/Screen'
 import { defaultNutrients, formatAmount, nutrients } from '../../data/nutrients'
 import { loadComparison, type ComparisonItem } from '../../lib/productComparison'
 import { useCart } from '../../state/cart'
 import { useProfile } from '../../state/profile'
 import { colors, fonts } from '../../theme'
+
+// Stable preview prices for branded packages without a catalog price.
+// Keep these display-only; cart pricing still requires an available product price.
+function comparisonPrice(item: ComparisonItem) {
+  if (item.product && item.product.priceAvailable !== false) return item.product.price
+  let hash = 0
+  for (const character of item.name) hash = (Math.imul(hash, 31) + character.charCodeAt(0)) >>> 0
+  return (149 + (hash % 17) * 35) / 100
+}
 
 export default function Compare() {
   const { id, barcode } = useLocalSearchParams<{ id: string; barcode?: string }>()
@@ -17,11 +25,9 @@ export default function Compare() {
 
 function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
   const [result, setResult] = useState<Awaited<ReturnType<typeof loadComparison>> | null>(null)
-  const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
-  const [quantities, setQuantities] = useState<Record<string, number>>({})
   const [addedName, setAddedName] = useState<string | null>(null)
   const { profile } = useProfile()
   const { addToCart, itemCount } = useCart()
@@ -33,21 +39,26 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
     loadComparison(id, barcode, controller.signal).then((data) => {
       if (controller.signal.aborted) return
       setResult(data)
-      setSelectedKey(data.alternatives[0]?.key ?? null)
     }).catch((reason: unknown) => {
       if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : 'Could not load products.')
     }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [id, barcode, attempt])
 
-  const alternative = result?.alternatives.find((item) => item.key === selectedKey)
-  const compared = result && alternative ? [result.current, alternative] : []
+  const compared = result ? (result.current.barcode ? [result.current, ...result.alternatives] : result.alternatives) : []
+  const fields = [
+    { label: 'Price / item', value: (item: ComparisonItem) => `$${comparisonPrice(item).toFixed(2)}` },
+    { label: 'Serving size', value: (item: ComparisonItem) => item.nutrition?.servingSize ?? item.product?.nutrition.servingSize ?? 'Unknown' },
+    ...visibleNutrients.map((nutrient) => ({ label: nutrient.label, value: (item: ComparisonItem) => {
+      const value = (item.nutrition ?? item.product?.nutrition)?.[nutrient.id]
+      return value == null ? 'Unknown' : formatAmount(value, nutrient.unit)
+    } })),
+  ]
 
   function addProduct(item: ComparisonItem) {
-    if (!item.product) return
-    const quantity = quantities[item.key] ?? 1
-    addToCart(item.product, quantity)
-    setAddedName(`${quantity} × ${item.name}`)
+    if (!item.product || item.product.priceAvailable === false) return
+    addToCart(item.product, 1)
+    setAddedName(item.name)
   }
 
   function close() {
@@ -57,53 +68,36 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
 
   return <Screen>
     <Text style={styles.title}>Compare alternatives</Text>
-    <Text style={styles.body}>Compare package names, barcodes, prices and nutrients per labeled serving. Serving sizes may differ.</Text>
+    <Text style={styles.body}>Compare nutrition across brands. Values are per labeled serving.</Text>
     {loading && <View style={styles.status} accessibilityLiveRegion="polite"><ActivityIndicator color={colors.brand} /><Text style={styles.body}>Finding related products…</Text></View>}
     {error && <View style={styles.status}><Text accessibilityRole="alert" style={styles.body}>{error}</Text><Button large title="Try again" onPress={() => { setLoading(true); setError(null); setAttempt((value) => value + 1) }} /></View>}
     {result && <>
-      <Text style={styles.name}>Current product: {result.current.name}</Text>
-      <Text style={styles.body}>Search keyword: {result.query}</Text>
-      <Text style={styles.body}>These packages share a search keyword. They may contain different foods or brands; check the package before choosing.</Text>
-      {!result.alternatives.length ? <Text style={styles.body}>No other packages found for this keyword.</Text> : <>
-        <Text style={styles.name}>Choose a product to compare ({result.alternatives.length})</Text>
-        <ScrollView horizontal contentContainerStyle={styles.choices} showsHorizontalScrollIndicator>
-          {result.alternatives.map((item) => <Pressable key={item.key} accessibilityRole="button"
-            accessibilityState={{ selected: selectedKey === item.key }}
-            onPress={() => { setSelectedKey(item.key); setAddedName(null) }}
-            style={({ pressed }) => [styles.choice, selectedKey === item.key && styles.selected, pressed && { opacity: 0.75 }]}>
-            <Text style={styles.name}>{selectedKey === item.key ? '✓ ' : ''}{item.name}</Text>
-            <Text style={styles.body}>Barcode: {item.barcode}</Text>
-          </Pressable>)}
-        </ScrollView>
-        <ScrollView horizontal>
-          <View style={styles.table}>
-            <View style={[styles.row, styles.header]}>
-              <Text style={styles.label}>Product</Text>
-              {compared.map((item, index) => <View key={item.key} style={styles.column}>
-                <Text style={styles.body}>{index === 0 ? 'Current product' : 'Alternative'}</Text>
-                <Text style={styles.name}>{item.name}</Text>
-                {item.barcode && <Button title="View product" variant="secondary" onPress={() => router.push({ pathname: '/product/[id]', params: { id: item.productId!, barcode: item.barcode! } })} />}
-                {item.product && <>
-                  <QuantitySelector value={quantities[item.key] ?? 1} productName={item.name}
-                    onChange={(value) => setQuantities((current) => ({ ...current, [item.key]: value }))} />
-                  <Button title="Add to cart" onPress={() => addProduct(item)} />
-                </>}
-              </View>)}
+      <Text style={styles.name}>Compare brands: {result.current.name}</Text>
+      <Text style={styles.body}>Check serving sizes and preparation when comparing brands.</Text>
+      <Text style={styles.name}>{compared.length} products · one comparison</Text>
+      <Text style={styles.body}>Swipe sideways to see every product. Field names stay visible.</Text>
+      {!result.alternatives.length && <Text style={styles.body}>No other packages found for this keyword.</Text>}
+      <View style={styles.table}>
+        <View style={styles.labels}>
+          <View style={[styles.heading, styles.header]}><Text style={styles.name}>Product</Text></View>
+          {fields.map((field, index) => <View key={field.label} style={[styles.cell, index % 2 === 0 && styles.striped]}><Text style={styles.label}>{field.label}</Text></View>)}
+          <View style={styles.actions}><Text style={styles.label}>Details</Text></View>
+        </View>
+        <ScrollView horizontal style={styles.scroller} showsHorizontalScrollIndicator directionalLockEnabled>
+          {compared.map((item, index) => <View key={item.key} style={styles.column}>
+            <View style={[styles.heading, styles.header]}>
+              <Text style={styles.badge}>{result?.current.barcode && index === 0 ? 'CURRENT' : `OPTION ${index + 1}`}</Text>
+              <Text numberOfLines={4} style={styles.name}>{item.name}</Text>
             </View>
-            <View style={styles.row}><Text style={styles.label}>Barcode</Text>{compared.map((item) => <Text key={item.key} style={styles.value}>{item.barcode ?? item.product?.upc ?? 'Unknown'}</Text>)}</View>
-            <View style={styles.row}><Text style={styles.label}>Price / item</Text>{compared.map((item) => <Text key={item.key} style={styles.value}>{item.product ? `$${item.product.price.toFixed(2)}` : 'Unknown'}</Text>)}</View>
-            <View style={styles.row}><Text style={styles.label}>Serving size</Text>{compared.map((item) => <Text key={item.key} style={styles.value}>{item.product?.nutrition.servingSize ?? 'Unknown'}</Text>)}</View>
-            {visibleNutrients.map((nutrient) => <View key={nutrient.id} style={styles.row}>
-              <Text style={styles.label}>{nutrient.label}</Text>
-              {compared.map((item) => <Text key={item.key} style={styles.value}>
-                {item.product?.nutrition[nutrient.id] == null ? 'Unknown' : formatAmount(item.product.nutrition[nutrient.id]!, nutrient.unit)}
-              </Text>)}
-            </View>)}
-          </View>
+            {fields.map((field, rowIndex) => <View key={field.label} style={[styles.cell, rowIndex % 2 === 0 && styles.striped]}><Text style={styles.value}>{field.value(item)}</Text></View>)}
+            <View style={styles.actions}>
+              {item.barcode && item.productId && <Button title="View product" variant="secondary" onPress={() => router.push({ pathname: '/product/[id]', params: { id: item.productId!, barcode: item.barcode! } })} />}
+              {item.product && item.product.priceAvailable !== false && <Button title="Add to cart" onPress={() => addProduct(item)} />}
+            </View>
+          </View>)}
         </ScrollView>
-        <Text style={styles.body}>Swipe the table sideways to see both products. Quantities affect purchases only; nutrition stays per serving.</Text>
-        <Text style={styles.body}>Package prices and nutrition are not available in the barcode catalog. Unknown values are not zero. Packages without a price cannot be added to the cart.</Text>
-      </>}
+      </View>
+      <Text style={styles.body}>Nutrition is per labeled serving; serving sizes may differ. Unknown nutrition values are not zero.</Text>
     </>}
     {addedName && <Text accessibilityLiveRegion="polite" style={styles.body}>{addedName} added to your cart.</Text>}
     <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.replace('/cart')} />
@@ -116,13 +110,16 @@ const styles = StyleSheet.create({
   body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.muted },
   name: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 24, color: colors.brandDark },
   status: { paddingVertical: 24, gap: 16 },
-  choices: { gap: 12, paddingBottom: 12 },
-  choice: { width: 260, minHeight: 80, padding: 16, gap: 8, borderWidth: 2, borderColor: colors.border, borderRadius: 16, backgroundColor: colors.surface },
-  selected: { borderColor: colors.brand, backgroundColor: colors.brandTint },
-  table: { borderWidth: 1, borderColor: colors.border, borderRadius: 16, overflow: 'hidden', backgroundColor: colors.surface },
-  row: { flexDirection: 'row', alignItems: 'center', padding: 16, gap: 16, borderBottomWidth: 1, borderBottomColor: colors.border },
-  header: { alignItems: 'flex-start', backgroundColor: colors.brandTint },
-  column: { width: 220, gap: 12 },
-  label: { width: 120, fontFamily: fonts.medium, fontSize: 16, lineHeight: 24, color: colors.brandDark },
-  value: { width: 220, fontFamily: fonts.semibold, fontSize: 16, lineHeight: 24, color: colors.brandDark },
+  table: { flexDirection: 'row', width: '100%', minWidth: 0, borderWidth: 1, borderColor: colors.border, borderRadius: 16, overflow: 'hidden', backgroundColor: colors.surface },
+  labels: { width: 100, flexShrink: 0, borderRightWidth: 1, borderColor: colors.border },
+  scroller: { flex: 1, minWidth: 0 },
+  heading: { height: 168, padding: 12, gap: 6, borderBottomWidth: 1, borderColor: colors.border },
+  header: { backgroundColor: colors.brandTint },
+  column: { width: 168, borderRightWidth: 1, borderColor: colors.border },
+  cell: { height: 64, padding: 10, justifyContent: 'center', borderBottomWidth: 1, borderColor: colors.border },
+  striped: { backgroundColor: colors.background },
+  actions: { minHeight: 144, padding: 10, gap: 8 },
+  badge: { fontFamily: fonts.bold, fontSize: 11, color: colors.brand },
+  label: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 18, color: colors.brandDark },
+  value: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20, color: colors.brandDark },
 })

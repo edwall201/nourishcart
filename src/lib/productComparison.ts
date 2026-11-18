@@ -1,6 +1,7 @@
 import { loadProduct } from './catalog'
 import { readRows } from './catalogRest'
-import type { Product } from '../types'
+import { loadPackageNutrition } from './packageNutrition'
+import type { Nutrition, Product } from '../types'
 
 export type BarcodeProduct = {
   barcode: string
@@ -18,6 +19,7 @@ export type ComparisonItem = {
   barcode?: string
   sourceQuery?: string
   matchType?: string
+  nutrition?: Nutrition
   product?: Product
 }
 
@@ -47,9 +49,11 @@ export async function loadComparison(id: string, barcode: string | undefined, si
   const seen = new Set<string>()
   const alternatives = rows.filter((row) => {
     if (row.barcode === barcode || seen.has(row.barcode)) return false
-    if (origin && barcode && origin.source_product_id != null && row.source_product_id === origin.source_product_id) return false
     seen.add(row.barcode)
     return true
   }).map(packageItem)
+  const items = [current, ...alternatives]
+  const facts = await loadPackageNutrition(items.flatMap((item) => item.barcode ? [{ name: item.name, barcode: item.barcode }] : []), signal)
+  for (const item of items) if (item.barcode) item.nutrition = facts.get(item.barcode)
   return { current, alternatives, query }
 }
