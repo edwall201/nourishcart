@@ -68,14 +68,11 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
 
   return <Screen>
     <Text style={styles.title}>Compare alternatives</Text>
-    <Text style={styles.body}>Compare nutrition across brands. Values are per labeled serving.</Text>
     {loading && <View style={styles.status} accessibilityLiveRegion="polite"><ActivityIndicator color={colors.brand} /><Text style={styles.body}>Finding related products…</Text></View>}
     {error && <View style={styles.status}><Text accessibilityRole="alert" style={styles.body}>{error}</Text><Button large title="Try again" onPress={() => { setLoading(true); setError(null); setAttempt((value) => value + 1) }} /></View>}
     {result && <>
       <Text style={styles.name}>Compare brands: {result.current.name}</Text>
-      <Text style={styles.body}>Check serving sizes and preparation when comparing brands.</Text>
       <Text style={styles.name}>{compared.length} products · one comparison</Text>
-      <Text style={styles.body}>Swipe sideways to see every product. Field names stay visible.</Text>
       {!result.alternatives.length && <Text style={styles.body}>No other packages found for this keyword.</Text>}
       <View style={styles.table}>
         <View style={styles.labels}>
@@ -97,7 +94,6 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
           </View>)}
         </ScrollView>
       </View>
-      <Text style={styles.body}>Nutrition is per labeled serving; serving sizes may differ. Unknown nutrition values are not zero.</Text>
     </>}
     {addedName && <Text accessibilityLiveRegion="polite" style={styles.body}>{addedName} added to your cart.</Text>}
     <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.replace('/cart')} />
