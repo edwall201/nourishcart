@@ -30,6 +30,14 @@
       "expo-status-bar",
       "expo-font",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow NourishCart to access a selected photo of a product barcode.",
+          "cameraPermission": "Allow NourishCart to use your camera to scan product barcodes.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-location",
         {
           "locationWhenInUsePermission": "Allow NourishCart to use your location to find your delivery address.",

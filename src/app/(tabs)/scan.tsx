@@ -1,4 +1,5 @@
 import { CameraView, useCameraPermissions, type BarcodeScanningResult, type BarcodeType } from 'expo-camera'
+import { launchImageLibraryAsync } from 'expo-image-picker'
 import { router, useFocusEffect, useIsFocused } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, AppState, Linking, Platform, StyleSheet, Text, View } from 'react-native'
@@ -21,6 +22,8 @@ export default function Scan() {
   const [error, setError] = useState<string | null>(null)
   const [cameraError, setCameraError] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [photoPickerOpen, setPhotoPickerOpen] = useState(false)
+  const pickingPhoto = useRef(false)
   const scanned = useRef(false)
 
   useFocusEffect(useCallback(() => {
@@ -68,8 +71,43 @@ export default function Scan() {
     }
   }
 
+  async function chooseBarcodePhoto() {
+    if (pickingPhoto.current || scanned.current || !focused) return
+    // Pause live scanning before opening the picker so a camera callback cannot
+    // navigate away while the user is choosing a photo.
+    pickingPhoto.current = true
+    setPhotoPickerOpen(true)
+    setTorch(false)
+    setReady(false)
+    setError(null)
+    try {
+      // The system photo picker grants access to the selected image; it does
+      // not need camera permission or access to the entire photo library.
+      const result = await launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        allowsEditing: false,
+        allowsMultipleSelection: false,
+        quality: 1,
+      })
+      if (result.canceled || scanned.current) return
+      const photoUri = result.assets[0]?.uri
+      if (!photoUri) {
+        setError('That photo could not be opened. Please choose another photo.')
+        return
+      }
+      scanned.current = true
+      setCompleted(true)
+      router.push({ pathname: '/lookup/review', params: { photoUri } })
+    } catch {
+      if (!scanned.current) setError('Unable to open your photos. Please try again or enter the barcode manually.')
+    } finally {
+      pickingPhoto.current = false
+      setPhotoPickerOpen(false)
+    }
+  }
+
   function handleBarcode({ data }: BarcodeScanningResult) {
-    if (scanned.current || !focused || !ready || appState !== 'active') return
+    if (scanned.current || pickingPhoto.current || !focused || !ready || appState !== 'active') return
     const barcode = normalizeBarcode(data)
     if (!barcode) {
       setError('That barcode could not be read as a product code. Try again or enter the number manually.')
@@ -82,7 +120,7 @@ export default function Scan() {
     router.push({ pathname: '/lookup/result', params: { barcode } })
   }
 
-  const cameraMounted = Platform.OS !== 'web' && focused && appState !== 'background' && permission?.granted && !completed && !cameraError
+  const cameraMounted = Platform.OS !== 'web' && focused && appState !== 'background' && permission?.granted && !completed && !cameraError && !photoPickerOpen
 
   useEffect(() => {
     if (!cameraMounted || appState !== 'active' || ready) return
@@ -159,7 +197,8 @@ export default function Scan() {
         </>
       )}
       {error && <Text accessibilityRole="alert" style={styles.body}>{error}</Text>}
-      <Button title="Enter barcode manually" variant="secondary" onPress={() => router.push('/lookup/manual')} />
+      {Platform.OS !== 'web' && <Button title={photoPickerOpen ? 'Opening photos…' : 'Choose barcode photo'} variant="secondary" onPress={chooseBarcodePhoto} disabled={photoPickerOpen || busy || completed} />}
+      <Button title="Enter barcode manually" variant="secondary" disabled={photoPickerOpen} onPress={() => router.push('/lookup/manual')} />
     </Screen>
   )
 }
