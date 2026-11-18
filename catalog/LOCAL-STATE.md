@@ -1,19 +1,17 @@
 # Client-only Storage
 
-The app has no backend. Nutrition comes from the bundled Spoonacular snapshot;
-remote image downloads do not fetch ingredient API data. AsyncStorage saves only
-user state, not the API key or a second copy of the catalog.
+Product and package nutrition are loaded from Supabase. AsyncStorage saves
+cart, orders and applied filters; dietary preferences are session-only.
 
 Versioned device-local keys:
 
 | Key | Contents |
 | --- | --- |
-| `@nourishcart/profile/v1` | Dietary preferences, watched nutrients, daily targets |
 | `@nourishcart/filters/v1` | Applied shopping filters and sorting |
 | `@nourishcart/cart/v1` | Cart product snapshots and quantities |
 | `@nourishcart/orders/v1` | Simulated orders, including addresses and timestamps |
 
-Providers wait for stored state before mounting consumers. Writes are serialized
+Persistent providers wait for stored state before mounting consumers. Writes are serialized
 per provider. Invalid JSON or invalid records reset that state area to defaults.
 A read failure permits an in-memory session without overwriting unread storage;
 a write failure logs a generic warning and later changes can try saving again.
@@ -31,13 +29,15 @@ QR code in Expo Go, then:
 1. Change and save dietary preferences.
 2. Apply filters and a sort order.
 3. Add two food units to the cart.
-4. Reload the app and confirm all three areas are restored.
+4. Reload the app: dietary preferences and targets reset to defaults (No preference);
+   filters and cart are restored.
 5. Place a demo order, wait briefly, reload, and confirm the cart remains empty,
    the order is visible, and the next order receives a different number.
 6. Confirm Reset followed by Apply remains reset after reload.
 
 Shop's query text and category selection are session-only. Filter state is
-independent from saved dietary preferences. Order tracking remains simulated and
+independent from session dietary preferences. Legacy `@nourishcart/profile/v1`
+data is no longer read or written. Order tracking remains simulated and
 uses elapsed time since the original placement timestamp.
 
 Offline validation: `npm run state:test`, `npm run typecheck`, `npm run lint`.

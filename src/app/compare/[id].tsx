@@ -71,8 +71,7 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
     {loading && <View style={styles.status} accessibilityLiveRegion="polite"><ActivityIndicator color={colors.brand} /><Text style={styles.body}>Finding related products…</Text></View>}
     {error && <View style={styles.status}><Text accessibilityRole="alert" style={styles.body}>{error}</Text><Button large title="Try again" onPress={() => { setLoading(true); setError(null); setAttempt((value) => value + 1) }} /></View>}
     {result && <>
-      <Text style={styles.name}>Compare brands: {result.current.name}</Text>
-      <Text style={styles.name}>{compared.length} products · one comparison</Text>
+      <Text style={styles.summary}>Compare brands: {result.current.name}{'\n'}{compared.length} products · one comparison</Text>
       {!result.alternatives.length && <Text style={styles.body}>No other packages found for this keyword.</Text>}
       <View style={styles.table}>
         <View style={styles.labels}>
@@ -97,13 +96,14 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
     </>}
     {addedName && <Text accessibilityLiveRegion="polite" style={styles.body}>{addedName} added to your cart.</Text>}
     <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.replace('/cart')} />
-    <Button large title="Close comparison" onPress={close} />
+    <Button title="Close comparison" onPress={close} />
   </Screen>
 }
 
 const styles = StyleSheet.create({
   title: { fontFamily: fonts.bold, fontSize: 28, color: colors.brandDark },
   body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.muted },
+  summary: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.brandDark },
   name: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 24, color: colors.brandDark },
   status: { paddingVertical: 24, gap: 16 },
   table: { flexDirection: 'row', width: '100%', minWidth: 0, borderWidth: 1, borderColor: colors.border, borderRadius: 16, overflow: 'hidden', backgroundColor: colors.surface },

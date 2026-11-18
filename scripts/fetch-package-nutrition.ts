@@ -12,12 +12,17 @@ async function main() {
   const cachePath = 'catalog/package-nutrition.json'
   let cache: Record<string, unknown> = {}
   try { cache = JSON.parse(await readFile(cachePath, 'utf8')) } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error }
+  const limitFlag = process.argv.find((arg) => arg.startsWith('--limit='))
+  const limit = limitFlag ? Number(limitFlag.slice('--limit='.length)) : 50
+  if (!Number.isInteger(limit) || limit < 0 || limit > 50) throw new Error('--limit must be an integer from 0 to 50')
+  let requested = 0
   const output: Record<string, unknown>[] = []
   let failure: string | undefined
   for (const item of packages) {
     try {
       if (!cache[item.upc]) {
-        if (process.argv.includes('--cached-only')) continue
+        if (process.argv.includes('--cached-only') || requested >= limit) continue
+        requested++
         const response = await fetch(`https://api.spoonacular.com/food/products/${item.product_id}`, {
           headers: { 'x-api-key': key }, signal: AbortSignal.timeout(20000),
         })
@@ -39,6 +44,7 @@ async function main() {
   const fields = ['product_name', 'barcode', 'serving_size', 'nutrients', 'source', 'source_url']
   const quote = (value: unknown) => '"' + String(value ?? '').replaceAll('"', '""') + '"'
   await writeFile('catalog/package-nutrition.csv', [fields, ...output.map(row => fields.map(field => row[field]))].map(row => row.map(quote).join(',')).join('\n') + '\n')
+  console.log(`Requested ${requested} new packages (limit ${limit}).`)
   console.log(`Exported ${output.length} verified package records to catalog/package-nutrition.csv`)
   if (failure) throw new Error(failure)
 

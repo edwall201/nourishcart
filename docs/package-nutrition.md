@@ -14,6 +14,8 @@ Current import: 147 distinct complete names, 150 catalog packages, and 50 packag
 
 ## Refresh nutrition
 
-Run `node --import tsx scripts/fetch-package-nutrition.ts` with the existing server-side `SPOONACULAR_API_KEY` in `.env`. The script validates the provider barcode, normalizes nutrient units, caches responses, and exports `catalog/package-nutrition.csv`. It never writes to Supabase directly. `--cached-only` regenerates the export without network requests.
+Run `node --import tsx scripts/fetch-package-nutrition.ts --limit=50` with the existing server-side `SPOONACULAR_API_KEY` in `.env`. The script validates the provider barcode, normalizes nutrient units, caches responses, and exports `catalog/package-nutrition.csv`. It never writes to Supabase directly. `--cached-only` regenerates the export without network requests.
 
 Insert any new complete names into `product_nutrition` first. Import the CSV into the child table, matching existing rows on barcode when updating. Do not re-import existing barcodes as new rows. Keep provider keys out of app code and committed data.
+
+Daily scheduled runs are capped at 50 new provider requests, skip existing cache entries, and preserve progress on quota errors. The schedule runs at 20:10 America/New_York, after the midnight UTC quota reset in both standard and daylight saving time.
