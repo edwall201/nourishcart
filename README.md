@@ -61,12 +61,12 @@ Keep non-screen code (components, hooks, utils) outside `src/app/`.
 
 ## Ownership
 
-| Member | Screens | Supporting functionality |
-|---|---|---|
-| Keying | Shop, search, filter modal | Product search, filtering, sorting |
-| Christine | Onboarding, dietary profile, product details, compare | Saved preferences, match explanations, alternatives |
-| Ryan | Scanner, photo selection, lookup results | Camera scanning, image decoding, manual barcode entry |
-| Edward (`yh475`) | Cart, checkout, order confirmation, orders | Geoapify, location, simulated orders |
+| Member             | Screens                                               | Supporting functionality                              |
+| ------------------ | ----------------------------------------------------- | ----------------------------------------------------- |
+| Keying             | Shop, search, filter modal                            | Product search, filtering, sorting                    |
+| Christine          | Onboarding, dietary profile, product details, compare | Saved preferences, match explanations, alternatives   |
+| Ryan               | Scanner, photo selection, lookup results              | Camera scanning, image decoding, manual barcode entry |
+| Edward (`yh475`) | Cart, checkout, order confirmation, orders            | Geoapify, location, simulated orders                  |
 
 Some routes still render a `Placeholder` showing their Figma frame and owner. Welcome, dietary onboarding, product details, and profile/preferences now have frontend UI.
 
@@ -75,6 +75,47 @@ Some routes still render a `Placeholder` showing their Figma frame and owner. We
 Run `npm run web` or `npm start`. Follow Welcome → Build my dietary profile → Save & start shopping → choose a product. Use the Profile tab to review preferences, then Edit dietary preferences to change them. Saved settings update product nutrient highlights and dietary explanations within the current app session. Nutrition preference shortcuts only select displayed nutrients; they never assign amounts. Optional daily goals/upper limits are manually entered and start blank. Daily targets initially show Calories and Protein (plus existing saved targets); use + Add daily target to choose any additional nutrient from a dropdown. Targets are independent of nutrient highlights; Remove clears an amount and hides its field. Target selection never changes nutrient highlights. Preferences can always be customized with extra nutrient highlights. Only positive, finite targets can be saved. Changing highlights preserves previously entered daily targets.
 
 This is a frontend prototype using the existing sample catalog. Preferences are held in memory and reset when the app restarts; no backend or device persistence is connected. Product details supports tofu and seitan, marks missing information as Unknown, and uses the existing in-memory cart. Planned portions (0.5–10 servings) scale nutrient values and, when a personal target exists, show a contribution progress bar. Planned portions do not change cart quantities or record food intake. The bottom Compare alternatives button opens a modal with sample-catalog price and per-serving nutrient comparisons. Close it to return to the original product. Editing nutrients from a product returns to that product after saving; editing from Profile still returns to Profile. Swipe right on a product to return directly to Shop. Downstream cart/checkout routes remain at their existing implementation stage.
+
+## Filters and sorting (Keying)
+
+The Shop screen supports filtering and sorting products through a modal opened from the **Filters** button. Filters stay applied while you move between screens but reset when the app restarts.
+
+Shop filters are separate from the dietary preferences saved in Profile: choosing Vegan in Profile does not filter the Shop automatically, and changing Shop filters does not update the Profile.
+
+**Category**: At the top, slide to browse by product type: **All foods** (default), **Fruits**, **Meat & Poultry**, **Vegetables**, and **Seafood**. Category is session-only and resets when the app restarts. Products are tagged with their category in the Supabase `products` table.
+
+**Filters**: Tap the **Filters** button to refine the product list. All filter settings persist within the current app session and are managed independently from dietary preferences saved in the Profile.
+
+Dietary preference: Choose **Any diet** (default), **Vegan**, or **Vegetarian**.
+
+- Vegan shows only products tagged `vegan`
+- Vegetarian shows products tagged`vegetarian` (which includes vegan items)
+- Tags come from the `diet` column in the Supabase `products` table
+- Products with missing diet tags won't appear under that filter
+- Tags can be fixed in the Supabase Table Editor without code changes
+
+Nutrition per serving: Minimum protein (g) and maximum carbs (g) filter products by their per-serving nutrition values from the Supabase `products` table. These limits apply to individual products and are independent of daily targets in Profile. Leave a field empty for no limit. Negative or non-numeric entries show an inline error and block **Apply filters**.
+
+Ingredients to avoid: A comma-separated list. Entries are trimmed, matched case-insensitively, and deduplicated. A product is hidden if any of its ingredients contains an avoided term. Because the current catalog contains single-ingredient foods, each product's ingredient list is just its own name (e.g., avoiding "chicken" hides chicken breast, chicken wings, whole chicken, and ground chicken).
+
+Sort by: Choose from **Recommended** (default), **Price: low to high**, **Price: high to low**, or **Name: A to Z**. Sorting is applied after filtering. Recommended order reflects the original catalog order. Sort order persists until reset or changed.
+
+Tap **Apply filters** to see results, or **Reset** to clear all filters to defaults without applying. Closing the modal without tapping Apply preserves the previous filter state.
+
+### Testing and verification
+
+Manual workflow on a device or simulator:
+
+1. Open Shop and tap **Filters**.
+2. Select a dietary preference and confirm the product list updates.
+3. Enter a minimum protein value (e.g., 10 g) and apply; verify only high-protein products display.
+4. Add an ingredient to avoid (e.g., "chicken") and confirm matching products are hidden.
+5. Apply a price sort (high to low) and confirm order changes.
+6. Close the filter modal; reopen Filters and confirm all previous values persist.
+7. Tap **Reset** without applying; reopen Filters and confirm defaults are shown.
+8. Apply new filters; confirm the product list updates and product cards remain scrollable.
+
+Run `npm run lint`, `npm run typecheck`, and `npm run state:test` for linting, type safety, and filter state serialization checks.
 
 ## Delivery address and location (Edward — `yh475`)
 
