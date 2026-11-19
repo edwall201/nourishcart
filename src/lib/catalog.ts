@@ -1,6 +1,6 @@
 import { loadPackageNutrition } from './packageNutrition'
 import importedCatalog from '../../catalog/imported-products.json'
-import type { Product } from '../types'
+import type { Product, DietaryPreference } from '../types'
 import { readRows } from './catalogRest'
 import type { BarcodeProduct } from './productComparison'
 
@@ -54,7 +54,7 @@ export async function loadProduct(id: string, barcode: string | undefined, signa
   const packageNutrition = packageData?.nutrition ?? { servingSize: 'Unknown', proteinG: null, carbsG: null, sugarsG: null }
   // A package is distinct from its related ingredient, with its own unknown facts.
   return { ...product, id: `barcode-${barcode}`, name: packages[0].package_name, upc: barcode,
-    catalogId: packages[0].product_id, price: packagePrice ?? 0, priceAvailable: packagePrice !== null && packagePrice > 0, diet: rows[0].diet ?? [], imageUrl: undefined,
+    catalogId: packages[0].product_id, price: packagePrice ?? 0, priceAvailable: packagePrice !== null && packagePrice > 0, diet: (rows[0].diet ?? []) as DietaryPreference[], imageUrl: undefined,
     nutrition: packageNutrition,
     ingredients: null, allergenNote: 'Package details are unverified. Check the package label.',
     source: undefined, priceSource: undefined }
