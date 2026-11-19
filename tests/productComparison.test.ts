@@ -88,6 +88,6 @@ test('same named packages keep distinct nutrition and quoted names remain intact
   const facts = await loadPackageNutrition([
     { name, barcode: original.barcode }, { name, barcode: alternative.barcode },
   ], new AbortController().signal)
-  assert.equal(facts.get(original.barcode)?.proteinG, 2)
-  assert.equal(facts.get(alternative.barcode)?.proteinG, 4)
+  assert.equal(facts.get(original.barcode)?.nutrition.proteinG, 2)
+  assert.equal(facts.get(alternative.barcode)?.nutrition.proteinG, 4)
 })

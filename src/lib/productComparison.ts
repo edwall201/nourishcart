@@ -54,6 +54,6 @@ export async function loadComparison(id: string, barcode: string | undefined, si
   }).map(packageItem)
   const items = [current, ...alternatives]
   const facts = await loadPackageNutrition(items.flatMap((item) => item.barcode ? [{ name: item.name, barcode: item.barcode }] : []), signal)
-  for (const item of items) if (item.barcode) item.nutrition = facts.get(item.barcode)
+  for (const item of items) if (item.barcode) item.nutrition = facts.get(item.barcode)?.nutrition
   return { current, alternatives, query }
 }

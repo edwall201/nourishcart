@@ -86,9 +86,11 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
 
           <View style={styles.row}>
             <Text style={styles.price}>{product.priceAvailable === false ? 'Price unknown' : `$${product.price.toFixed(2)}`}</Text>
-            <View style={[styles.dietChip, product.diet.includes('vegan') ? styles.veganChip : product.diet.includes('vegetarian') ? styles.vegChip : styles.unknownChip]}>
-              <Text style={styles.dietChipText}>{dietLabel}</Text>
-            </View>
+            {(product.diet.includes('vegan') || product.diet.includes('vegetarian')) && (
+              <View style={[styles.dietChip, product.diet.includes('vegan') ? styles.veganChip : styles.vegChip]}>
+                <Text style={styles.dietChipText}>{dietLabel}</Text>
+              </View>
+            )}
           </View>
 
           {hasCriteria && (
