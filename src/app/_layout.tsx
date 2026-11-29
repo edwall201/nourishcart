@@ -11,31 +11,41 @@ import { CartProvider } from '../state/cart'
 import { OrdersProvider } from '../state/orders'
 import { colors } from '../theme'
 import { ProfileProvider } from '../state/profile'
+import { RotationProvider } from '../state/rotation'
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold })
   if (!fontsLoaded) return null
 
   return (
+    <RotationProvider>
     <ProfileProvider>
       <CartProvider>
         <OrdersProvider>
           <StatusBar style="dark" />
           {/* Figma uses in-content titles and "‹ Back" links, so native headers are hidden. */}
+          <AppNavigator />
+        </OrdersProvider>
+      </CartProvider>
+    </ProfileProvider>
+    </RotationProvider>
+  )
+}
+
+function AppNavigator() {
+  return (
           <Stack
             screenOptions={{
               headerShown: false,
+              orientation: 'portrait',
               contentStyle: { backgroundColor: colors.background },
             }}
           >
             <Stack.Screen name="cart" options={{ gestureEnabled: false }} />
             <Stack.Screen name="product/[id]" options={{ gestureEnabled: false }} />
-            <Stack.Screen name="compare/[id]" options={{ presentation: 'modal', gestureEnabled: true }} />
+            <Stack.Screen name="compare/[id]" options={{ presentation: 'modal', gestureEnabled: true, orientation: 'default' }} />
             <Stack.Screen name="filters" options={{ presentation: 'modal' }} />
             <Stack.Screen name="order-confirmation" options={{ gestureEnabled: false }} />
           </Stack>
-        </OrdersProvider>
-      </CartProvider>
-    </ProfileProvider>
   )
 }
