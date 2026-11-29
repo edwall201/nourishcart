@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { colors, fonts } from '../theme'
 
-type Props = { value: number; onChange: (value: number) => void; productName: string; compact?: boolean }
+type Props = { value: number; onChange: (value: number) => void; productName: string; compact?: boolean; fullWidth?: boolean }
 
-export default function QuantitySelector({ value, onChange, productName, compact = false }: Props) {
-  return <View style={[styles.row, compact && styles.compactRow]}>
+export default function QuantitySelector({ value, onChange, productName, compact = false, fullWidth = false }: Props) {
+  return <View style={[styles.row, compact && styles.compactRow, fullWidth && styles.fullWidthRow]}>
     <Pressable accessibilityRole="button" accessibilityLabel={`Buy fewer ${productName}`} disabled={value <= 1}
       onPress={() => onChange(value - 1)} hitSlop={compact ? 6 : 0}
       style={[styles.button, compact && styles.compactButton, value <= 1 && styles.disabled]}>
@@ -24,6 +24,7 @@ const styles = StyleSheet.create({
   button: { width: 52, height: 52, borderRadius: 10, backgroundColor: colors.brandTint, alignItems: 'center', justifyContent: 'center' },
   compactButton: { width: 24, height: 28, borderRadius: 6 },
   compactRow: { gap: 2 },
+  fullWidthRow: { width: '100%', justifyContent: 'space-between' },
   compactValue: { minWidth: 18, fontSize: 12 },
   symbol: { fontFamily: fonts.semibold, fontSize: 24, color: colors.brandDark },
   value: { minWidth: 22, textAlign: 'center', fontFamily: fonts.semibold, fontSize: 18, color: colors.brandDark },

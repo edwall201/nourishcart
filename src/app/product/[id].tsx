@@ -45,7 +45,7 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
 
   if (loading || error) return <View style={[styles.container, { paddingTop: insets.top }]}>
     <View style={styles.scrollContent}>
-      <Pressable accessibilityRole="button" onPress={returnToShop} style={styles.backBtn}><Text style={styles.backLink}>‹ Shop</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={returnToShop} hitSlop={8} style={styles.backBtn}><Text style={styles.backLink}>‹ Shop</Text></Pressable>
       {loading ? <ActivityIndicator accessibilityLabel="Loading product" color={colors.brand} /> : <>
         <Text style={styles.bodyText}>{error}</Text>
         <Button title="Try again" onPress={() => { setError(null); setLoading(true); setAttempt((value) => value + 1) }} />
@@ -56,7 +56,7 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
   if (!product) return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.scrollContent}>
-        <Pressable accessibilityRole="button" onPress={returnToShop} hitSlop={12} style={styles.backBtn}>
+        <Pressable accessibilityRole="button" onPress={returnToShop} hitSlop={8} style={styles.backBtn}>
           <Text style={styles.backLink}>‹ Shop</Text>
         </Pressable>
         <Text style={styles.title}>Product not found</Text>
@@ -79,7 +79,7 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
       <View style={[styles.container, { paddingTop: insets.top }]}>
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
 
-          <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={12} style={styles.backBtn}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={8} style={styles.backBtn}>
             <Text style={styles.backLink}>‹ Shop</Text>
           </Pressable>
 
@@ -117,7 +117,7 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
             onEdit={() => router.push({ pathname: '/onboarding', params: { edit: 'true', returnProductId: product.id } })}
           />
 
-          <Button large title="Compare alternatives" variant="secondary" onPress={() => router.push({ pathname: '/compare/[id]', params: { id: product.catalogId ?? product.id, ...(barcode ? { barcode } : {}) } })} />
+          <Button large title="Compare alternatives" variant="secondary" onPress={() => router.push({ pathname: '/compare/[id]', params: { id: product.catalogId ?? product.id, ...(product.upc ? { barcode: product.upc } : {}) } })} />
 
           <Pressable
             accessibilityRole="button"
@@ -208,8 +208,8 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { padding: spacing.xl, gap: spacing.md, paddingBottom: 20 },
-  backBtn: { alignSelf: 'flex-start', minHeight: 52, minWidth: 88, paddingHorizontal: 12, justifyContent: 'center', borderRadius: 12, backgroundColor: colors.brandTint },
-  backLink: { color: colors.brand, fontFamily: fonts.bold, fontSize: 16 },
+  backBtn: { alignSelf: 'flex-start', minHeight: 36, paddingHorizontal: 10, paddingVertical: 6, justifyContent: 'center', borderRadius: 8, backgroundColor: colors.brandTint },
+  backLink: { color: colors.brand, fontFamily: fonts.bold, fontSize: 14, lineHeight: 20 },
   art: { height: 170, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.bold, fontSize: 24, color: colors.brandDark },
   subtitle: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, marginTop: -4 },

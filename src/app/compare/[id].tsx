@@ -23,7 +23,7 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
   const [, rotationError] = useScreenOrientation(rotationAllowed)
   const { width } = useWindowDimensions()
   const insets = useSafeAreaInsets()
-  const columnWidth = Math.max(140, (Math.min(1000, width - insets.left - insets.right - 64) - 48 - 2 - 32 - 32 - 100) / 2)
+  const columnWidth = Math.max(140, Math.min(240, (Math.min(1000, width - insets.left - insets.right - 64) - 48 - 2 - 20 - 24 - 84) / 2))
   const [result, setResult] = useState<Awaited<ReturnType<typeof loadComparison>> | null>(null)
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -52,7 +52,7 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
   const compared = result && alternative ? [result.current, alternative] : []
 
   function addProduct(item: ComparisonItem) {
-    if (!item.product) return
+    if (!item.product || item.product.priceAvailable === false) return
     const quantity = quantities[item.key] ?? 1
     addToCart(item.product, quantity)
     setAddedName(`${quantity} × ${item.name}`)
@@ -89,16 +89,24 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
             <View style={[styles.row, styles.header]}>
               <Text style={styles.label}>Product</Text>
               {compared.map((item) => <View key={item.key} style={[styles.column, { width: columnWidth }]}>
-                <Text style={styles.name}>{item.name}</Text>
-                {item.barcode && <Button title="View product" variant="secondary" onPress={() => router.push({ pathname: '/product/[id]', params: { id: item.productId!, barcode: item.barcode! } })} />}
-                {item.product && <>
-                  <QuantitySelector value={quantities[item.key] ?? 1} productName={item.name}
-                    onChange={(value) => setQuantities((current) => ({ ...current, [item.key]: value }))} />
-                  <Button title="Add to cart" onPress={() => addProduct(item)} />
-                </>}
+                <Text style={styles.productName}>{item.name}</Text>
               </View>)}
             </View>
-            <View style={styles.row}><Text style={styles.label}>Price / item</Text>{compared.map((item) => <Text key={item.key} style={[styles.value, { width: columnWidth }]}>{item.product ? `$${item.product.price.toFixed(2)}` : 'Unknown'}</Text>)}</View>
+            <View style={[styles.row, styles.purchaseRow]}>
+              <Text style={styles.label}>Quantity</Text>
+              {compared.map((item) => <View key={item.key} style={[styles.column, { width: columnWidth }]}>
+                {item.product && <QuantitySelector compact fullWidth value={quantities[item.key] ?? 1} productName={item.name}
+                  onChange={(value) => setQuantities((current) => ({ ...current, [item.key]: value }))} />}
+              </View>)}
+            </View>
+            <View style={[styles.row, styles.purchaseRow]}>
+              <View style={{ width: 84 }} />
+              {compared.map((item) => <View key={item.key} style={[styles.column, { width: columnWidth }]}>
+                {item.product && <Button compact title="Add to cart" disabled={item.product.priceAvailable === false} onPress={() => addProduct(item)} />}
+                {item.barcode && <Button compact title="View product" variant="secondary" onPress={() => router.push({ pathname: '/product/[id]', params: { id: item.productId!, barcode: item.barcode! } })} />}
+              </View>)}
+            </View>
+            <View style={styles.row}><Text style={styles.label}>Price / item</Text>{compared.map((item) => <Text key={item.key} style={[styles.value, { width: columnWidth }]}>{item.product && item.product.priceAvailable !== false ? `$${item.product.price.toFixed(2)}` : 'Unknown'}</Text>)}</View>
             <View style={styles.row}><Text style={styles.label}>Serving size</Text>{compared.map((item) => <Text key={item.key} style={[styles.value, { width: columnWidth }]}>{item.product?.nutrition.servingSize ?? 'Unknown'}</Text>)}</View>
             {visibleNutrients.map((nutrient) => <View key={nutrient.id} style={styles.row}>
               <Text style={styles.label}>{nutrient.label}</Text>
@@ -120,15 +128,17 @@ const styles = StyleSheet.create({
   toolbar: { width: '100%', maxWidth: 1000, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
   title: { flex: 1, fontFamily: fonts.bold, fontSize: 22, color: colors.brandDark },
   body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.brandDark },
+  productName: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20, color: colors.brandDark },
   name: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 24, color: colors.brandDark },
   status: { paddingVertical: 24, gap: 16 },
   choices: { gap: 12, paddingBottom: 12 },
   choice: { width: 260, minHeight: 52, padding: 16, gap: 8, borderWidth: 2, borderColor: colors.border, borderRadius: 16, backgroundColor: colors.surface },
   selected: { borderColor: colors.brand, backgroundColor: colors.brandTint },
   table: { borderWidth: 1, borderColor: colors.border, borderRadius: 16, overflow: 'hidden', backgroundColor: colors.surface },
-  row: { flexDirection: 'row', alignItems: 'center', padding: 16, gap: 16, borderBottomWidth: 1, borderBottomColor: colors.border },
+  row: { flexDirection: 'row', alignItems: 'center', padding: 10, gap: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
+  purchaseRow: { backgroundColor: colors.brandTint },
   header: { alignItems: 'flex-start', backgroundColor: colors.brandTint },
-  column: { width: 220, gap: 12 },
-  label: { width: 100, fontFamily: fonts.medium, fontSize: 16, lineHeight: 24, color: colors.brandDark },
+  column: { width: 220, gap: 6 },
+  label: { width: 84, fontFamily: fonts.medium, fontSize: 16, lineHeight: 24, color: colors.brandDark },
   value: { width: 220, fontFamily: fonts.semibold, fontSize: 16, lineHeight: 24, color: colors.brandDark },
 })
