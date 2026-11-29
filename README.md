@@ -180,6 +180,24 @@ API references: [Expo Location](https://docs.expo.dev/versions/v58.0.0/sdk/locat
 [Geoapify autocomplete](https://apidocs.geoapify.com/docs/geocoding/address-autocomplete/),
 [reverse geocoding](https://apidocs.geoapify.com/docs/geocoding/reverse-geocoding/).
 
+## Barcode scanning, photo decoding, and lookup (Ryan — `yh478`)
+
+Built the **Scan** tab and barcode lookup flow. Shoppers can scan a
+product with their camera, choose a photo and confirm the barcode decoded on
+their device, or enter the number manually. I added check digit validation,
+a flashlight for low light, and retry options for camera or lookup errors.
+
+Connected all three methods to Supabase and built tools to collect, validate,
+and sync barcode mappings. I narrowed the list to
+[150 barcode candidates](catalog/barcode-candidates-filtered.csv), five for each
+of 30 catalog ingredients. The results show the package name and a related
+catalog food. The nutrition, dietary tags, and demo prices describe that
+generic food.
+
+Added automated tests for barcode validation, database lookup and sync,
+and photo decoding, including rotated images and photos with multiple codes.
+Run `npm run barcodes:test` to check them.
+
 ## Android verification
 
 Tested on 2026-11-10 using the Pixel 10 emulator, Android 17 (API 37.2),
@@ -239,3 +257,5 @@ There is no automatic disease-based prescription or live API connection in this
 frontend prototype. New sample-catalog fields without verified values show Unknown.
 
 Team handoff and page impact notes: [Christine frontend handoff](docs/christine-frontend-handoff.md).
+
+
