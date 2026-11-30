@@ -1,10 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Product } from '../types'
-import { toProduct } from '../lib/catalog'
+import { normalizeProduct } from '../lib/catalog'
 import { supabase } from '../lib/supabase'
 
 // Supabase holds the app-owned fields (name, category, price, diet, image).
-// Nutrition still comes from the reviewed import file, same as the old src/data/products.ts.
+// Nutrition, package identity, and shared category/image are read from products.
 
 type ProductsState = {
   products: Product[]
@@ -24,14 +24,14 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
   const load = useCallback(() => {
     return Promise.resolve(supabase
       .from('products')
-      .select('id, name, category, price, image_url, diet')
+      .select('*')
       .neq('category', 'Uncategorized') // unreviewed foods stay hidden until they get a category
       .order('name'))
       .then(({ data, error: queryError }) => {
         if (queryError) {
           setError(queryError.message)
         } else {
-          setProducts((data ?? []).map(toProduct).filter((p): p is Product => p !== null))
+          setProducts((data ?? []).map(normalizeProduct))
         }
       })
       .catch(() => {

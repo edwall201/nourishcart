@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Button from '../../components/Button'
-import { BackLinkLabel } from '../../components/BackLink'
 import NutritionOverview from '../../components/NutritionOverview'
 import PackageArt, { packageLook } from '../../components/PackageArt'
 import QuantitySelector from '../../components/QuantitySelector'
@@ -42,17 +41,20 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
   const [ingredientsOpen, setIngredientsOpen] = useState(false)
   const insets = useSafeAreaInsets()
 
-  if (loading) return <View style={styles.status}><ActivityIndicator color={colors.brand} /></View>
-  if (error) return <View style={styles.status}>
-    <Text style={styles.subtitle}>Unable to load products: {error}</Text>
-    <Button title="Try again" onPress={() => { setError(null); setLoading(true); setAttempt((value) => value + 1) }} />
-    <Button title="Back to shop" variant="secondary" onPress={returnToShop} />
+  if (loading || error) return <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={styles.scrollContent}>
+      <Pressable accessibilityRole="button" onPress={returnToShop} hitSlop={8} style={styles.backBtn}><Text style={styles.backLink}>‹ Shop</Text></Pressable>
+      {loading ? <ActivityIndicator accessibilityLabel="Loading product" color={colors.brand} /> : <>
+        <Text style={styles.bodyText}>{error}</Text>
+        <Button title="Try again" onPress={() => { setError(null); setLoading(true); setAttempt((value) => value + 1) }} />
+      </>}
+    </View>
   </View>
   if (!product) return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.scrollContent}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={12} style={styles.backBtn}>
-          <BackLinkLabel label="Shop" />
+        <Pressable accessibilityRole="button" onPress={returnToShop} hitSlop={8} style={styles.backBtn}>
+          <Text style={styles.backLink}>‹ Shop</Text>
         </Pressable>
         <Text style={styles.title}>Product not found</Text>
         <Text style={styles.subtitle}>This product was not found in the catalog.</Text>
@@ -73,8 +75,8 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
       <View style={[styles.container, { paddingTop: insets.top }]}>
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
 
-          <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={12} style={styles.backBtn}>
-            <BackLinkLabel label="Shop" />
+          <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={8} style={styles.backBtn}>
+            <Text style={styles.backLink}>‹ Shop</Text>
           </Pressable>
 
           <View style={[styles.art, { backgroundColor: look.background }]}>
@@ -108,7 +110,7 @@ function ProductContent({ id, barcode }: { id: string; barcode?: string }) {
             onEdit={() => router.push({ pathname: '/onboarding', params: { edit: 'true', returnProductId: product.id } })}
           />
 
-          <Button title="Compare alternatives" variant="secondary" onPress={() => router.push({ pathname: '/compare/[id]', params: { id: product.catalogId ?? product.id, ...(barcode ? { barcode } : {}) } })} />
+          <Button large title="Compare alternatives" variant="secondary" onPress={() => router.push({ pathname: '/compare/[id]', params: { id: product.catalogId ?? product.id, ...(product.upc ? { barcode: product.upc } : {}) } })} />
 
           <Pressable
             accessibilityRole="button"
@@ -167,7 +169,8 @@ const styles = StyleSheet.create({
   status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { padding: spacing.xl, gap: spacing.md, paddingBottom: 20 },
-  backBtn: { alignSelf: 'flex-start', minHeight: 52, justifyContent: 'center', paddingVertical: 4 },
+  backBtn: { alignSelf: 'flex-start', minHeight: 36, paddingHorizontal: 10, paddingVertical: 6, justifyContent: 'center', borderRadius: 8, backgroundColor: colors.brandTint },
+  backLink: { color: colors.brand, fontFamily: fonts.bold, fontSize: 14, lineHeight: 20 },
   art: { height: 170, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.bold, fontSize: 24, color: colors.brandDark },
   subtitle: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, marginTop: -4 },

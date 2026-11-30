@@ -54,12 +54,12 @@ export default function LookupResult() {
     )
   }
   if (!lookup.match) return <Redirect href={{ pathname: '/lookup/not-found', params: { barcode } }} />
-  const product = getProduct(lookup.match.product_id)
+  const product = getProduct(`barcode-${lookup.match.barcode}`)
 
   return (
     <Screen back={{ label: 'Scan', href: '/scan' }}>
       <LookupMessage title="Barcode found">{lookup.match.package_name} — barcode {barcode}.</LookupMessage>
-      <Text style={styles.note}>This saved package candidate is linked to {lookup.match.source_query}. The match has not been verified. Nutrition, dietary tags, and demonstration prices below describe the generic catalog food; check the package label for this product.</Text>
+      <Text style={styles.note}>Check the package label for preparation, ingredients, and allergens.</Text>
       {productsLoading ? <ActivityIndicator color={colors.brand} /> : productsError ? (
         <>
           <LookupMessage title="Catalog unavailable">The barcode was found, but the linked food could not be loaded.</LookupMessage>
@@ -68,7 +68,7 @@ export default function LookupResult() {
       ) : product ? (
         <>
           <ProductCard product={product} />
-          <Button title="View related food" onPress={() => router.push(`/product/${product.id}`)} />
+          <Button title="View product" onPress={() => router.push(`/product/${product.id}`)} />
         </>
       ) : <LookupMessage title="Food not available in Shop">The barcode is saved, but its linked food has not been published in the shopping catalog yet.</LookupMessage>}
       <Button title="Scan another product" variant="secondary" onPress={() => router.dismissTo('/scan')} />

@@ -16,7 +16,7 @@ export default function NutritionOverview({ nutrition, profile, onEdit }: { nutr
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Nutrition</Text>
-        <Pressable accessibilityRole="button" onPress={onEdit} style={styles.editButton}>
+        <Pressable accessibilityRole="button" onPress={onEdit} hitSlop={8} style={styles.editButton}>
           <Text style={styles.editLink}>Edit targets ›</Text>
         </Pressable>
       </View>
@@ -78,30 +78,33 @@ export default function NutritionOverview({ nutrition, profile, onEdit }: { nutr
       })}
 
       <View style={styles.portionRow}>
-        <Text style={styles.portionDesc}>Servings · {nutrition.servingSize} each</Text>
-        <View style={styles.controls}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Decrease planned servings"
-            hitSlop={0}
-            disabled={servings <= 0.5}
-            onPress={() => setServings((s) => s - 0.5)}
-            style={[styles.control, servings <= 0.5 && styles.disabled]}
-          >
-            <Text style={styles.controlText}>−</Text>
-          </Pressable>
-          <Text style={styles.servingsValue} accessibilityLiveRegion="polite">{servings}</Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Increase planned servings"
-            hitSlop={0}
-            disabled={servings >= 10}
-            onPress={() => setServings((s) => s + 0.5)}
-            style={[styles.control, servings >= 10 && styles.disabled]}
-          >
-            <Text style={styles.controlText}>+</Text>
-          </Pressable>
+        <View style={styles.portionLabel}>
+          <Text style={styles.accordionLabel}>Adjust portion</Text>
+          <Text style={styles.portionDesc}>One serving: {nutrition.servingSize}</Text>
         </View>
+            <View style={styles.controls}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Decrease planned servings"
+                hitSlop={4}
+                disabled={servings <= 0.5}
+                onPress={() => setServings((s) => s - 0.5)}
+                style={[styles.control, servings <= 0.5 && styles.disabled]}
+              >
+                <Text style={styles.controlText}>−</Text>
+              </Pressable>
+              <Text style={styles.servingsValue} accessibilityLiveRegion="polite">{servings}</Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Increase planned servings"
+                hitSlop={4}
+                disabled={servings >= 10}
+                onPress={() => setServings((s) => s + 0.5)}
+                style={[styles.control, servings >= 10 && styles.disabled]}
+              >
+                <Text style={styles.controlText}>+</Text>
+              </Pressable>
+            </View>
       </View>
 
       <Pressable
@@ -134,8 +137,8 @@ const styles = StyleSheet.create({
   container: { gap: spacing.sm },
   header: { flexWrap: 'wrap', gap: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontFamily: fonts.bold, fontSize: 18, color: colors.brandDark },
-  editButton: { minHeight: 40, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 10, backgroundColor: colors.brandTint },
-  editLink: { fontFamily: fonts.semibold, fontSize: 14, color: colors.brand },
+  editButton: { alignSelf: 'center', minHeight: 36, paddingHorizontal: 10, paddingVertical: 6, justifyContent: 'center', borderRadius: 8, backgroundColor: colors.brandTint },
+  editLink: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20, color: colors.brand },
   empty: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, lineHeight: 24 },
   legend: { flexDirection: 'row', gap: 12, flexWrap: 'wrap' },
   legendItem: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted },
@@ -155,10 +158,11 @@ const styles = StyleSheet.create({
   accordion: { minHeight: 56, gap: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, borderTopWidth: 1, borderTopColor: colors.border },
   accordionLabel: { flex: 1, fontFamily: fonts.semibold, fontSize: 16, color: colors.brandDark },
   accordionCaret: { fontFamily: fonts.bold, fontSize: 20, color: colors.brand },
-  portionRow: { flexWrap: 'wrap', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  portionDesc: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, flexShrink: 1 },
+  portionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 12, borderTopWidth: 1, borderTopColor: colors.border },
+  portionLabel: { flex: 1, gap: 4 },
+  portionDesc: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted, flexShrink: 1 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  control: { width: 52, height: 52, borderRadius: 10, backgroundColor: colors.brandTint, alignItems: 'center', justifyContent: 'center' },
+  control: { width: 36, height: 36, borderRadius: 10, backgroundColor: colors.brandTint, alignItems: 'center', justifyContent: 'center' },
   controlText: { fontSize: 20, color: colors.brand, fontFamily: fonts.medium },
   servingsValue: { minWidth: 28, textAlign: 'center', color: colors.brandDark, fontFamily: fonts.semibold, fontSize: 16 },
   disabled: { opacity: 0.35 },

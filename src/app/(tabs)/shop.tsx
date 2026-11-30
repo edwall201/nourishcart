@@ -9,6 +9,7 @@ import ProductCard from '../../components/ProductCard'
 import { useProducts } from '../../state/ProductsProvider'
 import { describeProfile, matchesProfile } from '../../lib/match'
 import { defaultFilters, useFilters } from '../../state/filters'
+import { matchesProductSearch } from '../../lib/productSearch'
 import { colors, fonts } from '../../theme'
 
 
@@ -21,11 +22,10 @@ export default function Shop() {
   const [category, setCategory] = useState<string>('All foods')
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase()
     const results = products.filter(
       (product) =>
         (category === 'All foods' || product.category === category) &&
-        (q === '' || product.name.toLowerCase().includes(q)) &&
+        matchesProductSearch(product.name, query) &&
         matchesProfile(product, filters),
     )
     if (filters.sort === 'price-ascending') results.sort((first, second) => first.price - second.price)
