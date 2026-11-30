@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
   status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { padding: spacing.xl, gap: spacing.md, paddingBottom: 20 },
-  backBtn: { alignSelf: 'flex-start', minHeight: 36, paddingHorizontal: 10, paddingVertical: 6, justifyContent: 'center', borderRadius: 8, backgroundColor: colors.brandTint },
+  backBtn: { alignSelf: 'flex-start', minHeight: 48, paddingHorizontal: 10, paddingVertical: 6, justifyContent: 'center', borderRadius: 8, backgroundColor: colors.brandTint },
   backLink: { color: colors.brand, fontFamily: fonts.bold, fontSize: 14, lineHeight: 20 },
   art: { height: 170, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.bold, fontSize: 24, color: colors.brandDark },

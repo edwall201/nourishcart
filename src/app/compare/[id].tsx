@@ -46,9 +46,9 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
     return () => controller.abort()
   }, [id, barcode, attempt])
 
-  const compared = result
-    ? result.current.barcode ? [result.current, ...result.alternatives] : result.alternatives.length ? result.alternatives : [result.current]
-    : []
+  const alternatives = result?.alternatives ?? []
+  const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const selectedAlt = alternatives.find((a) => a.key === selectedKey) ?? alternatives[0] ?? null
 
   function addProduct(item: ComparisonItem) {
     if (!item.product || item.product.priceAvailable === false) return
@@ -73,38 +73,76 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
     {loading && <View style={styles.status} accessibilityLiveRegion="polite"><ActivityIndicator color={colors.brand} /><Text style={styles.body}>Finding related products…</Text></View>}
     {error && <View style={styles.status}><Text accessibilityRole="alert" style={styles.body}>{error}</Text><Button large title="Try again" onPress={() => { setLoading(true); setError(null); setAttempt((value) => value + 1) }} /></View>}
     {result && <>
+      {alternatives.length > 1 && (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 16 }} contentContainerStyle={styles.choices}>
+          {alternatives.map((item) => {
+            const isSelected = item.key === (selectedAlt?.key ?? null)
+            return (
+              <View key={item.key} style={[styles.choice, isSelected && styles.selected]}>
+                <Text style={styles.productName} onPress={() => setSelectedKey(item.key)}>{item.name}</Text>
+              </View>
+            )
+          })}
+        </ScrollView>
+      )}
+      {selectedAlt ? (
         <ScrollView horizontal>
           <View style={styles.table}>
             <View style={[styles.row, styles.header]}>
-              <Text style={styles.label}>Product</Text>
-              {compared.map((item) => <View key={item.key} style={[styles.column, { width: columnWidth }]}>
-                <Text style={styles.productName}>{item.name}</Text>
-              </View>)}
+              <Text style={styles.label} />
+              {[result.current, selectedAlt].map((item) => (
+                <View key={item.key} style={[styles.column, { width: columnWidth }]}>
+                  <Text style={styles.productName}>{item.name}</Text>
+                </View>
+              ))}
             </View>
             <View style={[styles.row, styles.purchaseRow]}>
               <Text style={styles.label}>Quantity</Text>
-              {compared.map((item) => <View key={item.key} style={[styles.column, { width: columnWidth }]}>
-                {item.product && <QuantitySelector compact fullWidth value={quantities[item.key] ?? 1} productName={item.name}
-                  onChange={(value) => setQuantities((current) => ({ ...current, [item.key]: value }))} />}
-              </View>)}
+              {[result.current, selectedAlt].map((item) => (
+                <View key={item.key} style={[styles.column, { width: columnWidth }]}>
+                  {item.product && <QuantitySelector compact fullWidth value={quantities[item.key] ?? 1} productName={item.name}
+                    onChange={(value) => setQuantities((current) => ({ ...current, [item.key]: value }))} />}
+                </View>
+              ))}
             </View>
             <View style={[styles.row, styles.purchaseRow]}>
               <View style={{ width: 84 }} />
-              {compared.map((item) => <View key={item.key} style={[styles.column, { width: columnWidth }]}>
-                {item.product && <Button compact title="Add to cart" disabled={item.product.priceAvailable === false} onPress={() => addProduct(item)} />}
-                {item.barcode && <Button compact title="View product" variant="secondary" onPress={() => router.push({ pathname: '/product/[id]', params: { id: item.productId!, barcode: item.barcode! } })} />}
-              </View>)}
+              {[result.current, selectedAlt].map((item) => (
+                <View key={item.key} style={[styles.column, { width: columnWidth }]}>
+                  {item.product && <Button compact title="Add to cart" disabled={item.product.priceAvailable === false} onPress={() => addProduct(item)} />}
+                  {item.barcode && <Button compact title="View product" variant="secondary" onPress={() => router.push({ pathname: '/product/[id]', params: { id: item.productId!, barcode: item.barcode! } })} />}
+                </View>
+              ))}
             </View>
-            <View style={styles.row}><Text style={styles.label}>Price / item</Text>{compared.map((item) => <Text key={item.key} style={[styles.value, { width: columnWidth }]}>{item.product && item.product.priceAvailable !== false ? `$${item.product.price.toFixed(2)}` : 'Unknown'}</Text>)}</View>
-            <View style={styles.row}><Text style={styles.label}>Serving size</Text>{compared.map((item) => <Text key={item.key} style={[styles.value, { width: columnWidth }]}>{item.product?.nutrition.servingSize ?? 'Unknown'}</Text>)}</View>
-            {visibleNutrients.map((nutrient) => <View key={nutrient.id} style={styles.row}>
-              <Text style={styles.label}>{nutrient.label}</Text>
-              {compared.map((item) => <Text key={item.key} style={[styles.value, { width: columnWidth }]}>
-                {item.product?.nutrition[nutrient.id] == null ? 'Unknown' : formatAmount(item.product.nutrition[nutrient.id]!, nutrient.unit)}
-              </Text>)}
-            </View>)}
+            <View style={styles.row}>
+              <Text style={styles.label}>Price / item</Text>
+              {[result.current, selectedAlt].map((item) => (
+                <Text key={item.key} style={[styles.value, { width: columnWidth }]}>
+                  {item.product && item.product.priceAvailable !== false ? `$${item.product.price.toFixed(2)}` : 'Unknown'}
+                </Text>
+              ))}
+            </View>
+            <View style={styles.row}>
+              <Text style={styles.label}>Serving size</Text>
+              {[result.current, selectedAlt].map((item) => (
+                <Text key={item.key} style={[styles.value, { width: columnWidth }]}>{item.product?.nutrition.servingSize ?? 'Unknown'}</Text>
+              ))}
+            </View>
+            {visibleNutrients.map((nutrient) => (
+              <View key={nutrient.id} style={styles.row}>
+                <Text style={styles.label}>{nutrient.label}</Text>
+                {[result.current, selectedAlt].map((item) => (
+                  <Text key={item.key} style={[styles.value, { width: columnWidth }]}>
+                    {item.product?.nutrition[nutrient.id] == null ? 'Unknown' : formatAmount(item.product.nutrition[nutrient.id]!, nutrient.unit)}
+                  </Text>
+                ))}
+              </View>
+            ))}
           </View>
         </ScrollView>
+      ) : (
+        <Text style={styles.body}>No alternatives found for this product.</Text>
+      )}
     </>}
     {addedName && <Text accessibilityLiveRegion="polite" style={styles.body}>{addedName} added to your cart.</Text>}
     <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.replace('/cart')} />
