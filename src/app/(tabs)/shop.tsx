@@ -7,6 +7,7 @@ import Chip from '../../components/Chip'
 import ProductCard from '../../components/ProductCard'
 import Button from '../../components/Button'
 import { loadCatalog } from '../../lib/catalog'
+import { matchesProductSearch } from '../../lib/productSearch'
 import type { Product } from '../../types'
 import { colors, fonts } from '../../theme'
 
@@ -29,11 +30,10 @@ export default function Shop() {
   const [category, setCategory] = useState<string>('All foods')
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase()
     return products.filter(
       (p) =>
         (category === 'All foods' || p.category === category) &&
-        (q === '' || p.name.toLowerCase().includes(q)),
+        matchesProductSearch(p.name, query),
     )
   }, [query, category, products])
 
