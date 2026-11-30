@@ -8,13 +8,16 @@ type Targets = Partial<Record<NutrientId, string>>
 type Props = {
   targets: Targets
   onChange: (targets: Targets) => void
+  watched: NutrientId[]
 }
 
-export default function DailyTargetsEditor({ targets, onChange }: Props) {
+export default function DailyTargetsEditor({ targets, onChange, watched }: Props) {
   const [visibleTargets, setVisibleTargets] = useState<NutrientId[]>(() =>
-    [...new Set<NutrientId>(['caloriesKcal', 'proteinG', ...nutrients.filter(({ id }) => targets[id]?.trim()).map(({ id }) => id)])])
+    [...new Set<NutrientId>([...nutrients.filter(({ id }) => watched.includes(id) && targets[id]?.trim()).map(({ id }) => id)])])
   const [pickerOpen, setPickerOpen] = useState(false)
-  const available = nutrients.filter(({ id }) => !visibleTargets.includes(id))
+  const watchedNutrients = nutrients.filter(({ id }) => watched.includes(id))
+  const shownTargets = visibleTargets.filter((id) => watched.includes(id))
+  const available = watchedNutrients.filter(({ id }) => !shownTargets.includes(id))
 
   function addTarget(id: NutrientId) {
     setVisibleTargets((current) => [...current, id])
@@ -30,8 +33,8 @@ export default function DailyTargetsEditor({ targets, onChange }: Props) {
 
   return <View style={ui.section}>
     <Text style={styles.title}>Daily targets (optional)</Text>
-    <Text style={ui.small}>Start with Calories and Protein. Add any other daily targets below, or leave amounts blank.</Text>
-    {nutrients.filter(({ id }) => visibleTargets.includes(id)).map((nutrient) => <View key={nutrient.id} style={styles.target}>
+    <Text style={ui.small}>Set daily goals for your selected nutrients, or leave amounts blank.</Text>
+    {watchedNutrients.filter(({ id }) => shownTargets.includes(id)).map((nutrient) => <View key={nutrient.id} style={styles.target}>
       <View style={ui.row}>
         <Text style={styles.label}>{nutrient.label} · daily {nutrient.direction === 'limit' ? 'upper limit' : 'goal'} ({nutrient.unit})</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${nutrient.label} daily target`}
