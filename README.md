@@ -67,13 +67,11 @@ Keep non-screen code (components, hooks, utils) outside `src/app/`.
 | Ryan | Scanner, photo selection, lookup results | Camera scanning, image decoding, manual barcode entry |
 | Edward | Cart, checkout, order confirmation, orders | Geoapify, location, simulated orders |
 
-Some routes still render a `Placeholder` showing their Figma frame and owner. Welcome, dietary onboarding, product details, and profile/preferences now have frontend UI.
+Some routes still render a `Placeholder` showing their Figma frame and owner.
 
-### Christine's frontend preview
+### Christine's work
 
-Run `npm run web` or `npm start`. Follow Welcome → Build my dietary profile → Save & start shopping → choose a product. Use the Profile tab to review preferences, then Edit dietary preferences to change them. Saved settings update product nutrient highlights and dietary explanations within the current app session. Nutrition preference shortcuts only select displayed nutrients; they never assign amounts. Optional daily goals/upper limits are manually entered and start blank. Dietary preference starts at No preference. Daily targets initially show the first two selected nutrients in display order, plus saved targets for selected nutrients; use + Add daily target to select multiple additional nutrients from a floating, scrollable list and add them together. Unchecking a nutrient hides its field and preserves valid amounts; Remove clears an amount and hides its field. Target selection never changes nutrient highlights. Preferences can always be customized with extra nutrient highlights. Only positive, finite targets can be saved. Changing highlights preserves previously entered daily targets.
-
-This is a frontend prototype using the existing sample catalog. Preferences are held in memory and reset when the app restarts; no backend or device persistence is connected. Product details supports tofu and seitan, marks missing information as Unknown, and uses the existing in-memory cart. Planned portions (0.5–10 servings) scale nutrient values and, when a personal target exists, show a contribution progress bar. Planned portions do not change cart quantities or record food intake. The bottom Compare alternatives button opens a modal with sample-catalog price and per-serving nutrient comparisons. Close it to return to the original product. Editing nutrients from a product returns to that product after saving; editing from Profile still returns to Profile. Swipe right on a product to return directly to Shop. Downstream cart/checkout routes remain at their existing implementation stage.
+Dietary onboarding collects the user's preference (vegan / vegetarian / none), optional nutrient highlights, and per-nutrient daily targets. Product details shows full per-serving nutrition, scales values to a chosen portion (0.5–10 servings), and displays a contribution bar when a personal target exists. The Compare alternatives modal loads barcode-matched variants from the catalog, shows the current product alongside one selectable alternative, and badges the recommended product using the active dietary profile (falling back to price, then protein, when no preference is set). Shop search is filtered to generic catalog items; branded barcode variants appear only in the comparison view.
 
 ## Workflow
 
@@ -105,4 +103,3 @@ not be presented as a personalized target. Total sugars are not added sugars.
 There is no automatic disease-based prescription or live API connection in this
 frontend prototype. New sample-catalog fields without verified values show Unknown.
 
-Team handoff and page impact notes: [Christine frontend handoff](docs/christine-frontend-handoff.md).
