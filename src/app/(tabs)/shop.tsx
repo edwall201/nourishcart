@@ -1,44 +1,70 @@
 import { router } from 'expo-router'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import Button from '../../components/Button'
 import CartButton from '../../components/CartButton'
 import Chip from '../../components/Chip'
 import ProductCard from '../../components/ProductCard'
-import Button from '../../components/Button'
-import { loadCatalog } from '../../lib/catalog'
+import { useProducts } from '../../state/ProductsProvider'
+import { describeProfile, matchesProfile } from '../../lib/match'
+import { defaultFilters, useFilters } from '../../state/filters'
 import { matchesProductSearch } from '../../lib/productSearch'
-import type { Product } from '../../types'
 import { colors, fonts } from '../../theme'
 
 
-// Load the same catalog used by product details and barcode comparison.
+
 export default function Shop() {
-  const [products, setProducts] = useState<Product[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [attempt, setAttempt] = useState(0)
-  useEffect(() => {
-    const controller = new AbortController()
-    loadCatalog(controller.signal).then((items) => { if (!controller.signal.aborted) setProducts(items) }).catch(() => {
-      if (!controller.signal.aborted) setError('Could not load products. Please try again.')
-    }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
-    return () => controller.abort()
-  }, [attempt])
-  const categories = ['All foods', ...new Set(products.map((item) => item.category))]
+  const { products, loading, error, reload } = useProducts()
+  const { filters, setFilters } = useFilters()
+  const categories = ['All foods', ...new Set(products.filter((item) => !item.upc && !item.catalogId).map((item) => item.category))]
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<string>('All foods')
 
   const visible = useMemo(() => {
-    return products.filter(
-      (p) =>
-        (category === 'All foods' || p.category === category) &&
-        matchesProductSearch(p.name, query),
+    const results = products.filter(
+      (product) =>
+        !product.upc && !product.catalogId &&
+        (category === 'All foods' || product.category === category) &&
+        matchesProductSearch(product.name, query) &&
+        matchesProfile(product, filters),
     )
-  }, [query, category, products])
+    if (filters.sort === 'price-ascending') results.sort((first, second) => first.price - second.price)
+    if (filters.sort === 'price-descending') results.sort((first, second) => second.price - first.price)
+    if (filters.sort === 'name') results.sort((first, second) => first.name.localeCompare(second.name))
+    return results
+  }, [products, query, category, filters])
+
+  const sortLabels = {
+    recommended: '',
+    'price-ascending': 'Price: low to high',
+    'price-descending': 'Price: high to low',
+    name: 'Name: A to Z',
+  }
+  const summary = [
+    filters.preference !== 'none' || filters.minProteinG !== null || filters.maxCarbsG !== null
+      ? describeProfile(filters)
+      : '',
+    filters.avoidIngredients.length > 0 ? `Avoid: ${filters.avoidIngredients.join(', ')}` : '',
+    sortLabels[filters.sort],
+  ].filter(Boolean).join(' · ') || 'No filters set'
+
+  function clearAll() {
+    setFilters(defaultFilters)
+    setQuery('')
+    setCategory('All foods')
+  }
 
   const rows: (typeof products)[] = []
   for (let i = 0; i < visible.length; i += 2) rows.push(visible.slice(i, i + 2))
+
+  if (loading) return <SafeAreaView style={[styles.safeArea, styles.status]} edges={['top']}>
+    <ActivityIndicator color={colors.brand} />
+  </SafeAreaView>
+  if (error) return <SafeAreaView style={[styles.safeArea, styles.status]} edges={['top']}>
+    <Text style={styles.empty}>Unable to load products: {error}</Text>
+    <Button title="Try again" onPress={() => { void reload() }} />
+  </SafeAreaView>
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
@@ -69,7 +95,7 @@ export default function Shop() {
           <Text style={styles.bannerTags}>Vegan choices · Clear nutrition</Text>
         </View>
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categories}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll} contentContainerStyle={styles.categories}>
           {categories.map((c) => (
             <Chip key={c} label={c} selected={c === category} onPress={() => setCategory(c)} />
           ))}
@@ -79,13 +105,14 @@ export default function Shop() {
           <Text style={styles.sectionTitle}>Explore your groceries</Text>
           <Chip label="Filters" onPress={() => router.push('/filters')} />
         </View>
-        <Text style={styles.applied}>Browse the product catalog</Text>
+        <Text style={styles.applied}>{summary}</Text>
+        <Text style={styles.applied}>{visible.length} {visible.length === 1 ? 'product' : 'products'}</Text>
 
-        {loading ? <ActivityIndicator accessibilityLabel="Loading products" color={colors.brand} /> : error ? <View>
-          <Text style={styles.empty}>{error}</Text>
-          <Button title="Try again" onPress={() => { setError(null); setLoading(true); setAttempt((value) => value + 1) }} />
-        </View> : rows.length === 0 ? (
-          <Text style={styles.empty}>No products match your search.</Text>
+        {rows.length === 0 ? (
+          <View style={styles.emptyState}>
+            <Text style={styles.empty}>No products match your search and filters.</Text>
+            <Chip label="Clear all" onPress={clearAll} />
+          </View>
         ) : (
           rows.map((row) => (
             <View key={row[0].id} style={styles.row}>
@@ -102,6 +129,7 @@ export default function Shop() {
 }
 
 const styles = StyleSheet.create({
+  status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -166,10 +194,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.surface,
   },
-  categories: {
+  categoryScroll: {
     marginTop: 20,
+  },
+  categories: {
     flexDirection: 'row',
-    gap: 12,
+    gap: 10,
   },
   sectionHeader: {
     marginTop: 13,
@@ -197,9 +227,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   empty: {
-    marginTop: 24,
     fontFamily: fonts.regular,
     fontSize: 14,
     color: colors.muted,
+  },
+  emptyState: {
+    marginTop: 24,
+    alignItems: 'flex-start',
+    gap: 16,
   },
 })

@@ -9,4 +9,3 @@ export async function readRows<T>(table: string, filters: Record<string, string>
   if (!response.ok) throw new Error('Could not load products. Please try again.')
   return response.json()
 }
-

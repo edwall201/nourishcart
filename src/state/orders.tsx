@@ -1,13 +1,18 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useMemo, useRef, type ReactNode } from 'react'
 import type { CartItem, Order, OrderStatus } from '../types'
+import { usePersistentState } from './usePersistentState'
+import { validOrders } from './storageValidation'
+import { calculateOrderPricing } from '../lib/orderPricing'
+import { normalizeRecipientPhone } from '../lib/recipient'
 
 type PlaceOrderInput = {
   items: CartItem[]
   address: string
+  recipientName: string
+  recipientPhone: string
+  deliveryLocation?: Order['deliveryLocation']
   deliverySlot: string
   instructions?: string
-  subtotal: number
-  deliveryFee: number
 }
 
 type OrdersContextValue = {
@@ -44,22 +49,29 @@ export function getOrderStatus(order: Order, now: number): OrderStatus {
 }
 
 // Simulated orders — nothing is sent anywhere.
-// TODO: persist orders locally (AsyncStorage) so they survive app restarts.
 export function OrdersProvider({ children }: { children: ReactNode }) {
-  const [orders, setOrders] = useState<Order[]>([])
+  const [orders, setOrders, ready] = usePersistentState<Order[]>('@nourishcart/orders/v1', [], validOrders)
+  const nextOrderNumber = useRef(FIRST_ORDER_NUMBER)
 
   const placeOrder = useCallback(
     (input: PlaceOrderInput): Order => {
+      const recipientName = input.recipientName.trim()
+      const recipientPhone = normalizeRecipientPhone(input.recipientPhone)
+      if (!recipientName || !recipientPhone) throw new Error('Enter a recipient name and valid US phone number.')
+      if (input.items.length === 0 || !input.address.trim()) throw new Error('Add groceries and a delivery address before placing an order.')
+      nextOrderNumber.current = orders.reduce((next, order) => Math.max(next, Number(order.id.slice(3)) + 1), nextOrderNumber.current)
       const order: Order = {
         ...input,
-        id: `NC-${FIRST_ORDER_NUMBER + orders.length}`,
-        total: input.subtotal + input.deliveryFee,
+        recipientName,
+        recipientPhone,
+        ...calculateOrderPricing(input.items),
+        id: `NC-${nextOrderNumber.current++}`,
         placedAt: new Date().toISOString(),
       }
       setOrders((prev) => [order, ...prev])
       return order
     },
-    [orders.length],
+    [orders, setOrders],
   )
 
   const value = useMemo<OrdersContextValue>(
@@ -71,6 +83,7 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
     [orders, placeOrder],
   )
 
+  if (!ready) return null
   return <OrdersContext.Provider value={value}>{children}</OrdersContext.Provider>
 }
 

@@ -4,10 +4,11 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import SwipeToShop, { returnToShop } from '../components/SwipeToShop'
 import Button from '../components/Button'
+import { BackLinkLabel } from '../components/BackLink'
 import PackageArt, { packageLook } from '../components/PackageArt'
-import { demoProfile } from '../data/profile'
+import { useProfile } from '../state/profile'
 import { describeProfile, matchesProfile } from '../lib/match'
-import { DELIVERY_FEE, useCart } from '../state/cart'
+import { useCart } from '../state/cart'
 import { colors, fonts } from '../theme'
 import type { CartItem } from '../types'
 
@@ -15,16 +16,15 @@ const money = (n: number) => `$${n.toFixed(2)}`
 
 // Figma 10 Cart. Spacing follows the 390 × 844 frame (status bar = top 47 pt).
 export default function Cart() {
-  const { items, itemCount, subtotal, setQuantity } = useCart()
-  // TODO: use the saved dietary profile once onboarding persists it.
-  const profile = demoProfile
+  const { items, itemCount, subtotal, deliveryFee, tax, total, setQuantity } = useCart()
+  const { profile } = useProfile()
   const mismatched = items.filter((i) => !matchesProfile(i.product, profile)).length
 
   return (
     <SwipeToShop><SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
         <Pressable accessibilityRole="button" accessibilityLabel="Back to Shop" onPress={returnToShop} hitSlop={12} style={styles.shopLink}>
-          <Text style={styles.shopLabel}>‹ Shop</Text>
+          <BackLinkLabel label="Shop" />
         </Pressable>
         <Text style={styles.title}>Your basket</Text>
         <Text style={styles.subtitle}>
@@ -59,9 +59,11 @@ export default function Cart() {
 
             <View style={styles.summary}>
               <SummaryRow label="Subtotal" value={money(subtotal)} />
-              <SummaryRow label="Delivery" value={money(DELIVERY_FEE)} style={styles.deliveryRow} />
+              <SummaryRow label="Delivery" value={money(deliveryFee)} style={styles.deliveryRow} />
+              <SummaryRow label="Tax (2%)" value={money(tax)} style={styles.deliveryRow} />
               <View style={styles.totalDivider} />
-              <SummaryRow label="Total" value={money(subtotal + DELIVERY_FEE)} style={styles.totalRow} />
+              <SummaryRow label="Total" value={money(total)} style={styles.totalRow} />
+              <Text style={styles.taxNote}>Estimated grocery tax, including delivery.</Text>
             </View>
 
             <View style={styles.checkout}>
@@ -76,7 +78,7 @@ export default function Cart() {
 
 function CartRow({ item, onChangeQuantity }: { item: CartItem; onChangeQuantity: (q: number) => void }) {
   const { product, quantity } = item
-  const look = packageLook(product.id)
+  const look = packageLook(product)
   const diet = product.diet.includes('vegan') ? 'Vegan' : product.diet.includes('vegetarian') ? 'Vegetarian' : null
   const protein = product.nutrition.proteinG === null ? 'Protein unknown' : `${product.nutrition.proteinG} g protein`
 
@@ -89,6 +91,7 @@ function CartRow({ item, onChangeQuantity }: { item: CartItem; onChangeQuantity:
         style={[styles.art, { backgroundColor: look.background }]}
       >
         <PackageArt
+          imageUrl={product.imageUrl}
           label={look.label}
           bodyColor={look.bodyColor}
           width={41}
@@ -145,8 +148,7 @@ function SummaryRow({ label, value, style }: { label: string; value: string; sty
 }
 
 const styles = StyleSheet.create({
-  shopLink: { alignSelf: 'flex-start' },
-  shopLabel: { fontFamily: fonts.bold, fontSize: 16, color: colors.brand },
+  shopLink: { alignSelf: 'flex-start', minHeight: 48, justifyContent: 'center', paddingVertical: 4 },
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -299,6 +301,7 @@ const styles = StyleSheet.create({
   checkout: {
     marginTop: 35,
   },
+  taxNote: { marginTop: 12, fontFamily: fonts.regular, fontSize: 12, lineHeight: 18, color: colors.muted },
 
   // Empty state
   empty: {

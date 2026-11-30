@@ -12,12 +12,10 @@ export default function OrderConfirmation() {
   const { getOrder } = useOrders()
   const order = id ? getOrder(id) : undefined
 
-  // navigate() unwinds to the existing tab screen instead of stacking a new one.
-  const trackOrder = () => router.navigate('/orders')
   const continueShopping = () => router.navigate('/shop')
 
   if (!order) {
-    // e.g. the app was reloaded and simulated orders aren't persisted yet.
+    // e.g. an unknown id, or saved orders were discarded because they failed validation.
     return (
       <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
         <ScrollView contentContainerStyle={styles.content}>
@@ -57,10 +55,17 @@ export default function OrderConfirmation() {
           <Text style={styles.cardBody}>{order.deliverySlot}</Text>
         </View>
 
+        {order.recipientName && (
+          <View style={[styles.card, styles.secondCard]}>
+            <Text style={styles.cardTitle}>Deliver to {order.recipientName}</Text>
+            <Text style={styles.cardBody}>{order.recipientPhone}</Text>
+          </View>
+        )}
+
         <Text style={styles.note}>This is a simulated order for the course project.</Text>
 
         <View style={styles.primaryButton}>
-          <Button title="Track order" onPress={trackOrder} />
+          <Button title="Track order" onPress={() => router.replace({ pathname: '/order/[id]', params: { id: order.id } })} />
         </View>
         <View style={styles.secondaryButton}>
           <Button title="Continue shopping" variant="secondary" onPress={continueShopping} />
@@ -109,9 +114,10 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   card: {
-    height: 76,
+    minHeight: 76,
     paddingHorizontal: 16,
     paddingTop: 14,
+    paddingBottom: 14,
     borderRadius: 14,
     backgroundColor: colors.brandTint,
   },

@@ -1,14 +1,16 @@
 import { router, useLocalSearchParams } from 'expo-router'
-import { useState } from 'react'
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { useMemo, useState } from 'react'
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Button from '../components/Button'
+import { BackLinkLabel } from '../components/BackLink'
 import Chip from '../components/Chip'
 import DailyTargetsEditor from '../components/DailyTargetsEditor'
 import { dietaryStyles as ui } from '../components/DietaryUI'
+import { useProducts } from '../state/ProductsProvider'
 import { defaultNutrients, nutrients, nutritionPresets, validDailyTarget, type NutrientId } from '../data/nutrients'
 import { useProfile } from '../state/profile'
-import { colors, fonts, spacing } from '../theme'
+import { colors, spacing } from '../theme'
 import type { DietaryPreference } from '../types'
 
 const options: { value: DietaryPreference; label: string }[] = [
@@ -18,7 +20,12 @@ const options: { value: DietaryPreference; label: string }[] = [
 ]
 
 export default function Onboarding() {
+  const { getProduct, loading, error } = useProducts()
   const { edit, returnProductId } = useLocalSearchParams<{ edit?: string; returnProductId?: string }>()
+  const returnProduct = useMemo(
+    () => typeof returnProductId === 'string' ? getProduct(returnProductId) : undefined,
+    [getProduct, returnProductId],
+  )
   const editing = edit === 'true'
   const { profile, saveProfile } = useProfile()
   const [preference, setPreference] = useState(profile.preference)
@@ -46,18 +53,21 @@ export default function Onboarding() {
       minProteinG: null,
       maxCarbsG: null,
     })
-    if (returnProductId) router.dismissTo(`/product/${returnProductId}`)
+    if (returnProduct) router.dismissTo(`/product/${returnProduct.id}`)
     else router.replace(editing ? '/profile' : '/shop')
   }
 
-  const backHref = returnProductId ? `/product/${returnProductId}` : editing ? '/profile' : '/'
-  const backLabel = returnProductId ? 'Product' : editing ? 'Profile' : 'Welcome'
+  if (loading) return <View style={styles.status}><ActivityIndicator color={colors.brand} /></View>
+  if (error) return <View style={styles.status}><Text style={ui.subtitle}>Unable to load products: {error}</Text></View>
+
+  const backLabel = returnProduct ? 'Product' : editing ? 'Profile' : 'Welcome'
+  const backHref = returnProduct ? `/product/${returnProduct.id}` : editing ? '/profile' : '/'
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
-        <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={12} style={styles.backBtn}>
-          <Text style={styles.backLink}>‹ {backLabel}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Back to ${backLabel}`} onPress={() => router.back()} hitSlop={12} style={styles.backBtn}>
+          <BackLinkLabel label={backLabel} />
         </Pressable>
         <Text style={ui.title}>Your food, your way</Text>
         <Text style={ui.subtitle}>Choose what matters to you.</Text>
@@ -86,26 +96,22 @@ export default function Onboarding() {
           <TextInput accessibilityLabel="Ingredients to avoid" style={ui.input} placeholder="Add ingredients…" placeholderTextColor={colors.muted} value={avoid} onChangeText={setAvoid} autoCapitalize="none" />
           <Text style={ui.small}>Separate ingredients with commas, e.g. soy, wheat.</Text>
         </View>
-        <DailyTargetsEditor targets={targets} watchedNutrients={watched} onChange={setTargets} />
+        <DailyTargetsEditor targets={targets} onChange={setTargets} />
         {hasError && <Text accessibilityRole="alert" style={ui.small}>Daily targets must be positive numbers, or left blank.</Text>}
       </ScrollView>
 
       <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 16) }]}>
-        <Button
-          title={editing ? 'Save preferences' : 'Save & start shopping'}
-          onPress={save}
-          disabled={hasError}
-        />
+        <Button title={editing ? 'Save preferences' : 'Save & start shopping'} onPress={save} disabled={hasError} />
       </View>
     </View>
   )
 }
 
 const styles = StyleSheet.create({
+  status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { padding: spacing.xl, gap: spacing.md, paddingBottom: 20 },
-  backBtn: { alignSelf: 'flex-start' },
-  backLink: { color: colors.brand, fontFamily: fonts.bold, fontSize: 16 },
+  backBtn: { alignSelf: 'flex-start', minHeight: 48, justifyContent: 'center', paddingVertical: 4 },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingHorizontal: 17 },
   bottomBar: {

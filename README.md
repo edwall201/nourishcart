@@ -6,7 +6,7 @@ Team: Ryan Huang, Christine Yang, Keying Jia, Edward Huang
 
 ## Getting started
 
-Requirements: Node 20+ and the **Expo Go** app on your phone (iOS App Store / Google Play).
+Requirements: Node 22 LTS or newer and the **Expo Go** app on your phone (iOS App Store / Google Play).
 
 ```bash
 npm ci          # install exact versions from package-lock.json
@@ -49,6 +49,7 @@ src/
     cart.tsx            # 10 Cart
     checkout.tsx        # 11 Checkout
     order-confirmation.tsx  # 12 Order confirmation
+    order/[id].tsx      # Order receipt, purchased items, and delivery progress
   components/           # shared UI (Button, Placeholder, ...)
   data/products.ts      # sample catalog (tofu, seitan) until Spoonacular is wired up
   state/cart.tsx        # cart state: useCart() → addToCart, setQuantity, ...
@@ -60,12 +61,12 @@ Keep non-screen code (components, hooks, utils) outside `src/app/`.
 
 ## Ownership
 
-| Member | Screens | Supporting functionality |
-|---|---|---|
-| Keying | Shop, search, filter modal | Product search, filtering, sorting |
-| Christine | Onboarding, dietary profile, product details, compare | Saved preferences, match explanations, alternatives |
-| Ryan | Scanner, photo selection, lookup results | Camera scanning, image decoding, manual barcode entry |
-| Edward | Cart, checkout, order confirmation, orders | Geoapify, location, simulated orders |
+| Member             | Screens                                               | Supporting functionality                              |
+| ------------------ | ----------------------------------------------------- | ----------------------------------------------------- |
+| Keying             | Shop, search, filter modal                            | Product search, filtering, sorting                    |
+| Christine          | Onboarding, dietary profile, product details, compare | Saved preferences, match explanations, alternatives   |
+| Ryan               | Scanner, photo selection, lookup results              | Camera scanning, image decoding, manual barcode entry |
+| Edward (`yh475`) | Cart, checkout, order confirmation, orders            | Geoapify, location, simulated orders                  |
 
 Some routes still render a `Placeholder` showing their Figma frame and owner.
 
@@ -73,11 +74,161 @@ Some routes still render a `Placeholder` showing their Figma frame and owner.
 
 Dietary onboarding collects the user's preference (vegan / vegetarian / none), optional nutrient highlights, and per-nutrient daily targets. Product details shows full per-serving nutrition, scales values to a chosen portion (0.5–10 servings), and displays a contribution bar when a personal target exists. The Compare alternatives modal loads barcode-matched variants from the catalog, shows the current product alongside one selectable alternative, and badges the recommended product using the active dietary profile (falling back to price, then protein, when no preference is set). Shop search is filtered to generic catalog items; branded barcode variants appear only in the comparison view.
 
+## Filters and sorting (Keying)
+
+The Shop screen supports filtering and sorting products through a modal opened from the **Filters** button. Filters stay applied while you move between screens but reset when the app restarts.
+
+Shop filters are separate from the dietary preferences saved in Profile: choosing Vegan in Profile does not filter the Shop automatically, and changing Shop filters does not update the Profile.
+
+**Category**: At the top, slide to browse by product type: **All foods** (default), **Fruits**, **Meat & Poultry**, **Vegetables**, and **Seafood**. Category is session-only and resets when the app restarts. Products are tagged with their category in the Supabase `products` table.
+
+**Filters**: Tap the **Filters** button to refine the product list. All filter settings persist within the current app session and are managed independently from dietary preferences saved in the Profile.
+
+Dietary preference: Choose **Any diet** (default), **Vegan**, or **Vegetarian**.
+
+- Vegan shows only products tagged `vegan`
+- Vegetarian shows products tagged`vegetarian` (which includes vegan items)
+- Tags come from the `diet` column in the Supabase `products` table
+- Products with missing diet tags won't appear under that filter
+- Tags can be fixed in the Supabase Table Editor without code changes
+
+Nutrition per serving: Minimum protein (g) and maximum carbs (g) filter products by their per-serving nutrition values from the Supabase `products` table. These limits apply to individual products and are independent of daily targets in Profile. Leave a field empty for no limit. Negative or non-numeric entries show an inline error and block **Apply filters**.
+
+Ingredients to avoid: A comma-separated list. Entries are trimmed, matched case-insensitively, and deduplicated. A product is hidden if any of its ingredients contains an avoided term. Because the current catalog contains single-ingredient foods, each product's ingredient list is just its own name (e.g., avoiding "chicken" hides chicken breast, chicken wings, whole chicken, and ground chicken).
+
+Sort by: Choose from **Recommended** (default), **Price: low to high**, **Price: high to low**, or **Name: A to Z**. Sorting is applied after filtering. Recommended order reflects the original catalog order. Sort order persists until reset or changed.
+
+Tap **Apply filters** to see results, or **Reset** to clear all filters to defaults without applying. Closing the modal without tapping Apply preserves the previous filter state.
+
+### Testing and verification
+
+Manual workflow on a device or simulator:
+
+1. Open Shop and tap **Filters**.
+2. Select a dietary preference and confirm the product list updates.
+3. Enter a minimum protein value (e.g., 10 g) and apply; verify only high-protein products display.
+4. Add an ingredient to avoid (e.g., "chicken") and confirm matching products are hidden.
+5. Apply a price sort (high to low) and confirm order changes.
+6. Close the filter modal; reopen Filters and confirm all previous values persist.
+7. Tap **Reset** without applying; reopen Filters and confirm defaults are shown.
+8. Apply new filters; confirm the product list updates and product cards remain scrollable.
+
+Run `npm run lint`, `npm run typecheck`, and `npm run state:test` for linting, type safety, and filter state serialization checks.
+
+## Delivery address and location (Edward — `yh475`)
+
+Checkout supports manual addresses, Geoapify address autocomplete, and foreground
+device location with Geoapify reverse geocoding. To enable lookup:
+
+1. Create a project/key in [Geoapify MyProjects](https://myprojects.geoapify.com/).
+2. Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_GEOAPIFY_API_KEY`.
+3. Restart Expo (`npm run ios` for the iOS simulator).
+
+The key is bundled into the client app by Expo; use a dedicated client key and
+configure restrictions appropriate to the target platform in Geoapify. Never
+commit `.env.local`. Without a key, checkout explains that lookup is unavailable
+and accepts a manually entered address.
+
+Typing at least three characters searches after 400 ms and shows up to five
+suggestions. Selecting a suggestion fills the address and saves its coordinates
+on the simulated order. Editing the address clears those coordinates. Manual
+entry remains available and does not require a suggestion or location permission.
+Suggestions are not proof that an address is deliverable; review the full street
+number and add the apartment/unit before placing an order.
+
+“Use my location” requests only foreground permission, gets one position, stops
+location updates, and sends the coordinates to Geoapify to fill an address. It can
+be cancelled; editing the address also cancels pending work. Permission denial,
+disabled location services, no results, network errors, rate limits, and timeouts
+leave the existing address intact and allow manual entry. Blocked permission
+provides an Open settings action. No background tracking is enabled. A custom
+native build must be rebuilt for permission configuration changes; Expo Go uses
+its own permission text.
+
+For an iOS simulator demo, choose a simulated location in Simulator → Features →
+Location before using location lookup. Test allow/deny permission, address
+selection, editing after selection, offline lookup, and manual checkout. Orders,
+including their coordinates, are saved on the device and survive app restarts.
+
+Run `npm run test:delivery`, `npm run typecheck`, and `npm run lint` for checks.
+
+In Your orders, tap an order's **View items & details** card to open its receipt.
+The receipt shows purchased items, quantities, per-unit prices, line totals,
+subtotal, delivery fee, total, address, delivery instructions, and simulated
+delivery progress. It uses the product snapshots saved when placing the order,
+so catalog changes do not alter past receipts. **Track order** on the confirmation
+screen opens that specific order's receipt. Receipts remain available after an
+app reload; an unknown order ID shows a link back to Your orders.
+
+Cart and checkout estimate the North Carolina qualifying-food tax at 2% on the
+grocery subtotal plus the retailer's delivery fee, rounded once to cents. The
+current catalog is treated as qualifying groceries; this estimate is not a
+general tax engine for prepared meals, soft drinks, supplements, or other states.
+Checkout requires a recipient name and valid US phone number (10 digits or +1).
+The receipt saves the recipient and tax breakdown with the order. Older orders
+still load with their original totals and show when contact/tax details were not
+recorded. These demo details remain in device-local storage.
+
+Pricing references: [NCDOR qualifying food](https://www.ncdor.gov/taxes-forms/sales-and-use-tax/taxable-items/food-non-qualifying-food-and-prepaid-meal-plans)
+and [NCDOR Sales and Use Tax Bulletins, SUTB 22](https://www.ncdor.gov/sutb-2026pdf/open).
+Run `npm run test:checkout` and `npm run state:test` for pricing, contact validation,
+and saved-order compatibility checks.
+
+API references: [Expo Location](https://docs.expo.dev/versions/v58.0.0/sdk/location/),
+[Geoapify autocomplete](https://apidocs.geoapify.com/docs/geocoding/address-autocomplete/),
+[reverse geocoding](https://apidocs.geoapify.com/docs/geocoding/reverse-geocoding/).
+
+## Barcode scanning, photo decoding, and lookup (Ryan — `yh478`)
+
+Built the **Scan** tab and barcode lookup flow. Shoppers can scan a
+product with their camera, choose a photo and confirm the barcode decoded on
+their device, or enter the number manually. I added check digit validation,
+a flashlight for low light, and retry options for camera or lookup errors.
+
+Connected all three methods to Supabase and built tools to collect, validate,
+and sync barcode mappings. I narrowed the list to
+[150 barcode candidates](catalog/barcode-candidates-filtered.csv), five for each
+of 30 catalog ingredients. The results show the package name and a related
+catalog food. The nutrition, dietary tags, and demo prices describe that
+generic food.
+
+Added automated tests for barcode validation, database lookup and sync,
+and photo decoding, including rotated images and photos with multiple codes.
+Run `npm run barcodes:test` to check them.
+
+## Android verification
+
+Tested on 2026-11-10 using the Pixel 10 emulator, Android 17 (API 37.2),
+and Expo Go 58.0.5. Start an Android emulator in Android Studio, then run
+`npm run android` with the project's environment variables configured.
+
+Verified on Android:
+
+- Supabase catalog loading, adding products, and changing cart quantities.
+- Checkout recipient fields and invalid-phone validation.
+- Live Geoapify address suggestions and selecting a delivery address.
+- Denying location permission preserves the address and allows checkout.
+- Placing a simulated order, opening its purchased items, and Android Back navigation.
+- Simulated delivery progress and saved orders surviving a process restart.
+- Receipt arithmetic: two apples ($0.98) and one banana ($0.39), plus $2.99
+  delivery and $0.09 tax, total $4.45.
+
+[Android order receipt](docs/android-test-evidence/order-receipt.png)
+records the tested order. Android bundle export also passed with
+`npx expo export --platform android`.
+
+Camera testing is excluded from this verification. Successful GPS lookup,
+software-keyboard layout, physical-device testing, and a standalone Android
+build remain unverified. The emulator run uses Expo Go.
+
 ## Workflow
 
 1. `git pull` on `main`, then create a branch: `git checkout -b <netid>/<feature>`
 2. Commit, then `git push -u origin <netid>/<feature>`
 3. Open a merge request into `main`
+
+Use your own NetID as the branch prefix. Edward's NetID is `yh475`; for example,
+`git checkout -b yh475/checkout-update` and `git push -u origin yh475/checkout-update`.
 
 ## Nutrition fields and Spoonacular integration
 
