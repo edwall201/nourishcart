@@ -12,8 +12,11 @@ type Props = {
 }
 
 export default function DailyTargetsEditor({ targets, onChange, watched }: Props) {
-  const [visibleTargets, setVisibleTargets] = useState<NutrientId[]>(() =>
-    [...new Set<NutrientId>([...nutrients.filter(({ id }) => watched.includes(id) && targets[id]?.trim()).map(({ id }) => id)])])
+  const [visibleTargets, setVisibleTargets] = useState<NutrientId[]>(() => {
+    const saved = nutrients.filter(({ id }) => watched.includes(id) && targets[id]?.trim()).map(({ id }) => id)
+    const defaults = watched.slice(0, 2)
+    return [...new Set<NutrientId>([...defaults, ...saved])]
+  })
   const [pickerOpen, setPickerOpen] = useState(false)
   const watchedNutrients = nutrients.filter(({ id }) => watched.includes(id))
   const shownTargets = visibleTargets.filter((id) => watched.includes(id))
