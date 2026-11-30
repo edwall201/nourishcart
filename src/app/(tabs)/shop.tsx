@@ -17,13 +17,14 @@ import { colors, fonts } from '../../theme'
 export default function Shop() {
   const { products, loading, error, reload } = useProducts()
   const { filters, setFilters } = useFilters()
-  const categories = ['All foods', ...new Set(products.map((item) => item.category))]
+  const categories = ['All foods', ...new Set(products.filter((item) => !item.upc && !item.catalogId).map((item) => item.category))]
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<string>('All foods')
 
   const visible = useMemo(() => {
     const results = products.filter(
       (product) =>
+        !product.upc && !product.catalogId &&
         (category === 'All foods' || product.category === category) &&
         matchesProductSearch(product.name, query) &&
         matchesProfile(product, filters),
