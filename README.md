@@ -70,9 +70,27 @@ Keep non-screen code (components, hooks, utils) outside `src/app/`.
 
 Some routes still render a `Placeholder` showing their Figma frame and owner.
 
-### Christine's work
+## Dietary onboarding, profile, product details, and compare (Christine — `sy349`)
 
-Dietary onboarding collects the user's preference (vegan / vegetarian / none), optional nutrient highlights, and per-nutrient daily targets. Product details shows full per-serving nutrition, scales values to a chosen portion (0.5–10 servings), and displays a contribution bar when a personal target exists. The Compare alternatives modal loads barcode-matched variants from the catalog, shows the current product alongside one selectable alternative, and badges the recommended product using the active dietary profile (falling back to price, then protein, when no preference is set). Shop search is filtered to generic catalog items; branded barcode variants appear only in the comparison view.
+Onboarding and the Profile tab let shoppers build a dietary profile that shapes what they see across the app.
+
+**Dietary preference** selects Vegan, Vegetarian, or No preference. Vegan and Vegetarian product pages show a colored badge; product detail pages show a green "Fits your dietary preferences" banner when the product matches or an amber warning when it does not.
+
+**Nutrition preferences** offers presets (shortcuts) to quickly select a group of nutrients, followed by an individual chip list to customize exactly which nutrients appear on product pages. Daily targets in the section below are scoped to this same set: only selected nutrients are offered as targets, and the first two selected nutrients are pre-expanded by default. Changing the selection updates the daily targets section immediately.
+
+**Daily targets** are optional per-nutrient goals or upper limits entered in the matching unit. Calories and other limits are labelled accordingly. Remove clears the entered amount and hides that field. Adding a target does not change the nutrient highlights. Only the nutrients chosen in "Nutrients to show" are available as targets.
+
+**Ingredients to avoid** is a comma-separated list matched case-insensitively against product ingredient lists. Saving preferences also pushes this list into the shop filter state, so the shop immediately respects the same exclusions without opening the Filters modal.
+
+Preferences are held in session memory and reset when the app restarts; no backend or device persistence is connected.
+
+**Product details** shows full per-serving nutrition for the nutrients in the profile, marks missing values as Unknown, and shows a dietary-fit banner when a preference or avoidance list is active. The **Compare alternatives** button opens a comparison view.
+
+**Compare alternatives** loads all barcode-matched catalog variants for the selected product. When more than one alternative exists, a horizontal chip row lets the shopper select which one to compare. The table shows the current product alongside the selected alternative. A **✓ Recommended** badge appears on one product using this priority: (1) exactly one product matches the active dietary profile; (2) the cheaper product when both prices are available; (3) the product with more protein. No badge is shown when the two products are tied on all criteria or when no alternative exists.
+
+The shop list shows only generic catalog items. Branded barcode variants are excluded from browsing and appear only in the compare view, reached through a product's **Compare alternatives** button.
+
+Run `npm run typecheck` and `npm run lint` for checks.
 
 ## Filters and sorting (Keying)
 
