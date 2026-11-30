@@ -159,9 +159,6 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
       ) : (
         <Text style={styles.body}>No alternatives found for this product.</Text>
       )}
-      {selectedAlt && !hasActiveProfile && (
-        <Text style={styles.hint}>Set dietary preferences to see which product is a better fit for you.</Text>
-      )}
     </>}
     {addedName && <Text accessibilityLiveRegion="polite" style={styles.body}>{addedName} added to your cart.</Text>}
     <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.replace('/cart')} />
@@ -176,7 +173,6 @@ const styles = StyleSheet.create({
   productName: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20, color: colors.brandDark },
   badge: { marginTop: 4, alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, backgroundColor: colors.brand },
   badgeText: { fontFamily: fonts.semibold, fontSize: 11, color: colors.surface },
-  hint: { marginTop: 12, fontFamily: fonts.regular, fontSize: 13, color: colors.muted },
   name: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 24, color: colors.brandDark },
   status: { paddingVertical: 24, gap: 16 },
   choices: { gap: 12, paddingBottom: 12 },
