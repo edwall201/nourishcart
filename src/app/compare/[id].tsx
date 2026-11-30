@@ -7,6 +7,7 @@ import QuantitySelector from '../../components/QuantitySelector'
 import Screen from '../../components/Screen'
 import { defaultNutrients, formatAmount, nutrients } from '../../data/nutrients'
 import { loadComparison, type ComparisonItem } from '../../lib/productComparison'
+import { matchesProfile } from '../../lib/match'
 import { useCart } from '../../state/cart'
 import { useProfile } from '../../state/profile'
 import { useScreenOrientation } from '../../hooks/useScreenOrientation'
@@ -49,6 +50,11 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
   const alternatives = result?.alternatives ?? []
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const selectedAlt = alternatives.find((a) => a.key === selectedKey) ?? alternatives[0] ?? null
+
+  const hasActiveProfile = profile.preference !== 'none' || profile.minProteinG !== null || profile.maxCarbsG !== null || profile.avoidIngredients.length > 0
+  function isRecommended(item: ComparisonItem) {
+    return hasActiveProfile && !!item.product && matchesProfile(item.product, profile)
+  }
 
   function addProduct(item: ComparisonItem) {
     if (!item.product || item.product.priceAvailable === false) return
@@ -93,6 +99,11 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
               {[result.current, selectedAlt].map((item) => (
                 <View key={item.key} style={[styles.column, { width: columnWidth }]}>
                   <Text style={styles.productName}>{item.name}</Text>
+                  {isRecommended(item) && (
+                    <View style={styles.badge}>
+                      <Text style={styles.badgeText}>✓ Recommended</Text>
+                    </View>
+                  )}
                 </View>
               ))}
             </View>
@@ -155,6 +166,8 @@ const styles = StyleSheet.create({
   title: { flex: 1, fontFamily: fonts.bold, fontSize: 22, color: colors.brandDark },
   body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.brandDark },
   productName: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20, color: colors.brandDark },
+  badge: { marginTop: 4, alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, backgroundColor: colors.brand },
+  badgeText: { fontFamily: fonts.semibold, fontSize: 11, color: colors.surface },
   name: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 24, color: colors.brandDark },
   status: { paddingVertical: 24, gap: 16 },
   choices: { gap: 12, paddingBottom: 12 },
