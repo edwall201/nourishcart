@@ -54,10 +54,25 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
   const hasActiveProfile = profile.preference !== 'none' || profile.minProteinG !== null || profile.maxCarbsG !== null || profile.avoidIngredients.length > 0
 
   function recommendedKey(): string | null {
-    if (!result || !selectedAlt || !hasActiveProfile) return null
+    if (!result || !selectedAlt) return null
     const pair = [result.current, selectedAlt]
-    const matches = pair.filter((item) => item.product && matchesProfile(item.product, profile))
-    return matches.length === 1 ? matches[0].key : null
+    // Prefer profile-matching if preferences are active and exactly one wins
+    if (hasActiveProfile) {
+      const matches = pair.filter((item) => item.product && matchesProfile(item.product, profile))
+      if (matches.length === 1) return matches[0].key
+    }
+    // Fallback: cheaper price
+    const [a, b] = pair
+    if (a.product?.priceAvailable && b.product?.priceAvailable) {
+      if (a.product.price < b.product.price) return a.key
+      if (b.product.price < a.product.price) return b.key
+    }
+    // Fallback: more protein
+    const aProtein = a.product?.nutrition.proteinG ?? -1
+    const bProtein = b.product?.nutrition.proteinG ?? -1
+    if (aProtein > bProtein) return a.key
+    if (bProtein > aProtein) return b.key
+    return null
   }
   const recKey = recommendedKey()
 
