@@ -10,6 +10,7 @@ import { dietaryStyles as ui } from '../components/DietaryUI'
 import { useProducts } from '../state/ProductsProvider'
 import { defaultNutrients, nutrients, nutritionPresets, validDailyTarget, type NutrientId } from '../data/nutrients'
 import { useProfile } from '../state/profile'
+import { useFilters } from '../state/filters'
 import { colors, spacing } from '../theme'
 import type { DietaryPreference } from '../types'
 
@@ -28,6 +29,7 @@ export default function Onboarding() {
   )
   const editing = edit === 'true'
   const { profile, saveProfile } = useProfile()
+  const { filters, setFilters } = useFilters()
   const [preference, setPreference] = useState(profile.preference)
   const [avoid, setAvoid] = useState(profile.avoidIngredients.join(', '))
   const [watched, setWatched] = useState(profile.watchedNutrients ?? defaultNutrients)
@@ -45,14 +47,16 @@ export default function Onboarding() {
     const dailyTargets = Object.fromEntries(nutrients
       .filter(({ id }) => targets[id]?.trim() && validDailyTarget(targets[id]!))
       .map(({ id }) => [id, Number(targets[id])]))
+    const avoidList = [...new Set(avoid.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean))]
     saveProfile({
       preference,
-      avoidIngredients: [...new Set(avoid.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean))],
+      avoidIngredients: avoidList,
       watchedNutrients: watched,
       dailyTargets,
       minProteinG: null,
       maxCarbsG: null,
     })
+    setFilters({ ...filters, avoidIngredients: avoidList })
     if (returnProduct) router.dismissTo(`/product/${returnProduct.id}`)
     else router.replace(editing ? '/profile' : '/shop')
   }
