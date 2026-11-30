@@ -52,9 +52,14 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
   const selectedAlt = alternatives.find((a) => a.key === selectedKey) ?? alternatives[0] ?? null
 
   const hasActiveProfile = profile.preference !== 'none' || profile.minProteinG !== null || profile.maxCarbsG !== null || profile.avoidIngredients.length > 0
-  function isRecommended(item: ComparisonItem) {
-    return hasActiveProfile && !!item.product && matchesProfile(item.product, profile)
+
+  function recommendedKey(): string | null {
+    if (!result || !selectedAlt || !hasActiveProfile) return null
+    const pair = [result.current, selectedAlt]
+    const matches = pair.filter((item) => item.product && matchesProfile(item.product, profile))
+    return matches.length === 1 ? matches[0].key : null
   }
+  const recKey = recommendedKey()
 
   function addProduct(item: ComparisonItem) {
     if (!item.product || item.product.priceAvailable === false) return
@@ -99,7 +104,7 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
               {[result.current, selectedAlt].map((item) => (
                 <View key={item.key} style={[styles.column, { width: columnWidth }]}>
                   <Text style={styles.productName}>{item.name}</Text>
-                  {isRecommended(item) && (
+                  {recKey === item.key && (
                     <View style={styles.badge}>
                       <Text style={styles.badgeText}>✓ Recommended</Text>
                     </View>
@@ -154,6 +159,9 @@ function ComparisonContent({ id, barcode }: { id: string; barcode?: string }) {
       ) : (
         <Text style={styles.body}>No alternatives found for this product.</Text>
       )}
+      {selectedAlt && !hasActiveProfile && (
+        <Text style={styles.hint}>Set dietary preferences to see which product is a better fit for you.</Text>
+      )}
     </>}
     {addedName && <Text accessibilityLiveRegion="polite" style={styles.body}>{addedName} added to your cart.</Text>}
     <Button title={`View cart (${itemCount})`} variant="secondary" onPress={() => router.replace('/cart')} />
@@ -168,6 +176,7 @@ const styles = StyleSheet.create({
   productName: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20, color: colors.brandDark },
   badge: { marginTop: 4, alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, backgroundColor: colors.brand },
   badgeText: { fontFamily: fonts.semibold, fontSize: 11, color: colors.surface },
+  hint: { marginTop: 12, fontFamily: fonts.regular, fontSize: 13, color: colors.muted },
   name: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 24, color: colors.brandDark },
   status: { paddingVertical: 24, gap: 16 },
   choices: { gap: 12, paddingBottom: 12 },
