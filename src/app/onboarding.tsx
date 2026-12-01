@@ -65,7 +65,6 @@ export default function Onboarding() {
   if (error) return <View style={styles.status}><Text style={ui.subtitle}>Unable to load products: {error}</Text></View>
 
   const backLabel = returnProduct ? 'Product' : editing ? 'Profile' : 'Welcome'
-  const backHref = returnProduct ? `/product/${returnProduct.id}` : editing ? '/profile' : '/'
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>

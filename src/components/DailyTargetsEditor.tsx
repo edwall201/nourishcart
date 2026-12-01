@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { nutrients, type NutrientId } from '../data/nutrients'
 import { colors, fonts } from '../theme'
@@ -17,13 +17,13 @@ export default function DailyTargetsEditor({ targets, onChange, watched }: Props
     const defaults = watched.slice(0, 2)
     return [...new Set<NutrientId>([...defaults, ...saved])]
   })
-  useEffect(() => {
-    setVisibleTargets((current) => {
-      const stillValid = current.filter((id) => watched.includes(id))
-      const defaults = watched.slice(0, 2)
-      return [...new Set<NutrientId>([...defaults, ...stillValid])]
-    })
-  }, [watched])
+  const [prevWatched, setPrevWatched] = useState(watched)
+  if (watched !== prevWatched) {
+    setPrevWatched(watched)
+    const stillValid = visibleTargets.filter((id) => watched.includes(id))
+    const defaults = watched.slice(0, 2)
+    setVisibleTargets([...new Set<NutrientId>([...defaults, ...stillValid])])
+  }
   const [pickerOpen, setPickerOpen] = useState(false)
   const watchedNutrients = nutrients.filter(({ id }) => watched.includes(id))
   const shownTargets = visibleTargets.filter((id) => watched.includes(id))
