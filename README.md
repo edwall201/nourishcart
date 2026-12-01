@@ -4,16 +4,61 @@ ECE 590 group project — a React Native (Expo) grocery delivery prototype that 
 
 Team: Ryan Huang, Christine Yang, Keying Jia, Edward Huang
 
+## Design
+
+Figma design: [`docs/design/nourishcart.fig`](docs/design/nourishcart.fig) — the latest version of the
+design, matching the final app. Open it in Figma with **File → Import** (or drag the file into the
+Figma file browser).
+
 ## Getting started
 
 Requirements: Node 22 LTS or newer and the **Expo Go** app on your phone (iOS App Store / Google Play).
+For a simulator instead of a phone, install Xcode (iOS) or Android Studio (Android).
+
+### 1. Install dependencies
 
 ```bash
+git clone <this repo> nourishcart
+cd nourishcart
 npm ci          # install exact versions from package-lock.json
-npm start       # start the Expo dev server, then scan the QR code with Expo Go
 ```
 
-You can also press `i` (iOS simulator, needs Xcode) or `a` (Android emulator, needs Android Studio) in the dev server.
+### 2. Configure the backend (required)
+
+The product catalog and barcode lookup are served from the team's hosted **Supabase** project. The
+app will not start without its URL and publishable (anon) key.
+
+```bash
+cp .env.example .env.local
+```
+
+Then fill in `.env.local`:
+
+| Variable | Required | Value |
+| --- | --- | --- |
+| `EXPO_PUBLIC_SUPABASE_URL` | Yes | Provided with the project submission |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Yes | Provided with the project submission (`sb_publishable_…`) |
+| `EXPO_PUBLIC_GEOAPIFY_API_KEY` | No | Enables checkout address autocomplete and "Use my location". Without it, checkout accepts a manually typed address. See [Delivery address and location](#delivery-address-and-location-edward--yh475). |
+| `SUPABASE_SECRET_KEY`, `SPOONACULAR_API_KEY` | No | Only for the maintainer scripts in `scripts/` (catalog import, barcode upload). Not needed to run the app. |
+
+Access to the database is controlled by Supabase Row Level Security, so the publishable key only
+allows reading the catalog. Use the hosted project rather than a new one: `supabase/migrations/`
+holds incremental changes to the existing schema and does not create the base `products` table.
+
+If the keys are missing, the app stops on launch with
+`Missing EXPO_PUBLIC_SUPABASE_URL or EXPO_PUBLIC_SUPABASE_ANON_KEY in .env.local`. Restart Expo
+after editing `.env.local`.
+
+### 3. Run the app
+
+```bash
+npm start       # start the Expo dev server, then scan the QR code with Expo Go
+npm run ios     # or open directly in the iOS simulator (needs Xcode)
+npm run android # or open directly in an Android emulator (needs Android Studio)
+```
+
+You can also press `i` (iOS simulator) or `a` (Android emulator) in the dev server. The first screen
+is the NourishCart welcome page with **Build my dietary profile**.
 
 Add packages with `npx expo install <package>` (not `npm install`) so versions stay compatible with the Expo SDK.
 
@@ -50,9 +95,11 @@ src/
     checkout.tsx        # 11 Checkout
     order-confirmation.tsx  # 12 Order confirmation
     order/[id].tsx      # Order receipt, purchased items, and delivery progress
-  components/           # shared UI (Button, Placeholder, ...)
-  data/products.ts      # sample catalog (tofu, seitan) until Spoonacular is wired up
-  state/cart.tsx        # cart state: useCart() → addToCart, setQuantity, ...
+  components/           # shared UI (Button, Screen, NutritionOverview, ...)
+  data/                 # nutrient definitions and default dietary profile
+  hooks/                # shared hooks (screen orientation)
+  lib/                  # Supabase catalog, search, barcode lookup, Geoapify, pricing
+  state/                # app state providers: products, cart, filters, orders, profile
   theme.ts              # colors, spacing, radius, font sizes from Figma
   types.ts              # Product, DietaryProfile, CartItem, Order, ...
 ```
@@ -67,8 +114,6 @@ Keep non-screen code (components, hooks, utils) outside `src/app/`.
 | Christine          | Onboarding, dietary profile, product details, compare | Saved preferences, match explanations, alternatives   |
 | Ryan               | Scanner, photo selection, lookup results              | Camera scanning, image decoding, manual barcode entry |
 | Edward (`yh475`) | Cart, checkout, order confirmation, orders            | Geoapify, location, simulated orders                  |
-
-Some routes still render a `Placeholder` showing their Figma frame and owner.
 
 ## Dietary onboarding, profile, product details, and compare (Christine — `sy349`)
 
